@@ -1,0 +1,88 @@
+{
+  "chunks": [
+    {
+      "text": "Qdrant — это векторная база данных для масштабируемого семантического поиска и рекомендаций. Поддерживает named vectors и гибридный пайплайн.",
+      "filename": "manual_ru_en.txt",
+      "page_number": 1,
+      "chunk_id": 0,
+      "payload": { "source_url": "https://qdrant.tech", "tags": ["intro", "qdrant"] }
+    },
+    {
+      "text": "BM25 — это функция ранжирования документов, основанная на языке вероятностного извлечения. Она связана с tf-idf и учитывает частоту терминов и длину документа.",
+      "filename": "manual_ru_en.txt",
+      "page_number": 1,
+      "chunk_id": 1,
+      "payload": { "tags": ["bm25", "ranking"] }
+    },
+    {
+      "text": "Гибридный поиск комбинирует плотные (dense) векторы и разрежённые (sparse) сигналы. Это улучшает полноту и точность результатов по сравнению с чисто семантическим поиском.",
+      "filename": "manual_ru_en.txt",
+      "page_number": 1,
+      "chunk_id": 2,
+      "payload": { "tags": ["hybrid", "dense", "sparse"] }
+    },
+    {
+      "text": "LLM‑расширение запроса добавляет релевантные синонимы, морфологические формы, английские эквиваленты и транслитерации для повышения отзывчивости BM25.",
+      "filename": "manual_ru_en.txt",
+      "page_number": 2,
+      "chunk_id": 3,
+      "payload": { "tags": ["llm", "expansion", "bm25"] }
+    },
+    {
+      "text": "Пример: «гибридный поиск» также называют смешанным поиском, hybrid search, смешанным ранжированием. Термины «векторная БД» и «vector database» — эквиваленты.",
+      "filename": "manual_ru_en.txt",
+      "page_number": 2,
+      "chunk_id": 4,
+      "payload": { "tags": ["synonyms", "equivalents"] }
+    },
+    {
+      "text": "Sparse signals: keyword matches, BM25 scoring, token-level relevance. Dense embeddings: semantic similarity from transformer models.",
+      "filename": "manual_ru_en.txt",
+      "page_number": 2,
+      "chunk_id": 5,
+      "payload": { "tags": ["english", "signals"] }
+    },
+    {
+      "text": "Qdrant поддерживает именованные векторы (dense и sparse), что позволяет хранить гибридные представления документов и делать запросы с QueryVectors.",
+      "filename": "manual_ru_en.txt",
+      "page_number": 3,
+      "chunk_id": 6,
+      "payload": { "tags": ["qdrant", "named-vectors"] }
+    },
+    {
+      "text": "Для построения dense‑эмбеддингов можно использовать локальные Sentence-Transformers или API совместимый с OpenAI (например, OpenRouter).",
+      "filename": "manual_ru_en.txt",
+      "page_number": 3,
+      "chunk_id": 7,
+      "payload": { "tags": ["embeddings", "providers"] }
+    },
+    {
+      "text": "BM25 хорошо работает с расширением запроса терминами: синонимы, альтернативные написания, англоязычные варианты и транслитерации (hybrid, search, vector db).",
+      "filename": "manual_ru_en.txt",
+      "page_number": 3,
+      "chunk_id": 8,
+      "payload": { "tags": ["bm25", "qe"] }
+    },
+    {
+      "text": "Пример запроса: «как реализовать гибридный поиск в Qdrant для документов с разными формулировками?»",
+      "filename": "manual_ru_en.txt",
+      "page_number": 4,
+      "chunk_id": 9,
+      "payload": { "tags": ["query", "example"] }
+    },
+    {
+      "text": "TF-IDF учитывает важность термина для документа и корпуса. BM25 — дальнейшее развитие, регулирует насыщение TF и нормализацию по длине.",
+      "filename": "manual_ru_en.txt",
+      "page_number": 4,
+      "chunk_id": 10,
+      "payload": { "tags": ["tf-idf", "bm25"] }
+    },
+    {
+      "text": "Hybrid search in a vector database retrieves passages by combining semantic similarity (dense) and token-level matches (sparse/BM25).",
+      "filename": "manual_ru_en.txt",
+      "page_number": 4,
+      "chunk_id": 11,
+      "payload": { "tags": ["english", "hybrid-search"] }
+    }
+  ]
+}
