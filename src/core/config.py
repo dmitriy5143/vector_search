@@ -1,5 +1,5 @@
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 def _get_bool(name: str, default: bool) -> bool:
@@ -56,17 +56,29 @@ class QueryExpansionSettings:
     max_terms: int = _get_int("QE_MAX_TERMS", 60)
     original_weight: int = _get_int("QE_ORIGINAL_WEIGHT", 2)
 
+# @dataclass
+# class Settings:
+#     local_mode: bool = LOCAL_MODE
+#     warmup_local_models: bool = WARMUP_LOCAL_MODELS
+#     ingest_id_mode: str = INGEST_ID_MODE
+#     proxy_url: str | None = os.getenv("PROXY_URL")
+#     retrieval: RetrievalConfig = RetrievalConfig()
+#     embedding: EmbeddingSettings = EmbeddingSettings()
+#     qdrant: QdrantSettings = QdrantSettings()
+#     query_expansion: QueryExpansionSettings = QueryExpansionSettings()
+#     temp_dir: Path = Path(os.getenv("TEMP_DIR", ".tmp"))
+
 @dataclass
 class Settings:
     local_mode: bool = LOCAL_MODE
     warmup_local_models: bool = WARMUP_LOCAL_MODELS
     ingest_id_mode: str = INGEST_ID_MODE
     proxy_url: str | None = os.getenv("PROXY_URL")
-    retrieval: RetrievalConfig = RetrievalConfig()
-    embedding: EmbeddingSettings = EmbeddingSettings()
-    qdrant: QdrantSettings = QdrantSettings()
-    query_expansion: QueryExpansionSettings = QueryExpansionSettings()
-    temp_dir: Path = Path(os.getenv("TEMP_DIR", ".tmp"))
+    retrieval: RetrievalConfig = field(default_factory=RetrievalConfig)
+    embedding: EmbeddingSettings = field(default_factory=EmbeddingSettings)
+    qdrant: QdrantSettings = field(default_factory=QdrantSettings)
+    query_expansion: QueryExpansionSettings = field(default_factory=QueryExpansionSettings)
+    temp_dir: Path = field(default_factory=lambda: Path(os.getenv("TEMP_DIR", ".tmp")))
 
 settings = Settings()
 settings.temp_dir.mkdir(parents=True, exist_ok=True)

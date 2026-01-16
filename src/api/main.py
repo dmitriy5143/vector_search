@@ -23,6 +23,9 @@ from src.embeddings.sparse import get_bm25_manager
 from src.llm.expander import QueryExpander
 from src.core.config import settings
 
+from src.reranker.factory import RerankerFactory
+from typing import Optional, Dict, Any
+
 logging.basicConfig(level=logging.INFO)
 _log = logging.getLogger(__name__)
 
@@ -62,8 +65,8 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Hybrid Vector Search API",
-    description="Hybrid ingestion + search (dense + BM25 + optional LLM expansion) with local/API embeddings via ENV",
-    version="1.3.0",
+    description="Hybrid ingestion + search (dense + BM25 + optional LLM expansion + reranker) with local/API embeddings via ENV",
+    version="1.4.0",  # Увеличиваем версию
     lifespan=lifespan,
 )
 
@@ -77,7 +80,7 @@ app.add_middleware(
 
 @app.get("/", include_in_schema=False)
 async def root():
-    return {"message": "Hybrid Vector Search API", "docs": "/docs"}
+    return {"message": "Hybrid Vector Search API with Reranker", "docs": "/docs"}
 
 @app.get("/health", response_model=HealthResponse, tags=["Health"])
 async def health_check():
@@ -140,16 +143,101 @@ async def ingest(req: IngestRequest):
         _log.exception("Ingestion failed")
         raise HTTPException(status_code=500, detail=str(e))
 
+# Обновляем схему SearchRequest для поддержки реранкинга
+from pydantic import BaseModel, Field
+from typing import Optional, Dict, Any
+
+class RerankerSearchRequest(BaseModel):
+    query: str
+    top_k: int = Field(default=5, ge=1, le=100)
+    use_reranker: bool = False
+    reranker_model: Optional[str] = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    reranker_top_k: Optional[int] = Field(default=None, ge=1, le=50)  # Сколько документов реранжировать
+    filename_filter: Optional[str] = None
+    payload_filter: Optional[Dict[str, Any]] = None
+
 @app.post("/search", response_model=SearchResponse, tags=["Search"])
-async def search(req: SearchRequest):
+async def search(req: RerankerSearchRequest):
     try:
         retriever = HybridRetriever()
+        
+        # Определяем сколько документов искать изначально
+        initial_top_k = req.reranker_top_k or (req.top_k * 3 if req.use_reranker else req.top_k)
+        
+        # Получаем результаты поиска
         results = await retriever.retrieve(
             query=req.query,
-            top_k=req.top_k,
+            top_k=initial_top_k,
             filename_filter=req.filename_filter,
             payload_filter=req.payload_filter,
         )
+        
+        # Преобразуем результаты в словари для реранкера
+        results_dicts = []
+        for r in results:
+            result_dict = {
+                "text": r.text,
+                "filename": r.filename,
+                "page_number": r.page_number,
+                "chunk_id": r.chunk_id,
+                "score": r.score,
+                "combined_score": r.combined_score,
+                "source_url": r.source_url,
+                "metadata": {}  # базовый словарь для дополнительных полей
+            }
+            # Добавляем дополнительные поля из payload если есть
+            if hasattr(r, 'metadata'):
+                result_dict["metadata"].update(r.metadata)
+            results_dicts.append(result_dict)
+        
+        # Применяем реранкер если нужно
+        if req.use_reranker and results_dicts:
+            try:
+                _log.info(f"Applying reranker {req.reranker_model} to {len(results_dicts)} documents")
+                reranker_factory = RerankerFactory.get_instance()
+                reranker = reranker_factory.get_reranker(req.reranker_model)
+                
+                # Реранжируем
+                reranked_results = reranker.rerank(
+                    query=req.query,
+                    documents=results_dicts,
+                    top_k=req.top_k
+                )
+                
+                # Преобразуем обратно в SearchItem
+                final_results = []
+                for idx, doc in enumerate(reranked_results):
+                    item = SearchItem(
+                        text=doc["text"],
+                        filename=doc["filename"],
+                        page_number=doc["page_number"],
+                        chunk_id=doc["chunk_id"],
+                        score=doc.get("rerank_score", doc["score"]),  # Используем rerank_score если есть
+                        combined_score=doc["combined_score"],
+                        source_url=doc["source_url"],
+                    )
+                    # Сохраняем оригинальный score и rerank_score в metadata
+                    item.metadata = {
+                        "original_score": doc["score"],
+                        "rerank_score": doc.get("rerank_score"),
+                        "original_rank": doc.get("original_rank", idx)
+                    }
+                    final_results.append(item)
+                
+                results = final_results
+                _log.info(f"Reranking completed, returned {len(results)} documents")
+                
+            except Exception as e:
+                _log.error(f"Reranker failed: {e}")
+                # Возвращаем топ-K оригинальных результатов если реранкер упал
+                results = results[:req.top_k]
+                for i, r in enumerate(results):
+                    r.metadata = {"reranker_error": str(e)}
+        
+        # Если реранкер не используется, берем топ-K результатов
+        elif not req.use_reranker:
+            results = results[:req.top_k]
+        
         return SearchResponse(
             results=[
                 SearchItem(
@@ -160,6 +248,7 @@ async def search(req: SearchRequest):
                     score=r.score,
                     combined_score=r.combined_score,
                     source_url=r.source_url,
+                    metadata=getattr(r, 'metadata', {})  # Сохраняем metadata если есть
                 )
                 for r in results
             ]
@@ -167,3 +256,78 @@ async def search(req: SearchRequest):
     except Exception as e:
         _log.exception("Search failed")
         raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/reranker/models", tags=["Reranker"])
+async def get_reranker_models():
+    """Получить список доступных моделей для реранкинга"""
+    try:
+        from src.reranker.cross_encoder import CrossEncoderReranker
+        models = CrossEncoderReranker.available_models()
+        
+        # Проверяем доступность каждой модели
+        available_models = []
+        for model in models:
+            try:
+                reranker_factory = RerankerFactory.get_instance()
+                # Пробуем создать реранкер (без загрузки полной модели)
+                reranker = reranker_factory.get_reranker(model)
+                available_models.append({
+                    "name": model,
+                    "status": "available",
+                    "description": "Cross-encoder model for reranking"
+                })
+            except Exception as e:
+                available_models.append({
+                    "name": model,
+                    "status": "unavailable",
+                    "error": str(e)[:100]  # Обрезаем длинное сообщение об ошибке
+                })
+        
+        return {
+            "models": available_models,
+            "default_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+            "recommendation": "Для начала используйте cross-encoder/ms-marco-MiniLM-L-6-v2 (баланс скорости и качества)"
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to get reranker models: {str(e)}")
+
+@app.post("/reranker/test", tags=["Reranker"])
+async def test_reranker(
+    query: str = "пример запроса",
+    documents: Optional[str] = None  # Принимаем как строку, потом парсим JSON
+):
+    """Тестовый эндпоинт для проверки работы реранкера"""
+    try:
+        import json
+        
+        if documents:
+            docs = json.loads(documents)
+        else:
+            # Тестовые документы по умолчанию
+            docs = [
+                {"text": "Это документ о машинном обучении и искусственном интеллекте", "id": 1},
+                {"text": "Реранкер улучшает качество поиска переупорядочиванием результатов", "id": 2},
+                {"text": "Qdrant - это векторная база данных для семантического поиска", "id": 3},
+                {"text": "Кросс-энкодеры оценивают релевантность запроса и документа", "id": 4},
+                {"text": "Гибридный поиск сочетает dense и sparse векторы", "id": 5},
+            ]
+        
+        reranker_factory = RerankerFactory.get_instance()
+        reranker = reranker_factory.get_reranker("cross-encoder/ms-marco-MiniLM-L-6-v2")
+        
+        reranked = reranker.rerank(
+            query=query,
+            documents=docs,
+            top_k=3
+        )
+        
+        return {
+            "query": query,
+            "original_documents": docs,
+            "reranked_documents": reranked,
+            "model": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+        }
+    except json.JSONDecodeError as e:
+        raise HTTPException(status_code=400, detail=f"Invalid JSON in documents: {str(e)}")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Reranker test failed: {str(e)}")

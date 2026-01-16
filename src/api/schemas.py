@@ -20,6 +20,8 @@ class SearchItem(BaseModel):
     score: float
     combined_score: Optional[float] = None
     source_url: Optional[str] = None
+    metadata: Optional[Dict[str, Any]] = Field(default_factory=dict)
+
 
 class SearchResponse(BaseModel):
     results: List[SearchItem]
@@ -38,3 +40,4 @@ class IngestRequest(BaseModel):
 class IngestResponse(BaseModel):
     inserted: int
     ids: List[str]
+
