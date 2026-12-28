@@ -12,7 +12,7 @@ GAP = 0.35
 DEPTH = 6
 
 
-def score_pairs(pairs, batch=24):
+def score_pairs(pairs, batch=24, max_length=512):
     download(("bge",))
     folder = CACHE / "bge"
     tokenizer = AutoTokenizer.from_pretrained(folder, local_files_only=True)
@@ -34,7 +34,7 @@ def score_pairs(pairs, batch=24):
                 [pairs[j] for j in ids],
                 padding=True,
                 truncation=True,
-                max_length=512,
+                max_length=max_length,
                 return_tensors="pt",
             ).to(device)
             logits[ids] = model(**inputs).logits.flatten().float().cpu().numpy()

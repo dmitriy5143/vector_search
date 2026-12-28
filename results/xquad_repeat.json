@@ -1,0 +1,31 @@
+{
+  "unchanged_candidate_positions": 59500,
+  "candidate_positions": 59500,
+  "pairs": 25840,
+  "calls": 190,
+  "unchanged_prompts": 190,
+  "input_tokens": 279524,
+  "missing_digit_logits": 0,
+  "primary": {
+    "hit1": 0.9831932773109243,
+    "hit5": 0.9991596638655462,
+    "hit10": 1.0,
+    "mrr10": 0.9907703081232493,
+    "ndcg10": 0.9931215272617938,
+    "uncompressed_sha256": "bef280da55399124813dcb247ee4ff29e383338ffad8edceadd3c873fbf4eb99",
+    "changed_top1": 0,
+    "changed_top10": 0,
+    "correct": 1170
+  },
+  "forward": {
+    "hit1": 0.9857142857142858,
+    "hit5": 0.9991596638655462,
+    "hit10": 1.0,
+    "mrr10": 0.9918907563025209,
+    "ndcg10": 0.9939419314514696,
+    "uncompressed_sha256": "439c7d1de0e62ca62f2ad3f409064d45a8cef3a6e6f6da9d9adfe16c5ed416d1",
+    "changed_top1": 0,
+    "changed_top10": 0,
+    "correct": 1173
+  }
+}

@@ -1,0 +1,1385 @@
+{
+  "adaptive": {
+    "errors": 27,
+    "literal_matches": 2,
+    "topics": {
+      "Super_Bowl_50": 1,
+      "Computational_complexity_theory": 1,
+      "Martin_Luther": 1,
+      "Sky_(United_Kingdom)": 1,
+      "Huguenot": 2,
+      "European_Union_law": 1,
+      "Amazon_rainforest": 2,
+      "Ctenophora": 1,
+      "Black_Death": 1,
+      "Pharmacy": 1,
+      "Civil_disobedience": 6,
+      "Construction": 1,
+      "Harvard_University": 1,
+      "Jacksonville,_Florida": 2,
+      "Economic_inequality": 1,
+      "Intergovernmental_Panel_on_Climate_Change": 1,
+      "Chloroplast": 1,
+      "Scottish_Parliament": 1,
+      "French_and_Indian_War": 1
+    },
+    "routed_errors": 23,
+    "to_primary": {
+      "corrected": 16,
+      "lost": 9,
+      "both_wrong_different": 1,
+      "unchanged": 1164
+    },
+    "details": [
+      {
+        "qid": "56beca913aeaaa14008c946f",
+        "top": "Super_Bowl_50/0",
+        "gold": "Super_Bowl_50/4",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "56e1b62ecd28a01900c67aa4",
+        "top": "Computational_complexity_theory/0",
+        "gold": "Computational_complexity_theory/3",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "56f86e91aef2371900626068",
+        "top": "Martin_Luther/0",
+        "gold": "Martin_Luther/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "57097d63ed30961900e84200",
+        "top": "Nikola_Tesla/2",
+        "gold": "Sky_(United_Kingdom)/4",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "57111713a58dae1900cd6c00",
+        "top": "Huguenot/0",
+        "gold": "Huguenot/3",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "57111713a58dae1900cd6c02",
+        "top": "Huguenot/4",
+        "gold": "Huguenot/3",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "5726938af1498d1400e8e44a",
+        "top": "Victoria_(Australia)/0",
+        "gold": "European_Union_law/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572a020f6aef05140015519a",
+        "top": "Amazon_rainforest/0",
+        "gold": "Amazon_rainforest/3",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572a0bebaf94a219006aa773",
+        "top": "Amazon_rainforest/3",
+        "gold": "Amazon_rainforest/4",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5726449f1125e71900ae1928",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "57264b3edd62a815002e80aa",
+        "top": "Black_Death/4",
+        "gold": "Black_Death/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5726e08e5951b619008f8112",
+        "top": "Pharmacy/0",
+        "gold": "Pharmacy/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e07e3acd2414000e00e9",
+        "top": "Civil_disobedience/2",
+        "gold": "Civil_disobedience/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e07e3acd2414000e00ea",
+        "top": "Civil_disobedience/3",
+        "gold": "Civil_disobedience/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e715ff5b5019007da914",
+        "top": "Civil_disobedience/3",
+        "gold": "Civil_disobedience/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e715ff5b5019007da916",
+        "top": "Immune_system/1",
+        "gold": "Civil_disobedience/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e715ff5b5019007da918",
+        "top": "Civil_disobedience/0",
+        "gold": "Civil_disobedience/2",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "5728eef92ca10214002daab0",
+        "top": "Civil_disobedience/3",
+        "gold": "Civil_disobedience/4",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "57273f27dd62a815002e9a0d",
+        "top": "Construction/3",
+        "gold": "Construction/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5727de862ca10214002d9863",
+        "top": "University_of_Chicago/4",
+        "gold": "Harvard_University/4",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5727cb4b2ca10214002d9678",
+        "top": "Jacksonville,_Florida/2",
+        "gold": "Jacksonville,_Florida/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "57281ab63acd2414000df494",
+        "top": "Jacksonville,_Florida/0",
+        "gold": "Jacksonville,_Florida/3",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572a1a5c6aef051400155287",
+        "top": "Harvard_University/4",
+        "gold": "Economic_inequality/4",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "572940973f37b319004781a5",
+        "top": "Intergovernmental_Panel_on_Climate_Change/4",
+        "gold": "Intergovernmental_Panel_on_Climate_Change/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572957ad1d046914007792db",
+        "top": "Chloroplast/4",
+        "gold": "Chloroplast/0",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "572fc8a904bcaa1900d76d21",
+        "top": "Construction/4",
+        "gold": "Scottish_Parliament/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5733f1784776f41900661577",
+        "top": "Jacksonville,_Florida/2",
+        "gold": "French_and_Indian_War/2",
+        "literal_match": false,
+        "routed": true
+      }
+    ]
+  },
+  "wide": {
+    "errors": 28,
+    "literal_matches": 4,
+    "topics": {
+      "Super_Bowl_50": 1,
+      "Computational_complexity_theory": 1,
+      "Martin_Luther": 1,
+      "Sky_(United_Kingdom)": 1,
+      "Huguenot": 2,
+      "European_Union_law": 1,
+      "Amazon_rainforest": 1,
+      "Ctenophora": 4,
+      "Black_Death": 1,
+      "Geology": 1,
+      "Pharmacy": 1,
+      "Civil_disobedience": 4,
+      "Construction": 1,
+      "Harvard_University": 1,
+      "Jacksonville,_Florida": 2,
+      "Economic_inequality": 1,
+      "Chloroplast": 1,
+      "Prime_number": 1,
+      "Rhine": 1,
+      "Scottish_Parliament": 1
+    },
+    "routed_errors": 24,
+    "to_primary": {
+      "corrected": 13,
+      "lost": 5,
+      "both_wrong_different": 2,
+      "unchanged": 1170
+    },
+    "details": [
+      {
+        "qid": "56beca913aeaaa14008c946f",
+        "top": "Super_Bowl_50/0",
+        "gold": "Super_Bowl_50/4",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "56e1b62ecd28a01900c67aa4",
+        "top": "Computational_complexity_theory/0",
+        "gold": "Computational_complexity_theory/3",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "56f86e91aef2371900626068",
+        "top": "Martin_Luther/0",
+        "gold": "Martin_Luther/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "57097d63ed30961900e84200",
+        "top": "Nikola_Tesla/2",
+        "gold": "Sky_(United_Kingdom)/4",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "57111713a58dae1900cd6c00",
+        "top": "Huguenot/0",
+        "gold": "Huguenot/3",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "57111713a58dae1900cd6c02",
+        "top": "Huguenot/4",
+        "gold": "Huguenot/3",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "5726938af1498d1400e8e44a",
+        "top": "Harvard_University/4",
+        "gold": "European_Union_law/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572a020f6aef05140015519a",
+        "top": "Amazon_rainforest/0",
+        "gold": "Amazon_rainforest/3",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5725c91e38643c19005acced",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5725c91e38643c19005accee",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "5726449f1125e71900ae1928",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5726449f1125e71900ae192b",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "57264b3edd62a815002e80aa",
+        "top": "Black_Death/4",
+        "gold": "Black_Death/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572663a9f1498d1400e8ddf6",
+        "top": "Rhine/2",
+        "gold": "Geology/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5726e08e5951b619008f8112",
+        "top": "Pharmacy/0",
+        "gold": "Pharmacy/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e07e3acd2414000e00ea",
+        "top": "Civil_disobedience/3",
+        "gold": "Civil_disobedience/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e715ff5b5019007da914",
+        "top": "Civil_disobedience/3",
+        "gold": "Civil_disobedience/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e715ff5b5019007da918",
+        "top": "Civil_disobedience/0",
+        "gold": "Civil_disobedience/2",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "5728eef92ca10214002daab0",
+        "top": "Civil_disobedience/3",
+        "gold": "Civil_disobedience/4",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "57273f27dd62a815002e9a0d",
+        "top": "Construction/3",
+        "gold": "Construction/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5727de862ca10214002d9863",
+        "top": "University_of_Chicago/4",
+        "gold": "Harvard_University/4",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5727cb4b2ca10214002d9678",
+        "top": "Jacksonville,_Florida/2",
+        "gold": "Jacksonville,_Florida/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "57281ab63acd2414000df494",
+        "top": "Jacksonville,_Florida/0",
+        "gold": "Jacksonville,_Florida/3",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572a1a5c6aef051400155287",
+        "top": "Harvard_University/4",
+        "gold": "Economic_inequality/4",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "572957ad1d046914007792db",
+        "top": "Chloroplast/4",
+        "gold": "Chloroplast/0",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "5729a26d6aef05140015505d",
+        "top": "Prime_number/0",
+        "gold": "Prime_number/4",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572fffb404bcaa1900d76fef",
+        "top": "Rhine/2",
+        "gold": "Rhine/3",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572fc8a904bcaa1900d76d21",
+        "top": "Construction/4",
+        "gold": "Scottish_Parliament/2",
+        "literal_match": false,
+        "routed": true
+      }
+    ]
+  },
+  "forward": {
+    "errors": 17,
+    "literal_matches": 4,
+    "topics": {
+      "Computational_complexity_theory": 1,
+      "Huguenot": 1,
+      "European_Union_law": 1,
+      "Ctenophora": 2,
+      "Black_Death": 1,
+      "Pharmacy": 1,
+      "Civil_disobedience": 3,
+      "Harvard_University": 2,
+      "Economic_inequality": 2,
+      "Chloroplast": 2,
+      "Scottish_Parliament": 1
+    },
+    "routed_errors": 13,
+    "to_primary": {
+      "corrected": 1,
+      "lost": 4,
+      "both_wrong_different": 1,
+      "unchanged": 1184
+    },
+    "details": [
+      {
+        "qid": "56e1b62ecd28a01900c67aa4",
+        "top": "Computational_complexity_theory/0",
+        "gold": "Computational_complexity_theory/3",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "57111713a58dae1900cd6c02",
+        "top": "Huguenot/4",
+        "gold": "Huguenot/3",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "5726938af1498d1400e8e44a",
+        "top": "Victoria_(Australia)/0",
+        "gold": "European_Union_law/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5725c91e38643c19005accee",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "5726449f1125e71900ae192b",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "57264b3edd62a815002e80ac",
+        "top": "Black_Death/2",
+        "gold": "Black_Death/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5726e08e5951b619008f8112",
+        "top": "Pharmacy/0",
+        "gold": "Pharmacy/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e715ff5b5019007da914",
+        "top": "Civil_disobedience/1",
+        "gold": "Civil_disobedience/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e715ff5b5019007da918",
+        "top": "Civil_disobedience/0",
+        "gold": "Civil_disobedience/2",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "5728eb1a3acd2414000e01c7",
+        "top": "United_Methodist_Church/3",
+        "gold": "Civil_disobedience/3",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5727aec03acd2414000de991",
+        "top": "University_of_Chicago/2",
+        "gold": "Harvard_University/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5727cc15ff5b5019007d9576",
+        "top": "Harvard_University/0",
+        "gold": "Harvard_University/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "572a1046af94a219006aa78e",
+        "top": "Economic_inequality/1",
+        "gold": "Economic_inequality/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572a1a5c6aef051400155287",
+        "top": "Harvard_University/4",
+        "gold": "Economic_inequality/4",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "572957ad1d046914007792db",
+        "top": "Chloroplast/4",
+        "gold": "Chloroplast/0",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "572957ad1d046914007792dc",
+        "top": "Immune_system/4",
+        "gold": "Chloroplast/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572fc8a904bcaa1900d76d21",
+        "top": "Construction/4",
+        "gold": "Scottish_Parliament/2",
+        "literal_match": false,
+        "routed": true
+      }
+    ]
+  },
+  "reverse": {
+    "errors": 21,
+    "literal_matches": 4,
+    "topics": {
+      "Computational_complexity_theory": 1,
+      "Huguenot": 1,
+      "European_Union_law": 1,
+      "Ctenophora": 2,
+      "Black_Death": 1,
+      "Pharmacy": 1,
+      "Civil_disobedience": 7,
+      "Harvard_University": 1,
+      "Jacksonville,_Florida": 1,
+      "Economic_inequality": 2,
+      "Chloroplast": 2,
+      "Prime_number": 1
+    },
+    "routed_errors": 17,
+    "to_primary": {
+      "corrected": 4,
+      "lost": 3,
+      "both_wrong_different": 1,
+      "unchanged": 1182
+    },
+    "details": [
+      {
+        "qid": "56e1b62ecd28a01900c67aa4",
+        "top": "Computational_complexity_theory/0",
+        "gold": "Computational_complexity_theory/3",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "57111713a58dae1900cd6c02",
+        "top": "Huguenot/4",
+        "gold": "Huguenot/3",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "5726938af1498d1400e8e44a",
+        "top": "Victoria_(Australia)/0",
+        "gold": "European_Union_law/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5725c91e38643c19005acced",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5726449f1125e71900ae1928",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "57264b3edd62a815002e80ac",
+        "top": "Black_Death/2",
+        "gold": "Black_Death/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5726e08e5951b619008f8112",
+        "top": "Pharmacy/0",
+        "gold": "Pharmacy/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728202c4b864d19001644f0",
+        "top": "Civil_disobedience/0",
+        "gold": "Civil_disobedience/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e07e3acd2414000e00ed",
+        "top": "Civil_disobedience/4",
+        "gold": "Civil_disobedience/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "5728e715ff5b5019007da914",
+        "top": "Civil_disobedience/1",
+        "gold": "Civil_disobedience/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e715ff5b5019007da917",
+        "top": "Civil_disobedience/1",
+        "gold": "Civil_disobedience/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e715ff5b5019007da918",
+        "top": "Civil_disobedience/0",
+        "gold": "Civil_disobedience/2",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "5728eb1a3acd2414000e01c5",
+        "top": "Civil_disobedience/2",
+        "gold": "Civil_disobedience/3",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728eb1a3acd2414000e01c7",
+        "top": "United_Methodist_Church/3",
+        "gold": "Civil_disobedience/3",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5727cc15ff5b5019007d9576",
+        "top": "Harvard_University/0",
+        "gold": "Harvard_University/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "5727cb4b2ca10214002d9678",
+        "top": "Jacksonville,_Florida/2",
+        "gold": "Jacksonville,_Florida/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "572a1046af94a219006aa78e",
+        "top": "Economic_inequality/1",
+        "gold": "Economic_inequality/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572a1a5c6aef051400155287",
+        "top": "Harvard_University/4",
+        "gold": "Economic_inequality/4",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "572957ad1d046914007792db",
+        "top": "Chloroplast/4",
+        "gold": "Chloroplast/0",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "572957ad1d046914007792dc",
+        "top": "Immune_system/4",
+        "gold": "Chloroplast/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5729a26d6aef05140015505d",
+        "top": "Prime_number/0",
+        "gold": "Prime_number/4",
+        "literal_match": false,
+        "routed": true
+      }
+    ]
+  },
+  "balanced": {
+    "errors": 23,
+    "literal_matches": 5,
+    "topics": {
+      "Computational_complexity_theory": 1,
+      "Huguenot": 1,
+      "European_Union_law": 1,
+      "Ctenophora": 4,
+      "Black_Death": 1,
+      "Pharmacy": 1,
+      "Civil_disobedience": 5,
+      "Harvard_University": 2,
+      "Jacksonville,_Florida": 1,
+      "Economic_inequality": 2,
+      "Chloroplast": 2,
+      "Prime_number": 1,
+      "Scottish_Parliament": 1
+    },
+    "routed_errors": 19,
+    "to_primary": {
+      "corrected": 3,
+      "lost": 0,
+      "both_wrong_different": 1,
+      "unchanged": 1186
+    },
+    "details": [
+      {
+        "qid": "56e1b62ecd28a01900c67aa4",
+        "top": "Computational_complexity_theory/0",
+        "gold": "Computational_complexity_theory/3",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "57111713a58dae1900cd6c02",
+        "top": "Huguenot/4",
+        "gold": "Huguenot/3",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "5726938af1498d1400e8e44a",
+        "top": "Victoria_(Australia)/0",
+        "gold": "European_Union_law/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5725c91e38643c19005acced",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5725c91e38643c19005accee",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "5726449f1125e71900ae1928",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5726449f1125e71900ae192b",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "57264b3edd62a815002e80ac",
+        "top": "Black_Death/2",
+        "gold": "Black_Death/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5726e08e5951b619008f8112",
+        "top": "Pharmacy/0",
+        "gold": "Pharmacy/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e715ff5b5019007da914",
+        "top": "Civil_disobedience/1",
+        "gold": "Civil_disobedience/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e715ff5b5019007da917",
+        "top": "Civil_disobedience/1",
+        "gold": "Civil_disobedience/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e715ff5b5019007da918",
+        "top": "Civil_disobedience/0",
+        "gold": "Civil_disobedience/2",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "5728eb1a3acd2414000e01c5",
+        "top": "Civil_disobedience/4",
+        "gold": "Civil_disobedience/3",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728eb1a3acd2414000e01c7",
+        "top": "United_Methodist_Church/3",
+        "gold": "Civil_disobedience/3",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5727aec03acd2414000de991",
+        "top": "University_of_Chicago/2",
+        "gold": "Harvard_University/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5727cc15ff5b5019007d9576",
+        "top": "Harvard_University/0",
+        "gold": "Harvard_University/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "5727cb4b2ca10214002d9678",
+        "top": "Jacksonville,_Florida/2",
+        "gold": "Jacksonville,_Florida/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "572a1046af94a219006aa78e",
+        "top": "Economic_inequality/1",
+        "gold": "Economic_inequality/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572a1a5c6aef051400155287",
+        "top": "Harvard_University/4",
+        "gold": "Economic_inequality/4",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "572957ad1d046914007792db",
+        "top": "Chloroplast/4",
+        "gold": "Chloroplast/0",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "572957ad1d046914007792dc",
+        "top": "Immune_system/4",
+        "gold": "Chloroplast/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5729a26d6aef05140015505d",
+        "top": "Prime_number/0",
+        "gold": "Prime_number/4",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572fc8a904bcaa1900d76d21",
+        "top": "Construction/4",
+        "gold": "Scottish_Parliament/2",
+        "literal_match": false,
+        "routed": true
+      }
+    ]
+  },
+  "primary": {
+    "errors": 20,
+    "literal_matches": 5,
+    "topics": {
+      "Computational_complexity_theory": 1,
+      "Huguenot": 1,
+      "European_Union_law": 1,
+      "Ctenophora": 4,
+      "Black_Death": 1,
+      "Pharmacy": 1,
+      "Civil_disobedience": 3,
+      "Harvard_University": 1,
+      "Jacksonville,_Florida": 1,
+      "Economic_inequality": 2,
+      "Chloroplast": 2,
+      "Prime_number": 1,
+      "Scottish_Parliament": 1
+    },
+    "routed_errors": 16,
+    "to_primary": {
+      "corrected": 0,
+      "lost": 0,
+      "both_wrong_different": 0,
+      "unchanged": 1190
+    },
+    "details": [
+      {
+        "qid": "56e1b62ecd28a01900c67aa4",
+        "top": "Computational_complexity_theory/0",
+        "gold": "Computational_complexity_theory/3",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "57111713a58dae1900cd6c02",
+        "top": "Huguenot/4",
+        "gold": "Huguenot/3",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "5726938af1498d1400e8e44a",
+        "top": "Victoria_(Australia)/0",
+        "gold": "European_Union_law/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5725c91e38643c19005acced",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5725c91e38643c19005accee",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "5726449f1125e71900ae1928",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5726449f1125e71900ae192b",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "57264b3edd62a815002e80ac",
+        "top": "Black_Death/2",
+        "gold": "Black_Death/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5726e08e5951b619008f8112",
+        "top": "Pharmacy/0",
+        "gold": "Pharmacy/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e715ff5b5019007da914",
+        "top": "Civil_disobedience/1",
+        "gold": "Civil_disobedience/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e715ff5b5019007da918",
+        "top": "Civil_disobedience/0",
+        "gold": "Civil_disobedience/2",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "5728eb1a3acd2414000e01c7",
+        "top": "United_Methodist_Church/3",
+        "gold": "Civil_disobedience/3",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5727cc15ff5b5019007d9576",
+        "top": "Harvard_University/0",
+        "gold": "Harvard_University/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "5727cb4b2ca10214002d9678",
+        "top": "Jacksonville,_Florida/2",
+        "gold": "Jacksonville,_Florida/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "572a1046af94a219006aa78e",
+        "top": "Economic_inequality/1",
+        "gold": "Economic_inequality/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572a1a5c6aef051400155287",
+        "top": "Harvard_University/4",
+        "gold": "Economic_inequality/4",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "572957ad1d046914007792db",
+        "top": "Chloroplast/4",
+        "gold": "Chloroplast/0",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "572957ad1d046914007792dc",
+        "top": "Chloroplast/4",
+        "gold": "Chloroplast/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5729a26d6aef05140015505d",
+        "top": "Prime_number/0",
+        "gold": "Prime_number/4",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572fc8a904bcaa1900d76d21",
+        "top": "Construction/4",
+        "gold": "Scottish_Parliament/2",
+        "literal_match": false,
+        "routed": true
+      }
+    ]
+  },
+  "mini100": {
+    "errors": 31,
+    "literal_matches": 4,
+    "topics": {
+      "Super_Bowl_50": 1,
+      "Computational_complexity_theory": 1,
+      "Martin_Luther": 1,
+      "Sky_(United_Kingdom)": 1,
+      "Huguenot": 2,
+      "European_Union_law": 1,
+      "Amazon_rainforest": 1,
+      "Ctenophora": 4,
+      "Black_Death": 3,
+      "Geology": 1,
+      "Pharmacy": 1,
+      "Civil_disobedience": 4,
+      "Construction": 1,
+      "Harvard_University": 1,
+      "Jacksonville,_Florida": 2,
+      "Economic_inequality": 1,
+      "Kenya": 1,
+      "Chloroplast": 1,
+      "Prime_number": 1,
+      "Rhine": 1,
+      "Scottish_Parliament": 1
+    },
+    "routed_errors": 26,
+    "to_primary": {
+      "corrected": 16,
+      "lost": 5,
+      "both_wrong_different": 2,
+      "unchanged": 1167
+    },
+    "details": [
+      {
+        "qid": "56beca913aeaaa14008c946f",
+        "top": "Super_Bowl_50/0",
+        "gold": "Super_Bowl_50/4",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "56e1b62ecd28a01900c67aa4",
+        "top": "Computational_complexity_theory/0",
+        "gold": "Computational_complexity_theory/3",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "56f86e91aef2371900626068",
+        "top": "Martin_Luther/0",
+        "gold": "Martin_Luther/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "57097d63ed30961900e84200",
+        "top": "Nikola_Tesla/2",
+        "gold": "Sky_(United_Kingdom)/4",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "57111713a58dae1900cd6c00",
+        "top": "Huguenot/0",
+        "gold": "Huguenot/3",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "57111713a58dae1900cd6c02",
+        "top": "Huguenot/4",
+        "gold": "Huguenot/3",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "5726938af1498d1400e8e44a",
+        "top": "Harvard_University/4",
+        "gold": "European_Union_law/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572a020f6aef05140015519a",
+        "top": "Amazon_rainforest/0",
+        "gold": "Amazon_rainforest/3",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5725c91e38643c19005acced",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5725c91e38643c19005accee",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "5726449f1125e71900ae1928",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5726449f1125e71900ae192b",
+        "top": "Ctenophora/3",
+        "gold": "Ctenophora/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "57264b3edd62a815002e80aa",
+        "top": "Black_Death/4",
+        "gold": "Black_Death/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "57264f18f1498d1400e8dbae",
+        "top": "Islamism/4",
+        "gold": "Black_Death/1",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "5726534d708984140094c270",
+        "top": "Islamism/4",
+        "gold": "Black_Death/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572663a9f1498d1400e8ddf6",
+        "top": "Rhine/2",
+        "gold": "Geology/0",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5726e08e5951b619008f8112",
+        "top": "Pharmacy/0",
+        "gold": "Pharmacy/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e07e3acd2414000e00ea",
+        "top": "Civil_disobedience/3",
+        "gold": "Civil_disobedience/1",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e715ff5b5019007da914",
+        "top": "Civil_disobedience/3",
+        "gold": "Civil_disobedience/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5728e715ff5b5019007da918",
+        "top": "Civil_disobedience/0",
+        "gold": "Civil_disobedience/2",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "5728eef92ca10214002daab0",
+        "top": "Civil_disobedience/3",
+        "gold": "Civil_disobedience/4",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "57273f27dd62a815002e9a0d",
+        "top": "Construction/3",
+        "gold": "Construction/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5727de862ca10214002d9863",
+        "top": "University_of_Chicago/4",
+        "gold": "Harvard_University/4",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "5727cb4b2ca10214002d9678",
+        "top": "Jacksonville,_Florida/2",
+        "gold": "Jacksonville,_Florida/1",
+        "literal_match": true,
+        "routed": true
+      },
+      {
+        "qid": "57281ab63acd2414000df494",
+        "top": "Jacksonville,_Florida/0",
+        "gold": "Jacksonville,_Florida/3",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572a1a5c6aef051400155287",
+        "top": "Harvard_University/4",
+        "gold": "Economic_inequality/4",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "572914f46aef051400154a46",
+        "top": "Harvard_University/4",
+        "gold": "Kenya/2",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572957ad1d046914007792db",
+        "top": "Chloroplast/4",
+        "gold": "Chloroplast/0",
+        "literal_match": false,
+        "routed": false
+      },
+      {
+        "qid": "5729a26d6aef05140015505d",
+        "top": "Prime_number/0",
+        "gold": "Prime_number/4",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572fffb404bcaa1900d76fef",
+        "top": "Rhine/2",
+        "gold": "Rhine/3",
+        "literal_match": false,
+        "routed": true
+      },
+      {
+        "qid": "572fc8a904bcaa1900d76d21",
+        "top": "Construction/4",
+        "gold": "Scottish_Parliament/2",
+        "literal_match": false,
+        "routed": true
+      }
+    ]
+  }
+}
