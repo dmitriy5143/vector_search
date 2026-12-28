@@ -1,0 +1,95 @@
+{
+  "model": "MilyaShams/rubert-russian-qa-sberquad",
+  "revision": "e91859a0f4e34ce2208074dd14b94d7c932614cf",
+  "sha256": {
+    "config.json": "cfee5ec82c22a636c3f049847d011ccd971d9f112954f5ed687f603e737cf6f8",
+    "tokenizer.json": "aa68ce2535cea6f63667df615622150c10a72aae14e5ec44285edc4d1c88708a",
+    "tokenizer_config.json": "66a1a94b8a89c49d8fdfb486c0b0d2cd3e237efae4c89ce877d7661ff919e088",
+    "special_tokens_map.json": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6",
+    "vocab.txt": "78106a3d3ae8600d1ba573b967b9bb731d2c2282957cbc6e26ab20935c3da02b",
+    "model.safetensors": "914ea4c6ed9ad12f0e7483d2568a9e88161a4b42c18ba1b1f3710ba0282bc576"
+  },
+  "labels_sha256": "a6471d4750ca0dea3920d44897dc548cc1f071921698d46ac0ec48e8fa56253c",
+  "cascade_sha256": "d122dc2458b59145de63f71d9185e1713b13c907c1baf1e87a2d68abd70722cc",
+  "spans_sha256": "b2c40b446428e427e4f8174dc18afcb8dd25748894224f3b440b930176750426",
+  "columns": [
+    "doc",
+    "start",
+    "length"
+  ],
+  "device": "mps",
+  "dtype": "float32",
+  "batch_size": 32,
+  "torch": "2.16.0",
+  "transformers": "4.57.6",
+  "window": 512,
+  "overlap": 96,
+  "max_answer": 30,
+  "unique_inputs": 5986,
+  "windows": 5995,
+  "summary": {
+    "oracle": {
+      "n": 5036,
+      "hit1": 1.0,
+      "raw_accuracy": 0.4948371723590151,
+      "em": 0.6332406671961874,
+      "f1": 0.8343052226147801,
+      "squad_v1_em": 0.6330420969023034,
+      "squad_v1_f1": 0.8339552312235694
+    },
+    "oracle128": {
+      "n": 5036,
+      "hit1": 1.0,
+      "raw_accuracy": 0.4868943606036537,
+      "em": 0.6231135822081016,
+      "f1": 0.8211308889251194,
+      "squad_v1_em": 0.6229150119142176,
+      "squad_v1_f1": 0.8207700075727659
+    },
+    "oracle512": {
+      "n": 512,
+      "hit1": 1.0,
+      "raw_accuracy": 0.484375,
+      "em": 0.59375,
+      "f1": 0.8246325542085056,
+      "squad_v1_em": 0.59375,
+      "squad_v1_f1": 0.8244122335290347
+    },
+    "cascade512": {
+      "n": 512,
+      "hit1": 0.9765625,
+      "raw_accuracy": 0.47265625,
+      "em": 0.578125,
+      "f1": 0.8052175616489818,
+      "squad_v1_em": 0.578125,
+      "squad_v1_f1": 0.8049972409695109
+    },
+    "cascade512_128": {
+      "n": 512,
+      "hit1": 0.9765625,
+      "raw_accuracy": 0.458984375,
+      "em": 0.564453125,
+      "f1": 0.787508662551308,
+      "squad_v1_em": 0.564453125,
+      "squad_v1_f1": 0.7872461105590466
+    },
+    "questions64": {
+      "n": 64,
+      "hit1": 1.0,
+      "raw_accuracy": 0.671875,
+      "em": 0.6875,
+      "f1": 0.8157026681286549,
+      "squad_v1_em": 0.6875,
+      "squad_v1_f1": 0.8157026681286549
+    },
+    "questions64_128": {
+      "n": 64,
+      "hit1": 1.0,
+      "raw_accuracy": 0.671875,
+      "em": 0.6875,
+      "f1": 0.8157026681286549,
+      "squad_v1_em": 0.6875,
+      "squad_v1_f1": 0.8157026681286549
+    }
+  }
+}

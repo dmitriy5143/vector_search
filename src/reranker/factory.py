@@ -1,33 +1,23 @@
-import logging
-from typing import Optional, Dict, Any
-from .cross_encoder import CrossEncoderReranker
+from threading import Lock
 
-_log = logging.getLogger(__name__)
+from src.core.config import settings
+from src.reranker.cross_encoder import DEFAULT_MODEL, MODELS, CrossEncoderReranker
+
 
 class RerankerFactory:
-    """Фабрика для создания реранкеров"""
-    
-    _instance = None
-    
-    @classmethod
-    def get_instance(cls):
-        if cls._instance is None:
-            cls._instance = RerankerFactory()
-        return cls._instance
-    
+    """Keep only the most recently used model resident."""
+
     def __init__(self):
-        self._rerankers: Dict[str, CrossEncoderReranker] = {}
-    
-    def get_reranker(
-        self, 
-        model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
-    ) -> CrossEncoderReranker:
-        """Получить или создать реранкер"""
-        if model_name not in self._rerankers:
-            _log.info(f"Creating new reranker: {model_name}")
-            self._rerankers[model_name] = CrossEncoderReranker(model_name)
-        return self._rerankers[model_name]
-    
-    def clear_cache(self):
-        """Очистить кэш реранкеров (для перезагрузки моделей)"""
-        self._rerankers.clear()
+        self._lock = Lock()
+        self._name = None
+        self._model = None
+
+    def get_reranker(self, model_name: str = DEFAULT_MODEL) -> CrossEncoderReranker:
+        if model_name not in MODELS:
+            raise ValueError("Unsupported reranker")
+        with self._lock:
+            if model_name != self._name:
+                path = settings.reranker_path if model_name == DEFAULT_MODEL else None
+                self._model = CrossEncoderReranker(path or model_name)
+                self._name = model_name
+            return self._model

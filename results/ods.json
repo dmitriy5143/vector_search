@@ -1,0 +1,140 @@
+{
+  "source": "https://github.com/DanilaLobanovv/rag-qa-ru/tree/d328e69cee91b9a1a186d5176e458c823f06e552",
+  "source_sha256": {
+    "reports/generation_samples.csv": "484e1b7a38b241e8598826837050c83c439a3b73a60b51493007d89be1003948",
+    "reports/retrieval_metrics.json": "012fc72412511a0df1b3962235ee09d44b41948927cbf17d5c79c7964ac753d4",
+    "src/rag.py": "33a603544746303c079e9cc47c7ae7a04328e4962ecfa95fdd004235f7762b4d",
+    "src/eval_retrieval.py": "a819b015d8a5957fb877a3981659940ff5f846e996dda3d8d26bfcf5107de4ba",
+    "src/eval_generation.py": "b5de3e8032c9aa2fdcba2f2a8fa092aad13881cdf05018cf0f751a191fd95ea6"
+  },
+  "documents": 3971,
+  "split": "validation",
+  "random_state": 42,
+  "public_question_prefix_sha256": "ea31fde44aa09ec811ee9221e8bc9db1efc85c05482d4078028f4d0356584a77",
+  "subsets": {
+    "2000": {
+      "question_ids_sha256": "93e2dc6afa6df352ef97bf96afdb611e2323d907446b733c0659b22309658fae",
+      "published": {
+        "BM25": {
+          "Recall@1": 0.899,
+          "Recall@3": 0.9535,
+          "Recall@5": 0.9655,
+          "Recall@10": 0.9775,
+          "MRR@10": 0.9279
+        },
+        "Dense (multilingual-e5-small)": {
+          "Recall@1": 0.806,
+          "Recall@3": 0.9175,
+          "Recall@5": 0.9415,
+          "Recall@10": 0.962,
+          "MRR@10": 0.8659
+        },
+        "Hybrid RRF (BM25 + Dense)": {
+          "Recall@1": 0.9025,
+          "Recall@3": 0.9595,
+          "Recall@5": 0.9765,
+          "Recall@10": 0.988,
+          "MRR@10": 0.9333
+        }
+      },
+      "local": {
+        "stem": {
+          "Recall@1": 0.9115,
+          "Recall@3": 0.961,
+          "Recall@5": 0.968,
+          "Recall@10": 0.9765,
+          "MRR@10": 0.9372621031746032
+        },
+        "e5": {
+          "Recall@1": 0.8055,
+          "Recall@3": 0.9175,
+          "Recall@5": 0.9415,
+          "Recall@10": 0.962,
+          "MRR@10": 0.8656767857142856
+        },
+        "rrf": {
+          "Recall@1": 0.89,
+          "Recall@3": 0.965,
+          "Recall@5": 0.983,
+          "Recall@10": 0.992,
+          "MRR@10": 0.9301757936507936
+        },
+        "linear": {
+          "Recall@1": 0.954,
+          "Recall@3": 0.983,
+          "Recall@5": 0.989,
+          "Recall@10": 0.992,
+          "MRR@10": 0.9692803571428572
+        },
+        "cascade": {
+          "Recall@1": 0.969,
+          "Recall@3": 0.9905,
+          "Recall@5": 0.9925,
+          "Recall@10": 0.995,
+          "MRR@10": 0.9799311507936509
+        }
+      },
+      "local_bge_pairs": 6606,
+      "local_bge_queries": 530
+    },
+    "500": {
+      "question_ids_sha256": "b1f5c8d98887b939318239d1910078e3a5e4325c31d166da46fa1fbb0bc94165",
+      "published": {
+        "Hybrid RRF (BM25 + Dense) [subset 500]": {
+          "Recall@1": 0.916,
+          "Recall@3": 0.964,
+          "Recall@5": 0.98,
+          "Recall@10": 0.99,
+          "MRR@10": 0.9429
+        },
+        "Hybrid RRF (BM25 + Dense) + rerank (bge-reranker-v2-m3) [subset 500]": {
+          "Recall@1": 0.972,
+          "Recall@3": 0.994,
+          "Recall@5": 0.994,
+          "Recall@10": 0.996,
+          "MRR@10": 0.9823
+        }
+      },
+      "local": {
+        "stem": {
+          "Recall@1": 0.916,
+          "Recall@3": 0.964,
+          "Recall@5": 0.972,
+          "Recall@10": 0.978,
+          "MRR@10": 0.9413333333333332
+        },
+        "e5": {
+          "Recall@1": 0.818,
+          "Recall@3": 0.932,
+          "Recall@5": 0.946,
+          "Recall@10": 0.966,
+          "MRR@10": 0.8773095238095238
+        },
+        "rrf": {
+          "Recall@1": 0.894,
+          "Recall@3": 0.97,
+          "Recall@5": 0.984,
+          "Recall@10": 0.996,
+          "MRR@10": 0.9354857142857143
+        },
+        "linear": {
+          "Recall@1": 0.96,
+          "Recall@3": 0.982,
+          "Recall@5": 0.988,
+          "Recall@10": 0.996,
+          "MRR@10": 0.9724547619047619
+        },
+        "cascade": {
+          "Recall@1": 0.972,
+          "Recall@3": 0.988,
+          "Recall@5": 0.99,
+          "Recall@10": 0.996,
+          "MRR@10": 0.9801857142857143
+        }
+      },
+      "local_bge_pairs": 1438,
+      "local_bge_queries": 126,
+      "reference_bge_pairs_from_code": 10000
+    }
+  }
+}

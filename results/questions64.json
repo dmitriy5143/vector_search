@@ -1,0 +1,4046 @@
+{
+  "model": "qwen3.8-27b",
+  "labels_sha256": "a6471d4750ca0dea3920d44897dc548cc1f071921698d46ac0ec48e8fa56253c",
+  "summary": {
+    "n": 64,
+    "methods": {
+      "legacy": {
+        "correct": 55,
+        "hit1": 0.859375,
+        "em": 0.671875,
+        "f1": 0.8064732142857143,
+        "abstain": 9
+      },
+      "stem": {
+        "correct": 60,
+        "hit1": 0.9375,
+        "em": 0.75,
+        "f1": 0.8845982142857143,
+        "abstain": 4
+      },
+      "e5": {
+        "correct": 62,
+        "hit1": 0.96875,
+        "em": 0.78125,
+        "f1": 0.9158482142857143,
+        "abstain": 2
+      },
+      "rrf": {
+        "correct": 62,
+        "hit1": 0.96875,
+        "em": 0.78125,
+        "f1": 0.9158482142857143,
+        "abstain": 2
+      },
+      "blend": {
+        "correct": 62,
+        "hit1": 0.96875,
+        "em": 0.78125,
+        "f1": 0.9158482142857143,
+        "abstain": 2
+      },
+      "linear": {
+        "correct": 62,
+        "hit1": 0.96875,
+        "em": 0.78125,
+        "f1": 0.9158482142857143,
+        "abstain": 2
+      },
+      "adaptive": {
+        "correct": 64,
+        "hit1": 1.0,
+        "em": 0.8125,
+        "f1": 0.9470982142857143,
+        "abstain": 0
+      },
+      "agent": {
+        "correct": 61,
+        "hit1": 0.953125,
+        "em": 0.78125,
+        "f1": 0.9158482142857143,
+        "abstain": 2
+      }
+    },
+    "extra_searches": 15,
+    "bge_pairs": 162,
+    "linear_minus_legacy": {
+      "delta": 0.109375,
+      "ci95": [
+        0.03125,
+        0.203125
+      ],
+      "wins": 8,
+      "losses": 1
+    }
+  },
+  "records": [
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 759,
+          "start": 287,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 759,
+          "start": 287,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 759,
+          "start": 287,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 759,
+          "start": 287,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 759,
+          "start": 287,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 759,
+          "start": 287,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 759,
+          "start": 287,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 759,
+          "start": 287,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 1223,
+          "start": 800,
+          "length": 15,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "stem": {
+          "doc": 1223,
+          "start": 800,
+          "length": 15,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "e5": {
+          "doc": 1223,
+          "start": 800,
+          "length": 15,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "rrf": {
+          "doc": 1223,
+          "start": 800,
+          "length": 15,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "blend": {
+          "doc": 1223,
+          "start": 800,
+          "length": 15,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "linear": {
+          "doc": 1223,
+          "start": 800,
+          "length": 15,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "adaptive": {
+          "doc": 1223,
+          "start": 800,
+          "length": 15,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "agent": {
+          "doc": 1223,
+          "start": 800,
+          "length": 15,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        }
+      }
+    },
+    {
+      "pairs": 6,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 949,
+          "start": 65,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 949,
+          "start": 65,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 949,
+          "start": 65,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 949,
+          "start": 65,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 949,
+          "start": 65,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 949,
+          "start": 65,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 949,
+          "start": 65,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 949,
+          "start": 65,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 6,
+      "actions": 2,
+      "methods": {
+        "legacy": {
+          "doc": 2895,
+          "start": 346,
+          "length": 47,
+          "em": 0.0,
+          "f1": 0.8571428571428571
+        },
+        "stem": {
+          "doc": 2895,
+          "start": 346,
+          "length": 47,
+          "em": 0.0,
+          "f1": 0.8571428571428571
+        },
+        "e5": {
+          "doc": 2895,
+          "start": 346,
+          "length": 47,
+          "em": 0.0,
+          "f1": 0.8571428571428571
+        },
+        "rrf": {
+          "doc": 2895,
+          "start": 346,
+          "length": 47,
+          "em": 0.0,
+          "f1": 0.8571428571428571
+        },
+        "blend": {
+          "doc": 2895,
+          "start": 346,
+          "length": 47,
+          "em": 0.0,
+          "f1": 0.8571428571428571
+        },
+        "linear": {
+          "doc": 2895,
+          "start": 346,
+          "length": 47,
+          "em": 0.0,
+          "f1": 0.8571428571428571
+        },
+        "adaptive": {
+          "doc": 2895,
+          "start": 346,
+          "length": 47,
+          "em": 0.0,
+          "f1": 0.8571428571428571
+        },
+        "agent": {
+          "doc": 2895,
+          "start": 346,
+          "length": 47,
+          "em": 0.0,
+          "f1": 0.8571428571428571
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 347,
+          "start": 836,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 347,
+          "start": 836,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 347,
+          "start": 836,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 347,
+          "start": 836,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 347,
+          "start": 836,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 347,
+          "start": 836,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 347,
+          "start": 836,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 347,
+          "start": 836,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 2,
+      "methods": {
+        "legacy": {
+          "doc": 333,
+          "start": 411,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 333,
+          "start": 411,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 333,
+          "start": 411,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 333,
+          "start": 411,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 333,
+          "start": 411,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 333,
+          "start": 411,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 333,
+          "start": 411,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 333,
+          "start": 411,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 2868,
+          "start": 495,
+          "length": 30,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 2868,
+          "start": 495,
+          "length": 30,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 2868,
+          "start": 495,
+          "length": 30,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 2868,
+          "start": 495,
+          "length": 30,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 2868,
+          "start": 495,
+          "length": 30,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 2868,
+          "start": 495,
+          "length": 30,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 2868,
+          "start": 495,
+          "length": 30,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 2868,
+          "start": 495,
+          "length": 30,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 2391,
+          "start": 291,
+          "length": 25,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 2391,
+          "start": 291,
+          "length": 25,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 2391,
+          "start": 291,
+          "length": 25,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 2391,
+          "start": 291,
+          "length": 25,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 2391,
+          "start": 291,
+          "length": 25,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 2391,
+          "start": 291,
+          "length": 25,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 2391,
+          "start": 291,
+          "length": 25,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 2391,
+          "start": 291,
+          "length": 25,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 6,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 181,
+          "start": 83,
+          "length": 13,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "stem": {
+          "doc": 181,
+          "start": 83,
+          "length": 13,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "e5": {
+          "doc": 181,
+          "start": 83,
+          "length": 13,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "rrf": {
+          "doc": 181,
+          "start": 83,
+          "length": 13,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "blend": {
+          "doc": 181,
+          "start": 83,
+          "length": 13,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "linear": {
+          "doc": 181,
+          "start": 83,
+          "length": 13,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "adaptive": {
+          "doc": 181,
+          "start": 83,
+          "length": 13,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "agent": {
+          "doc": 181,
+          "start": 83,
+          "length": 13,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 1523,
+          "start": 267,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 1523,
+          "start": 267,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 1523,
+          "start": 267,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 1523,
+          "start": 267,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 1523,
+          "start": 267,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 1523,
+          "start": 267,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 1523,
+          "start": 267,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 1523,
+          "start": 267,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 3204,
+          "start": 296,
+          "length": 11,
+          "em": 0.0,
+          "f1": 0.5
+        },
+        "stem": {
+          "doc": 3204,
+          "start": 296,
+          "length": 11,
+          "em": 0.0,
+          "f1": 0.5
+        },
+        "e5": {
+          "doc": 3204,
+          "start": 296,
+          "length": 11,
+          "em": 0.0,
+          "f1": 0.5
+        },
+        "rrf": {
+          "doc": 3204,
+          "start": 296,
+          "length": 11,
+          "em": 0.0,
+          "f1": 0.5
+        },
+        "blend": {
+          "doc": 3204,
+          "start": 296,
+          "length": 11,
+          "em": 0.0,
+          "f1": 0.5
+        },
+        "linear": {
+          "doc": 3204,
+          "start": 296,
+          "length": 11,
+          "em": 0.0,
+          "f1": 0.5
+        },
+        "adaptive": {
+          "doc": 3204,
+          "start": 296,
+          "length": 11,
+          "em": 0.0,
+          "f1": 0.5
+        },
+        "agent": {
+          "doc": 3204,
+          "start": 296,
+          "length": 11,
+          "em": 0.0,
+          "f1": 0.5
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 3494,
+          "start": 419,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 3494,
+          "start": 419,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 3494,
+          "start": 419,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 3494,
+          "start": 419,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 3494,
+          "start": 419,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 3494,
+          "start": 419,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 3494,
+          "start": 419,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 3494,
+          "start": 419,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 2887,
+          "start": 621,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 2887,
+          "start": 621,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 2887,
+          "start": 621,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 2887,
+          "start": 621,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 2887,
+          "start": 621,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 2887,
+          "start": 621,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 2887,
+          "start": 621,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 2887,
+          "start": 621,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 6,
+      "actions": 2,
+      "methods": {
+        "legacy": {
+          "doc": 909,
+          "start": 301,
+          "length": 8,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "stem": {
+          "doc": 909,
+          "start": 301,
+          "length": 8,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "e5": {
+          "doc": 909,
+          "start": 301,
+          "length": 8,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "rrf": {
+          "doc": 909,
+          "start": 301,
+          "length": 8,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "blend": {
+          "doc": 909,
+          "start": 301,
+          "length": 8,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "linear": {
+          "doc": 909,
+          "start": 301,
+          "length": 8,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "adaptive": {
+          "doc": 909,
+          "start": 301,
+          "length": 8,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "agent": {
+          "doc": 3191,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 1317,
+          "start": 470,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 1317,
+          "start": 470,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 1317,
+          "start": 470,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 1317,
+          "start": 470,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 1317,
+          "start": 470,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 1317,
+          "start": 470,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 1317,
+          "start": 470,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 1317,
+          "start": 470,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 6,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 1631,
+          "start": 580,
+          "length": 29,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 1631,
+          "start": 580,
+          "length": 29,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 1631,
+          "start": 580,
+          "length": 29,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 1631,
+          "start": 580,
+          "length": 29,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 1631,
+          "start": 580,
+          "length": 29,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 1631,
+          "start": 580,
+          "length": 29,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 1631,
+          "start": 580,
+          "length": 29,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 881,
+          "start": 543,
+          "length": 29,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 254,
+          "start": 61,
+          "length": 32,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 254,
+          "start": 61,
+          "length": 32,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 254,
+          "start": 61,
+          "length": 32,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 254,
+          "start": 61,
+          "length": 32,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 254,
+          "start": 61,
+          "length": 32,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 254,
+          "start": 61,
+          "length": 32,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 254,
+          "start": 61,
+          "length": 32,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 254,
+          "start": 61,
+          "length": 32,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 2,
+      "methods": {
+        "legacy": {
+          "doc": 3216,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "stem": {
+          "doc": 2882,
+          "start": 538,
+          "length": 19,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 2882,
+          "start": 538,
+          "length": 19,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 2882,
+          "start": 538,
+          "length": 19,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 2882,
+          "start": 538,
+          "length": 19,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 2882,
+          "start": 538,
+          "length": 19,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 2882,
+          "start": 538,
+          "length": 19,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 2882,
+          "start": 538,
+          "length": 19,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 6,
+      "actions": 2,
+      "methods": {
+        "legacy": {
+          "doc": 2285,
+          "start": 141,
+          "length": 8,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 916,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "e5": {
+          "doc": 2285,
+          "start": 141,
+          "length": 8,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 916,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "blend": {
+          "doc": 2285,
+          "start": 141,
+          "length": 8,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 2285,
+          "start": 141,
+          "length": 8,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 2285,
+          "start": 141,
+          "length": 8,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 2285,
+          "start": 141,
+          "length": 8,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 2,
+      "methods": {
+        "legacy": {
+          "doc": 653,
+          "start": 408,
+          "length": 15,
+          "em": 0.0,
+          "f1": 0.8571428571428571
+        },
+        "stem": {
+          "doc": 653,
+          "start": 408,
+          "length": 15,
+          "em": 0.0,
+          "f1": 0.8571428571428571
+        },
+        "e5": {
+          "doc": 653,
+          "start": 408,
+          "length": 15,
+          "em": 0.0,
+          "f1": 0.8571428571428571
+        },
+        "rrf": {
+          "doc": 653,
+          "start": 408,
+          "length": 15,
+          "em": 0.0,
+          "f1": 0.8571428571428571
+        },
+        "blend": {
+          "doc": 653,
+          "start": 408,
+          "length": 15,
+          "em": 0.0,
+          "f1": 0.8571428571428571
+        },
+        "linear": {
+          "doc": 653,
+          "start": 408,
+          "length": 15,
+          "em": 0.0,
+          "f1": 0.8571428571428571
+        },
+        "adaptive": {
+          "doc": 653,
+          "start": 408,
+          "length": 15,
+          "em": 0.0,
+          "f1": 0.8571428571428571
+        },
+        "agent": {
+          "doc": 653,
+          "start": 408,
+          "length": 15,
+          "em": 0.0,
+          "f1": 0.8571428571428571
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 3062,
+          "start": 516,
+          "length": 40,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 3062,
+          "start": 516,
+          "length": 40,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 3062,
+          "start": 516,
+          "length": 40,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 3062,
+          "start": 516,
+          "length": 40,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 3062,
+          "start": 516,
+          "length": 40,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 3062,
+          "start": 516,
+          "length": 40,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 3062,
+          "start": 516,
+          "length": 40,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 3062,
+          "start": 516,
+          "length": 40,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 1805,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "stem": {
+          "doc": 1480,
+          "start": 775,
+          "length": 31,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 1480,
+          "start": 775,
+          "length": 31,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 1480,
+          "start": 775,
+          "length": 31,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 1480,
+          "start": 775,
+          "length": 31,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 1480,
+          "start": 775,
+          "length": 31,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 1480,
+          "start": 775,
+          "length": 31,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 1480,
+          "start": 775,
+          "length": 31,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 2195,
+          "start": 244,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 2195,
+          "start": 244,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 2195,
+          "start": 244,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 2195,
+          "start": 244,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 2195,
+          "start": 244,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 2195,
+          "start": 244,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 2195,
+          "start": 244,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 2195,
+          "start": 244,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 1731,
+          "start": 549,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 1731,
+          "start": 549,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 1731,
+          "start": 549,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 1731,
+          "start": 549,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 1731,
+          "start": 549,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 1731,
+          "start": 549,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 1731,
+          "start": 549,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 1731,
+          "start": 549,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 1031,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "stem": {
+          "doc": 3256,
+          "start": 763,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 3256,
+          "start": 763,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 3256,
+          "start": 763,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 3256,
+          "start": 763,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 3256,
+          "start": 763,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 3256,
+          "start": 763,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 3256,
+          "start": 763,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 3761,
+          "start": 866,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 3761,
+          "start": 866,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 3761,
+          "start": 866,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 3761,
+          "start": 866,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 3761,
+          "start": 866,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 3761,
+          "start": 866,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 3761,
+          "start": 866,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 3761,
+          "start": 866,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 2450,
+          "start": 378,
+          "length": 19,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "stem": {
+          "doc": 2450,
+          "start": 378,
+          "length": 19,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "e5": {
+          "doc": 2450,
+          "start": 378,
+          "length": 19,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "rrf": {
+          "doc": 2450,
+          "start": 378,
+          "length": 19,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "blend": {
+          "doc": 2450,
+          "start": 378,
+          "length": 19,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "linear": {
+          "doc": 2450,
+          "start": 378,
+          "length": 19,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "adaptive": {
+          "doc": 2450,
+          "start": 378,
+          "length": 19,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "agent": {
+          "doc": 2450,
+          "start": 378,
+          "length": 19,
+          "em": 0.0,
+          "f1": 0.8
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 3810,
+          "start": 423,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 3810,
+          "start": 423,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 3810,
+          "start": 423,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 3810,
+          "start": 423,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 3810,
+          "start": 423,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 3810,
+          "start": 423,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 3810,
+          "start": 423,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 3810,
+          "start": 423,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 2,
+      "methods": {
+        "legacy": {
+          "doc": 686,
+          "start": 285,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 686,
+          "start": 285,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 686,
+          "start": 285,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 686,
+          "start": 285,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 686,
+          "start": 285,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 686,
+          "start": 285,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 686,
+          "start": 285,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 686,
+          "start": 285,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 2940,
+          "start": 422,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 2940,
+          "start": 422,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 2940,
+          "start": 422,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 2940,
+          "start": 422,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 2940,
+          "start": 422,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 2940,
+          "start": 422,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 2940,
+          "start": 422,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 2940,
+          "start": 422,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 2961,
+          "start": 236,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 2961,
+          "start": 236,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 2961,
+          "start": 236,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 2961,
+          "start": 236,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 2961,
+          "start": 236,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 2961,
+          "start": 236,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 2961,
+          "start": 236,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 2961,
+          "start": 236,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 2,
+      "methods": {
+        "legacy": {
+          "doc": 2095,
+          "start": 283,
+          "length": 22,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "stem": {
+          "doc": 2095,
+          "start": 283,
+          "length": 22,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "e5": {
+          "doc": 2095,
+          "start": 283,
+          "length": 22,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "rrf": {
+          "doc": 2095,
+          "start": 283,
+          "length": 22,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "blend": {
+          "doc": 2095,
+          "start": 283,
+          "length": 22,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "linear": {
+          "doc": 2095,
+          "start": 283,
+          "length": 22,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "adaptive": {
+          "doc": 2095,
+          "start": 283,
+          "length": 22,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "agent": {
+          "doc": 2095,
+          "start": 283,
+          "length": 22,
+          "em": 0.0,
+          "f1": 0.8
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 1216,
+          "start": 363,
+          "length": 5,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 1216,
+          "start": 363,
+          "length": 5,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 1216,
+          "start": 363,
+          "length": 5,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 1216,
+          "start": 363,
+          "length": 5,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 1216,
+          "start": 363,
+          "length": 5,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 1216,
+          "start": 363,
+          "length": 5,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 1216,
+          "start": 363,
+          "length": 5,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 1216,
+          "start": 363,
+          "length": 5,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 402,
+          "start": 393,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 402,
+          "start": 393,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 402,
+          "start": 393,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 402,
+          "start": 393,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 402,
+          "start": 393,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 402,
+          "start": 393,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 402,
+          "start": 393,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 402,
+          "start": 393,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 3804,
+          "start": 450,
+          "length": 8,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 3804,
+          "start": 450,
+          "length": 8,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 3804,
+          "start": 450,
+          "length": 8,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 3804,
+          "start": 450,
+          "length": 8,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 3804,
+          "start": 450,
+          "length": 8,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 3804,
+          "start": 450,
+          "length": 8,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 3804,
+          "start": 450,
+          "length": 8,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 3804,
+          "start": 450,
+          "length": 8,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 636,
+          "start": 530,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 636,
+          "start": 530,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 636,
+          "start": 530,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 636,
+          "start": 530,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 636,
+          "start": 530,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 636,
+          "start": 530,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 636,
+          "start": 530,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 636,
+          "start": 530,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 3136,
+          "start": 167,
+          "length": 14,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "stem": {
+          "doc": 3136,
+          "start": 167,
+          "length": 14,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "e5": {
+          "doc": 3136,
+          "start": 167,
+          "length": 14,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "rrf": {
+          "doc": 3136,
+          "start": 167,
+          "length": 14,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "blend": {
+          "doc": 3136,
+          "start": 167,
+          "length": 14,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "linear": {
+          "doc": 3136,
+          "start": 167,
+          "length": 14,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "adaptive": {
+          "doc": 3136,
+          "start": 167,
+          "length": 14,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "agent": {
+          "doc": 3136,
+          "start": 167,
+          "length": 14,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 3042,
+          "start": 281,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 3042,
+          "start": 281,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 3042,
+          "start": 281,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 3042,
+          "start": 281,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 3042,
+          "start": 281,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 3042,
+          "start": 281,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 3042,
+          "start": 281,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 3042,
+          "start": 281,
+          "length": 20,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 6,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 579,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "stem": {
+          "doc": 632,
+          "start": 299,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 3177,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "rrf": {
+          "doc": 632,
+          "start": 299,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 632,
+          "start": 299,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 632,
+          "start": 299,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 632,
+          "start": 299,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 632,
+          "start": 299,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 2,
+      "methods": {
+        "legacy": {
+          "doc": 3241,
+          "start": 426,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 3241,
+          "start": 426,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 3241,
+          "start": 426,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 3241,
+          "start": 426,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 3241,
+          "start": 426,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 3241,
+          "start": 426,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 3241,
+          "start": 426,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 3241,
+          "start": 426,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 6,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 1702,
+          "start": 540,
+          "length": 29,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 23,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "e5": {
+          "doc": 1702,
+          "start": 540,
+          "length": 29,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 1702,
+          "start": 540,
+          "length": 29,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 1702,
+          "start": 540,
+          "length": 29,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 1702,
+          "start": 540,
+          "length": 29,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 1702,
+          "start": 540,
+          "length": 29,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 1702,
+          "start": 540,
+          "length": 29,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 3463,
+          "start": 421,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 3463,
+          "start": 421,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 3463,
+          "start": 421,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 3463,
+          "start": 421,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 3463,
+          "start": 421,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 3463,
+          "start": 421,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 3463,
+          "start": 421,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 3463,
+          "start": 421,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 1004,
+          "start": 114,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 1004,
+          "start": 114,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 1004,
+          "start": 114,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 1004,
+          "start": 114,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 1004,
+          "start": 114,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 1004,
+          "start": 114,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 1004,
+          "start": 114,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 1004,
+          "start": 114,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 6,
+      "actions": 2,
+      "methods": {
+        "legacy": {
+          "doc": 1761,
+          "start": 162,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 1761,
+          "start": 162,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 1761,
+          "start": 162,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 1761,
+          "start": 162,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 1761,
+          "start": 162,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 1761,
+          "start": 162,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 1761,
+          "start": 162,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 1761,
+          "start": 162,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 449,
+          "start": 712,
+          "length": 19,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 449,
+          "start": 712,
+          "length": 19,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 449,
+          "start": 712,
+          "length": 19,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 449,
+          "start": 712,
+          "length": 19,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 449,
+          "start": 712,
+          "length": 19,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 449,
+          "start": 712,
+          "length": 19,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 449,
+          "start": 712,
+          "length": 19,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 449,
+          "start": 712,
+          "length": 19,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 6,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 1161,
+          "start": 374,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 1161,
+          "start": 374,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 1161,
+          "start": 374,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 1161,
+          "start": 374,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 1161,
+          "start": 374,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 1161,
+          "start": 374,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 1161,
+          "start": 374,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 1161,
+          "start": 374,
+          "length": 11,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 20,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 1330,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "stem": {
+          "doc": 683,
+          "start": 286,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 756,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "rrf": {
+          "doc": 683,
+          "start": 286,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 683,
+          "start": 286,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 683,
+          "start": 286,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 683,
+          "start": 286,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 683,
+          "start": 286,
+          "length": 4,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 2912,
+          "start": 141,
+          "length": 32,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 2912,
+          "start": 141,
+          "length": 32,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 2912,
+          "start": 141,
+          "length": 32,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 2912,
+          "start": 141,
+          "length": 32,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 2912,
+          "start": 141,
+          "length": 32,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 2912,
+          "start": 141,
+          "length": 32,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 2912,
+          "start": 141,
+          "length": 32,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 2912,
+          "start": 141,
+          "length": 32,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 1650,
+          "start": 126,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 1650,
+          "start": 126,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 1650,
+          "start": 126,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 1650,
+          "start": 126,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 1650,
+          "start": 126,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 1650,
+          "start": 126,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 1650,
+          "start": 126,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 1650,
+          "start": 126,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 6,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 1734,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "stem": {
+          "doc": 3226,
+          "start": 133,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 3226,
+          "start": 133,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 3226,
+          "start": 133,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 3226,
+          "start": 133,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 3226,
+          "start": 133,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 3226,
+          "start": 133,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 3226,
+          "start": 133,
+          "length": 16,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 2,
+      "methods": {
+        "legacy": {
+          "doc": 3694,
+          "start": 259,
+          "length": 5,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 3694,
+          "start": 259,
+          "length": 5,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 3694,
+          "start": 259,
+          "length": 5,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 3694,
+          "start": 259,
+          "length": 5,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 3694,
+          "start": 259,
+          "length": 5,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 3694,
+          "start": 259,
+          "length": 5,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 3694,
+          "start": 259,
+          "length": 5,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 3694,
+          "start": 259,
+          "length": 5,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 0,
+          "start": 42,
+          "length": 9,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "stem": {
+          "doc": 0,
+          "start": 42,
+          "length": 9,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "e5": {
+          "doc": 0,
+          "start": 42,
+          "length": 9,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "rrf": {
+          "doc": 0,
+          "start": 42,
+          "length": 9,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "blend": {
+          "doc": 0,
+          "start": 42,
+          "length": 9,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "linear": {
+          "doc": 0,
+          "start": 42,
+          "length": 9,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "adaptive": {
+          "doc": 0,
+          "start": 42,
+          "length": 9,
+          "em": 0.0,
+          "f1": 0.8
+        },
+        "agent": {
+          "doc": 0,
+          "start": 42,
+          "length": 9,
+          "em": 0.0,
+          "f1": 0.8
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 2,
+      "methods": {
+        "legacy": {
+          "doc": 3301,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "stem": {
+          "doc": 1178,
+          "start": 727,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 1178,
+          "start": 727,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 1178,
+          "start": 727,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 1178,
+          "start": 727,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 1178,
+          "start": 727,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 1178,
+          "start": 727,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 1178,
+          "start": 727,
+          "length": 15,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 2179,
+          "start": 315,
+          "length": 12,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 2179,
+          "start": 315,
+          "length": 12,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 2179,
+          "start": 315,
+          "length": 12,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 2179,
+          "start": 315,
+          "length": 12,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 2179,
+          "start": 315,
+          "length": 12,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 2179,
+          "start": 315,
+          "length": 12,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 2179,
+          "start": 315,
+          "length": 12,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 2179,
+          "start": 315,
+          "length": 12,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 50,
+      "actions": 2,
+      "methods": {
+        "legacy": {
+          "doc": 803,
+          "start": 646,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 3318,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "e5": {
+          "doc": 803,
+          "start": 646,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 803,
+          "start": 646,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 3318,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "linear": {
+          "doc": 3318,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "adaptive": {
+          "doc": 803,
+          "start": 646,
+          "length": 22,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 3318,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 3739,
+          "start": 96,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 3739,
+          "start": 96,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 3739,
+          "start": 96,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 3739,
+          "start": 96,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 3739,
+          "start": 96,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 3739,
+          "start": 96,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 3739,
+          "start": 96,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 3739,
+          "start": 96,
+          "length": 6,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 2,
+      "methods": {
+        "legacy": {
+          "doc": 1591,
+          "start": 499,
+          "length": 5,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "stem": {
+          "doc": 1591,
+          "start": 499,
+          "length": 5,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "e5": {
+          "doc": 1591,
+          "start": 499,
+          "length": 5,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "rrf": {
+          "doc": 1591,
+          "start": 499,
+          "length": 5,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "blend": {
+          "doc": 1591,
+          "start": 499,
+          "length": 5,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "linear": {
+          "doc": 1591,
+          "start": 499,
+          "length": 5,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "adaptive": {
+          "doc": 1591,
+          "start": 499,
+          "length": 5,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "agent": {
+          "doc": 1591,
+          "start": 499,
+          "length": 5,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 2,
+      "methods": {
+        "legacy": {
+          "doc": 395,
+          "start": 382,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 395,
+          "start": 382,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 395,
+          "start": 382,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 395,
+          "start": 382,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 395,
+          "start": 382,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 395,
+          "start": 382,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 395,
+          "start": 382,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 395,
+          "start": 382,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 3074,
+          "start": 189,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 3074,
+          "start": 189,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 3074,
+          "start": 189,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 3074,
+          "start": 189,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 3074,
+          "start": 189,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 3074,
+          "start": 189,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 3074,
+          "start": 189,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 3074,
+          "start": 189,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 20,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 335,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "stem": {
+          "doc": 2286,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "e5": {
+          "doc": 2403,
+          "start": 445,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 1203,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "blend": {
+          "doc": 2286,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "linear": {
+          "doc": 144,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "adaptive": {
+          "doc": 2403,
+          "start": 445,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 2403,
+          "start": 445,
+          "length": 23,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 6,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 3407,
+          "start": -1,
+          "length": 0,
+          "em": 0.0,
+          "f1": 0.0
+        },
+        "stem": {
+          "doc": 2556,
+          "start": 604,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 2556,
+          "start": 604,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 2556,
+          "start": 604,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 2556,
+          "start": 604,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 2556,
+          "start": 604,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 2556,
+          "start": 604,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 2556,
+          "start": 604,
+          "length": 18,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 363,
+          "start": 287,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 363,
+          "start": 287,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 363,
+          "start": 287,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 363,
+          "start": 287,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 363,
+          "start": 287,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 363,
+          "start": 287,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 363,
+          "start": 287,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 363,
+          "start": 287,
+          "length": 3,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 3888,
+          "start": 0,
+          "length": 21,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "stem": {
+          "doc": 3888,
+          "start": 0,
+          "length": 21,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "e5": {
+          "doc": 3888,
+          "start": 0,
+          "length": 21,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "rrf": {
+          "doc": 3888,
+          "start": 0,
+          "length": 21,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "blend": {
+          "doc": 3888,
+          "start": 0,
+          "length": 21,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "linear": {
+          "doc": 3888,
+          "start": 0,
+          "length": 21,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "adaptive": {
+          "doc": 3888,
+          "start": 0,
+          "length": 21,
+          "em": 1.0,
+          "f1": 1.0
+        },
+        "agent": {
+          "doc": 3888,
+          "start": 0,
+          "length": 21,
+          "em": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "pairs": 0,
+      "actions": 1,
+      "methods": {
+        "legacy": {
+          "doc": 2062,
+          "start": 358,
+          "length": 4,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "stem": {
+          "doc": 2062,
+          "start": 358,
+          "length": 4,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "e5": {
+          "doc": 2062,
+          "start": 358,
+          "length": 4,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "rrf": {
+          "doc": 2062,
+          "start": 358,
+          "length": 4,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "blend": {
+          "doc": 2062,
+          "start": 358,
+          "length": 4,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "linear": {
+          "doc": 2062,
+          "start": 358,
+          "length": 4,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "adaptive": {
+          "doc": 2062,
+          "start": 358,
+          "length": 4,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        },
+        "agent": {
+          "doc": 2062,
+          "start": 358,
+          "length": 4,
+          "em": 0.0,
+          "f1": 0.6666666666666666
+        }
+      }
+    }
+  ]
+}

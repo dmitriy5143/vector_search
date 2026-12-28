@@ -1,0 +1,90 @@
+{
+  "device": "mps",
+  "models": {
+    "dense": [
+      "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    ],
+    "ce": [
+      "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+    ]
+  },
+  "prefetch": 50,
+  "candidates": 20,
+  "dense": {
+    "n": 5036,
+    "hit1": 0.5150913423351866,
+    "hit5": 0.7098888006354249,
+    "hit10": 0.7758141382049245,
+    "mrr10": 0.598653189101958
+  },
+  "sparse": {
+    "n": 5036,
+    "hit1": 0.7581413820492454,
+    "hit5": 0.9098490865766481,
+    "hit10": 0.9346703733121525,
+    "mrr10": 0.8238456919701955
+  },
+  "legacy": {
+    "n": 5036,
+    "hit1": 0.756155679110405,
+    "hit5": 0.9412231930103256,
+    "hit10": 0.9670373312152502,
+    "mrr10": 0.8376811559943014
+  },
+  "hit20": 0.9761715647339158,
+  "first_stage_seconds": 12.949892417000228,
+  "legacy_sample": {
+    "n": 512,
+    "hit1": 0.76171875,
+    "hit5": 0.947265625,
+    "hit10": 0.970703125,
+    "mrr10": 0.8413969494047618
+  },
+  "legacy_ce_sample": {
+    "n": 512,
+    "hit1": 0.22265625,
+    "hit5": 0.53125,
+    "hit10": 0.73046875,
+    "mrr10": 0.3578008742559524
+  },
+  "rerank_seconds": 291.39222216599956,
+  "legacy_ce": {
+    "n": 5036,
+    "hit1": 0.21525019857029387,
+    "hit5": 0.5274027005559968,
+    "hit10": 0.7390786338363781,
+    "mrr10": 0.3524684178675442
+  },
+  "truncation": {
+    "dense": {
+      "n": 3971,
+      "median": 178,
+      "limit": 128,
+      "truncated": 3629
+    },
+    "ce": {
+      "n": 5036,
+      "median": 617,
+      "limit": 512,
+      "truncated": 4072,
+      "answer_offsets": {
+        "fully_visible": 3323,
+        "partially_visible": 86,
+        "beyond_window": 519,
+        "invalid_offset": 1108
+      },
+      "within_limit": {
+        "n_queries": 964,
+        "legacy_hit1": 0.7230290456431535,
+        "legacy_ce_hit1": 0.2966804979253112
+      },
+      "over_limit": {
+        "n_queries": 4072,
+        "legacy_hit1": 0.7639980353634578,
+        "legacy_ce_hit1": 0.19597249508840864
+      }
+    }
+  }
+}

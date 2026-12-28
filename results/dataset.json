@@ -1,0 +1,36 @@
+{
+  "train": {
+    "rows": 45328,
+    "docs": 9078,
+    "unique_questions": 45326,
+    "empty": 0,
+    "median_words": 91.0,
+    "median_question": 8.0
+  },
+  "validation": {
+    "rows": 5036,
+    "docs": 3971,
+    "unique_questions": 5036,
+    "empty": 0,
+    "median_words": 92.0,
+    "median_question": 8.0
+  },
+  "test": {
+    "rows": 23936,
+    "docs": 4425,
+    "unique_questions": 23935,
+    "empty": 23936,
+    "median_words": 91.0,
+    "median_question": 8.0
+  },
+  "audit": {
+    "train_val_shared_contexts": 3971,
+    "train_val_shared_questions": 1,
+    "eligible_train": 26922,
+    "eligible_docs": 5105,
+    "exact_answer": 4170,
+    "casefold_answer": 4724,
+    "normalized_answer": 5036,
+    "exact_offset": 3928
+  }
+}

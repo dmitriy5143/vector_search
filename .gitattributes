@@ -1,0 +1,5 @@
+*.pdf binary
+*.npz binary
+*.npy binary
+*.safetensors binary
+*.gz binary

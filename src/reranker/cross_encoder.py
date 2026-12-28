@@ -1,105 +1,70 @@
-# src/reranker/cross_encoder.py
-import torch
-import logging
-from typing import List, Dict, Any
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
-import numpy as np
+"""Lazy cross-encoders. Listing available models never downloads weights."""
 
-_log = logging.getLogger(__name__)
+import math
+from threading import Lock
 
-def convert_numpy_types(obj):
-    """Рекурсивно преобразует numpy типы в Python типы"""
-    if isinstance(obj, np.integer):
-        return int(obj)
-    elif isinstance(obj, np.floating):
-        return float(obj)
-    elif isinstance(obj, np.ndarray):
-        return obj.tolist()
-    elif isinstance(obj, dict):
-        return {key: convert_numpy_types(value) for key, value in obj.items()}
-    elif isinstance(obj, list):
-        return [convert_numpy_types(item) for item in obj]
-    else:
-        return obj
+from src.reranker.base import BaseReranker
 
-class CrossEncoderReranker:
-    def __init__(self, model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"):
-        self.model_name = model_name
-        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        _log.info(f"Loading cross-encoder: {model_name}")
-        
-        try:
-            self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-            self.model = AutoModelForSequenceClassification.from_pretrained(model_name)
-            self.model.to(self.device)
-            self.model.eval()
-            _log.info(f"Model {model_name} loaded successfully")
-        except Exception as e:
-            _log.error(f"Failed to load model {model_name}: {e}")
-            raise
-    
-    def rerank(self, query: str, documents: List[Dict[str, Any]], top_k: int = 5) -> List[Dict[str, Any]]:
-        if not documents:
+DEFAULT_MODEL = "BAAI/bge-reranker-v2-m3"
+MODELS = (
+    DEFAULT_MODEL,
+    "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "cross-encoder/ms-marco-MiniLM-L12-v2",
+    "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "BAAI/bge-reranker-base",
+    "BAAI/bge-reranker-large",
+)
+
+
+class CrossEncoderReranker(BaseReranker):
+    def __init__(self, model_name: str = DEFAULT_MODEL):
+        import torch
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+        self.device = (
+            "cuda"
+            if torch.cuda.is_available()
+            else ("mps" if torch.backends.mps.is_available() else "cpu")
+        )
+        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
+        self.model = AutoModelForSequenceClassification.from_pretrained(model_name)
+        dtype = torch.float32 if self.device == "cpu" else torch.float16
+        self.model.to(self.device, dtype=dtype).eval()
+        self.lock = Lock()
+
+    def _scores(self, query: str, texts: list[str]) -> list[float]:
+        import torch
+
+        scores = []
+        with self.lock, torch.inference_mode():
+            for offset in range(0, len(texts), 16):
+                batch = texts[offset : offset + 16]
+                features = self.tokenizer(
+                    [query] * len(batch),
+                    batch,
+                    padding=True,
+                    truncation=True,
+                    max_length=512,
+                    return_tensors="pt",
+                ).to(self.device)
+                logits = self.model(**features).logits
+                if logits.shape != (len(batch), 1):
+                    raise ValueError("Expected one relevance logit per document")
+                scores.extend(logits[:, 0].float().cpu().tolist())
+        return scores
+
+    def rerank(self, query: str, documents: list[dict], top_k: int = 5) -> list[dict]:
+        if not documents or top_k <= 0:
             return []
-        
-        # Извлекаем тексты документов
-        texts = [doc.get("text", "") for doc in documents]
-        
-        # Создаем пары запрос-документ
-        pairs = [(query, text) for text in texts]
-        
-        try:
-            # Токенизация
-            features = self.tokenizer(
-                pairs,
-                padding=True,
-                truncation=True,
-                return_tensors="pt",
-                max_length=512
-            ).to(self.device)
-            
-            # Вычисление скоров
-            with torch.no_grad():
-                scores = self.model(**features).logits.squeeze(-1).cpu().numpy()
-        except Exception as e:
-            _log.error(f"Error during reranking: {e}")
-            # Fallback: возвращаем оригинальные документы
-            return documents[:top_k]
-        
-        # Преобразуем numpy типы в Python типы
-        scores = convert_numpy_types(scores)
-        
-        # Сортировка по убыванию скоров
-        if isinstance(scores, list):
-            ranked_indices = np.argsort(scores)[::-1]
-        else:
-            ranked_indices = scores.argsort()[::-1]
-        
-        # Обновление результатов
-        reranked_results = []
-        for idx in ranked_indices[:top_k]:
-            doc = documents[idx].copy()
-            # Преобразуем все numpy типы в документе
-            doc = convert_numpy_types(doc)
-            
-            # Добавляем скор и оригинальный ранг
-            if isinstance(scores, (list, np.ndarray)):
-                doc["rerank_score"] = float(scores[idx])
-            else:
-                doc["rerank_score"] = float(scores)
-            
-            doc["original_rank"] = int(idx)  # Преобразуем в int
-            reranked_results.append(doc)
-        
-        _log.info(f"Reranked {len(documents)} documents, top score: {reranked_results[0]['rerank_score']:.4f}")
-        return reranked_results
-    
-    @staticmethod
-    def available_models() -> List[str]:
+        scores = self._scores(query, [doc["text"] for doc in documents])
+        if len(scores) != len(documents) or not all(map(math.isfinite, scores)):
+            raise ValueError("Invalid relevance scores")
+        order = sorted(range(len(scores)), key=scores.__getitem__, reverse=True)
         return [
-            "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "cross-encoder/ms-marco-MiniLM-L-12-v2",
-            "cross-encoder/stsb-roberta-base",
-            "BAAI/bge-reranker-base",
-            "BAAI/bge-reranker-large",
+            {**documents[i], "rerank_score": float(scores[i]), "original_rank": i + 1}
+            for i in order[:top_k]
         ]
+
+    @staticmethod
+    def available_models() -> list[str]:
+        return list(MODELS)

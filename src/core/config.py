@@ -1,84 +1,85 @@
+"""Service-only configuration. Process variables take precedence over .env."""
+
 import os
 from dataclasses import dataclass, field
-from pathlib import Path
 
-def _get_bool(name: str, default: bool) -> bool:
-    v = os.getenv(name)
-    if v is None:
-        return default
-    return v.strip().lower() in ("1", "true", "yes", "y", "on")
+from dotenv import load_dotenv
 
-def _get_int(name: str, default: int) -> int:
-    v = os.getenv(name)
-    return int(v) if v is not None else default
+load_dotenv(".env")
+get = os.getenv
 
-def _get_float(name: str, default: float) -> float:
-    v = os.getenv(name)
-    return float(v) if v is not None else default
 
-# High-level mode switches
-LOCAL_MODE: bool = _get_bool("LOCAL", False)
-WARMUP_LOCAL_MODELS: bool = _get_bool("WARMUP_LOCAL_MODELS", LOCAL_MODE)
-INGEST_ID_MODE: str = os.getenv("INGEST_ID_MODE", "deterministic").strip().lower()  # deterministic | uuid
+def _flag(name: str) -> bool:
+    return get(name, "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _positive(name: str, default: int) -> int:
+    value = int(get(name, default))
+    if value < 1:
+        raise ValueError(f"{name} must be positive")
+    return value
+
 
 @dataclass
 class RetrievalConfig:
-    dense_top_k: int = _get_int("DENSE_TOP_K", 30)
-    sparse_top_k: int = _get_int("SPARSE_TOP_K", 30)
-    fusion_top_k: int = _get_int("FUSION_TOP_K", 50)
+    dense_top_k: int = _positive("DENSE_TOP_K", 30)
+    sparse_top_k: int = _positive("SPARSE_TOP_K", 30)
+    fusion_top_k: int = _positive("FUSION_TOP_K", 50)
+
 
 @dataclass
 class EmbeddingSettings:
-    provider: str = os.getenv("EMBEDDING_PROVIDER") or ("local" if LOCAL_MODE else "local")  # "local" or "api"
-    dense_model: str = os.getenv("DENSE_MODEL", "text-embedding-3-large")  # for provider=api
-    dense_api_key: str | None = os.getenv("OPENROUTER_API_KEY")  # for provider=api
-    dense_base_url: str = os.getenv("DENSE_BASE_URL", "https://openrouter.ai/api/v1")  # for provider=api
-    local_model_id: str = os.getenv("EMB_MODEL_ID", "sentence-transformers/all-MiniLM-L6-v2")  # for provider=local
-    dense_dimension: int = _get_int("DENSE_DIMENSION", 384)
+    provider: str = get("EMBEDDING_PROVIDER", "local")
+    dense_model: str = get("DENSE_MODEL", "openai/text-embedding-3-small")
+    dense_api_key: str | None = get("DENSE_API_KEY") or get("OPENROUTER_API_KEY")
+    dense_base_url: str = get("DENSE_BASE_URL", "https://openrouter.ai/api/v1")
+    local_model_id: str = get("EMB_MODEL_ID", "intfloat/multilingual-e5-small")
+    dense_dimension: int = _positive("DENSE_DIMENSION", 384)
+    e5_prefix: bool = get("EMB_E5_PREFIX", "auto").lower() in ("true", "yes", "1") or (
+        get("EMB_E5_PREFIX", "auto") == "auto" and "e5" in local_model_id.lower()
+    )
+
 
 @dataclass
 class QdrantSettings:
-    url: str = os.getenv("QDRANT_URL", "http://localhost:6333")
-    api_key: str | None = os.getenv("QDRANT_API_KEY")
-    collection: str = os.getenv("QDRANT_COLLECTION", "hybrid_docs")
-    recreate_on_start: bool = _get_bool("RECREATE_COLLECTION_ON_START", False)
+    url: str = get("QDRANT_URL", "http://127.0.0.1:6333")
+    path: str | None = get("QDRANT_PATH")
+    api_key: str | None = get("QDRANT_API_KEY")
+    collection: str = get("QDRANT_COLLECTION", "hybrid_docs_v2")
+    recreate_on_start: bool = _flag("RECREATE_COLLECTION_ON_START")
+
 
 @dataclass
 class QueryExpansionSettings:
-    # If LOCAL=true and provider not explicitly set, default to local expansion.
-    provider: str = os.getenv("QUERY_EXPANSION_PROVIDER") or ("local" if LOCAL_MODE else "none")  # "none" | "api" | "local"
-    model: str = os.getenv("QE_MODEL", "openai/gpt-4o-mini")
-    base_url: str = os.getenv("QE_BASE_URL", "https://openrouter.ai/api/v1")
-    api_key: str | None = os.getenv("QE_API_KEY") or os.getenv("OPENROUTER_API_KEY")
-    temperature: float = _get_float("QE_TEMPERATURE", 0.3)
-    top_p: float = _get_float("QE_TOP_P", 0.9)
-    max_tokens: int = _get_int("QE_MAX_TOKENS", 400)
-    max_terms: int = _get_int("QE_MAX_TERMS", 60)
-    original_weight: int = _get_int("QE_ORIGINAL_WEIGHT", 2)
+    provider: str = get("QUERY_EXPANSION_PROVIDER", "none")
+    model: str = get("QE_MODEL") or get("QWEN_MODEL", "qwen3.6-27b")
+    base_url: str = get("QE_BASE_URL") or get("QWEN_BASE_URL", "http://127.0.0.1:18089/v1")
+    api_key: str | None = get("QE_API_KEY")
+    temperature: float = float(get("QE_TEMPERATURE", "0"))
+    top_p: float = float(get("QE_TOP_P", "1"))
+    max_tokens: int = _positive("QE_MAX_TOKENS", 128)
+    max_terms: int = _positive("QE_MAX_TERMS", 8)
+    original_weight: int = _positive("QE_ORIGINAL_WEIGHT", 2)
 
-# @dataclass
-# class Settings:
-#     local_mode: bool = LOCAL_MODE
-#     warmup_local_models: bool = WARMUP_LOCAL_MODELS
-#     ingest_id_mode: str = INGEST_ID_MODE
-#     proxy_url: str | None = os.getenv("PROXY_URL")
-#     retrieval: RetrievalConfig = RetrievalConfig()
-#     embedding: EmbeddingSettings = EmbeddingSettings()
-#     qdrant: QdrantSettings = QdrantSettings()
-#     query_expansion: QueryExpansionSettings = QueryExpansionSettings()
-#     temp_dir: Path = Path(os.getenv("TEMP_DIR", ".tmp"))
 
 @dataclass
 class Settings:
-    local_mode: bool = LOCAL_MODE
-    warmup_local_models: bool = WARMUP_LOCAL_MODELS
-    ingest_id_mode: str = INGEST_ID_MODE
-    proxy_url: str | None = os.getenv("PROXY_URL")
+    warmup_local_models: bool = _flag("WARMUP_LOCAL_MODELS")
+    ingest_id_mode: str = get("INGEST_ID_MODE", "deterministic").lower()
+    reranker_path: str | None = get("RERANKER_PATH")
+    proxy_url: str | None = get("PROXY_URL") or None
     retrieval: RetrievalConfig = field(default_factory=RetrievalConfig)
     embedding: EmbeddingSettings = field(default_factory=EmbeddingSettings)
     qdrant: QdrantSettings = field(default_factory=QdrantSettings)
     query_expansion: QueryExpansionSettings = field(default_factory=QueryExpansionSettings)
-    temp_dir: Path = field(default_factory=lambda: Path(os.getenv("TEMP_DIR", ".tmp")))
+
+    def __post_init__(self):
+        if self.ingest_id_mode not in ("deterministic", "uuid"):
+            raise ValueError("INGEST_ID_MODE must be deterministic or uuid")
+        if self.embedding.provider not in ("local", "api"):
+            raise ValueError("EMBEDDING_PROVIDER must be local or api")
+        if self.query_expansion.provider not in ("none", "local", "api"):
+            raise ValueError("QUERY_EXPANSION_PROVIDER must be none, local or api")
+
 
 settings = Settings()
-settings.temp_dir.mkdir(parents=True, exist_ok=True)

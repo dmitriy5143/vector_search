@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>SberQuAD · Разбор ответов</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --bg:#f7f8f4; --ink:#142d29; --muted:#586965; --line:#dce1dc; --teal:#006353;
+  --tint:#e1f1ea; --paper:#fff; --marker:#f9e595; --red:#9f4029; --serif:Georgia,"Times New Roman",serif;
+}
+* {box-sizing:border-box}
+[hidden]{display:none!important}
+body {margin:0 auto; width:min(1090px,91%); color:var(--ink); background:var(--bg); font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; font-variant-numeric:tabular-nums}
+button,select,input {font:inherit; color:inherit}
+button,select,summary {cursor:pointer}
+button {border:0; background:none; padding:0}
+button:disabled,select:disabled {cursor:default}
+button:disabled {opacity:.4}
+:focus-visible {outline:3px solid #1d998a; outline-offset:3px}
+svg {fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; flex:none}
+header,.brand,.controls,.headline,.compare,.choice,.search,.filters,.nav,.row,.summary,.tag,footer,.tab,#tabs {display:flex; align-items:center}
+header,footer,.headline,.filters,.nav,.row,.summary {justify-content:space-between}
+header {min-height:77px; border-bottom:1px solid var(--line); gap:14px}
+.brand {gap:11px; font-size:21px; font-weight:680; letter-spacing:-.7px}
+.brand svg {color:var(--teal); stroke-width:2.6}
+.controls,.nav {gap:10px}
+select,input,.icon,.search {min-width:0; background:var(--paper); border:1px solid var(--line); border-radius:9px}
+select,input,.search {padding:9px 13px; font-size:14px}
+select {max-width:100%; height:41px; appearance:none; padding-right:34px}
+select:disabled {background:transparent; color:var(--muted); opacity:1; padding-right:13px}
+.selectWrap {position:relative; min-width:0}
+.selectWrap:has(select:enabled)::after {content:""; position:absolute; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); right:14px; top:15px; pointer-events:none}
+h1,h2,h3,p {margin:0}
+.headline {gap:15px; margin:30px 0 23px}
+h1 {font:normal clamp(36px,4.4vw,51px)/1.07 var(--serif); letter-spacing:-.045em}
+h1 em {color:var(--teal)}
+.subtle,footer,.tag,.nav {font-size:13px; color:var(--muted)}
+.total {display:flex; gap:9px; align-items:baseline; color:var(--muted); font-size:14px}
+.total b {font-weight:550; letter-spacing:-.03em; font-size:25px}
+.positive {color:var(--teal)}
+.negative {color:var(--red)}
+.neutral {color:var(--muted)}
+.compare {gap:20px}
+.choice {width:calc(50% - 38px); gap:12px}
+.choice .selectWrap {flex:1}
+.choice select {width:100%; font-size:15px; font-weight:550}
+.choice strong {font-weight:550; font-size:16px; white-space:nowrap; letter-spacing:-.02em}
+.side {font-size:12px; font-weight:650; color:var(--muted); align-self:center}
+.icon {width:36px; height:36px; display:inline-grid; place-items:center; flex:none}
+.icon:enabled:hover,.tab:hover {border-color:#b3cbc2; color:var(--teal); background:var(--tint)}
+#ratio {display:flex; border-radius:6px; overflow:hidden; height:7px; background:var(--line); margin:18px 0 19px}
+#ratio span {display:block}
+#good {background:#0e806a}
+#bad {background:#cf7352}
+#same {background:#dce3db}
+.filters {gap:16px; margin-bottom:22px}
+#tabs {gap:6px}
+.tab {gap:8px; padding:8px 12px; font-size:14px; border-radius:9px; color:var(--muted)}
+.tab b {color:inherit; font-weight:550}
+.tab[aria-pressed=true] {background:var(--ink); color:white}
+.tab::before {content:""; width:7px; height:7px; border-radius:50%; background:var(--dot)}
+.tab[data-kind=all]::before {display:none}
+.tab[data-kind=good] {--dot:#22a287}
+.tab[data-kind=bad] {--dot:#de805b}
+.tab[data-kind=same] {--dot:#acb8b2}
+.search {flex:1; max-width:342px; padding:0 12px; gap:9px; color:var(--muted)}
+.search:focus-within {outline:2px solid #1d998a}
+.search input {background:none; outline:0; padding:9px 0; color:var(--ink); border:0; flex:1}
+#case {background:var(--paper); border:1px solid #d6ddd6; border-radius:19px; box-shadow:0 6px 21px #1d382106}
+.question {padding:20px 28px 23px}
+.row {gap:12px}
+.tag {gap:8px; flex-wrap:wrap}
+.tag strong {font-weight:550}
+#change {white-space:nowrap}
+.nav label,.nav {display:flex; align-items:center; white-space:nowrap}
+.nav label {gap:6px}
+#number {width:53px; padding:6px 3px; text-align:center; appearance:textfield; -moz-appearance:textfield}
+#number::-webkit-inner-spin-button,#number::-webkit-outer-spin-button {appearance:none}
+h2 {font:normal clamp(23px,2.4vw,30px)/1.25 var(--serif); letter-spacing:-.02em; margin:12px 0; overflow-wrap:anywhere}
+#reference {overflow-wrap:anywhere; font-size:16px; font-weight:550; color:var(--teal)}
+#reference span {font-size:14px; color:var(--muted); font-weight:400; margin-right:12px}
+#referenceText summary {margin-top:7px}
+.answers {border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+.card {padding:22px 28px; min-width:0; overflow-wrap:anywhere}
+.card + .card {border-left:1px solid var(--line)}
+.card h3 {font-size:15px; font-weight:590}
+.card .score {font-weight:600; white-space:nowrap}
+.track {background:#f0f3ef; margin:10px 0 18px; border-radius:5px; height:5px}
+.track i {display:block; background:#157765; border-radius:inherit; height:100%}
+.quote {font:normal 23px/1.35 var(--serif); margin-bottom:13px}
+.quote.missing {font-family:inherit; font-size:17px; line-height:1.5; color:var(--muted)}
+.result {font-size:13px; font-weight:500; margin:3px 0}
+details summary {color:var(--teal); font-size:14px; font-weight:500}
+details summary:hover {text-decoration:underline}
+.card details {border-top:1px solid var(--line); margin-top:17px; padding-top:14px}
+.text {margin-top:12px; white-space:pre-wrap; font:17px/1.58 var(--serif); overflow-wrap:anywhere}
+mark {background:var(--marker); color:inherit; padding:2px 0; border-radius:2px}
+#list {margin:17px 0 22px}
+#list summary {font-size:15px}
+#rows {margin:12px 0; max-height:430px; overflow:auto; border-top:1px solid var(--line)}
+.item {width:100%; display:grid; grid-template-columns:82px minmax(0,1fr) 84px; text-align:left; gap:9px; padding:11px 8px; border-bottom:1px solid var(--line); align-items:center}
+.item:hover,.item[aria-current=true] {background:var(--tint)}
+.item span:nth-child(2) {white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.item strong {text-align:right; font-size:14px}
+#empty {padding:37px 15px; text-align:center}
+#clear {margin-top:10px; color:var(--teal); text-decoration:underline}
+footer {gap:25px; padding:20px 0 26px; border-top:1px solid var(--line); margin-top:26px}
+footer p {max-width:78ch}
+footer span {white-space:nowrap}
+@media (max-width:820px) {
+  .filters {align-items:stretch; flex-direction:column; gap:11px}
+  .search {max-width:none}
+  .choice {flex-wrap:wrap; gap:7px; width:calc(50% - 27px)}
+  .choice strong {flex-basis:100%; margin-left:16px; font-size:15px}
+  .compare {gap:9px}
+  .total {display:block; text-align:right}
+  .total b {display:block; font-size:20px}
+  .question,.card {padding:18px 19px}
+}
+@media (max-width:620px) {
+  header {padding:16px 0; gap:16px; align-items:stretch; flex-direction:column}
+  .brand {font-size:19px}
+  .brand svg {width:28px; height:28px}
+  .controls .selectWrap {max-width:50%}
+  .controls select {font-size:13px}
+  .headline {margin:22px 0 16px; gap:10px}
+  h1 {font-size:36px; max-width:8ch}
+  .total {font-size:13px}
+  .compare {display:grid; grid-template-columns:1fr 36px}
+  #swap {grid-area:1/2/3/3}
+  .choice {grid-column:1; width:100%; flex-wrap:nowrap}
+  .choice strong {margin:0; flex-basis:auto; font-size:13px}
+  .choice select {font-size:13px; padding-left:9px; padding-right:23px}
+  .selectWrap:has(select:enabled)::after {right:10px}
+  #ratio {margin:15px 0}
+  #tabs {justify-content:space-between; gap:1px}
+  .tab {font-size:13px; gap:4px; padding:7px}
+  .tab::before {width:6px; height:6px}
+  .filters {margin-bottom:15px}
+  .question .row {flex-wrap:wrap}
+  .nav {width:100%; order:-1}
+  .answers {display:block}
+  .card + .card {border-left:0; border-top:1px solid var(--line)}
+  .card h3 {font-size:14px}
+  .quote {font-size:21px}
+  .item {grid-template-columns:60px minmax(0,1fr) 53px; font-size:13px}
+  .item strong {font-size:13px}
+  footer {align-items:start; flex-direction:column; gap:12px}
+  footer span {display:none}
+}
+@media (max-width:375px) {
+  #tabs {display:grid; grid-template-columns:1fr 1fr}
+  .tab {justify-content:center}
+  .controls select {padding-left:6px; padding-right:21px}
+  .controls select:disabled {padding-right:6px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="35" height="35" viewBox="0 0 34 34" aria-hidden="true">
+      <path d="M4 5h24M4 12h17M4 19h8M4 26h8"/><circle cx="23" cy="21" r="6.4"/><path d="m28 26 4 4"/>
+    </svg>
+    SberQuAD
+  </div>
+  <div class="controls">
+    <label class="selectWrap"><select id="dataset" aria-label="Набор вопросов"></select></label>
+    <label class="selectWrap"><select id="model" aria-label="Модель чтения"></select></label>
+  </div>
+</header>
+<main>
+  <div class="headline">
+    <h1>Разбор <em>ответов</em></h1>
+    <div class="total">Средняя Δ F1 · B − A <b id="average"></b></div>
+  </div>
+  <section class="compare" aria-label="Выбор методов и средний F1 на всём наборе">
+    <div class="choice">
+      <span class="side">A</span>
+      <label class="selectWrap"><select id="base" aria-label="Метод A"></select></label>
+      <strong id="scoreA"></strong>
+    </div>
+    <button class="icon" id="swap" title="Поменять методы местами" aria-label="Поменять методы местами">
+      <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14l-4-4M17 14H3l4 4"/></svg>
+    </button>
+    <div class="choice">
+      <span class="side">B</span>
+      <label class="selectWrap"><select id="target" aria-label="Метод B"></select></label>
+      <strong id="scoreB"></strong>
+    </div>
+  </section>
+  <div id="ratio" aria-hidden="true"><span id="good"></span><span id="bad"></span><span id="same"></span></div>
+  <div class="filters">
+    <div id="tabs" role="group" aria-label="Сравнить F1 метода B с методом A">
+      <button class="tab" data-kind="all">Все <b></b></button>
+      <button class="tab" data-kind="good">Лучше <b></b></button>
+      <button class="tab" data-kind="bad">Хуже <b></b></button>
+      <button class="tab" data-kind="same">Равно <b></b></button>
+    </div>
+    <label class="search">
+      <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5"/><path d="m13.5 13.5 4.5 4.5"/></svg>
+      <input id="find" type="search" autocomplete="off" placeholder="Вопрос, ответ или ID" aria-label="Поиск по тексту, ID вопроса или абзаца">
+    </label>
+  </div>
+  <div id="empty" hidden><p>По этим условиям вопросов нет.</p><button id="clear">Сбросить фильтры</button></div>
+  <section id="case" aria-label="Подробности ответа">
+    <div class="question">
+      <div class="row">
+        <div class="tag"><span id="qid"></span> · <strong id="change"></strong></div>
+        <div class="nav">
+          <button class="icon" id="prev" title="Предыдущий вопрос" aria-label="Предыдущий вопрос">
+            <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6 6-6-6 6-6"/></svg>
+          </button>
+          <label><input id="number" type="number" min="1" value="1" aria-label="Номер вопроса в выборке">из <span id="count"></span></label>
+          <button class="icon" id="next" title="Следующий вопрос" aria-label="Следующий вопрос">
+            <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <h2 id="question" aria-live="polite"></h2>
+      <p id="reference"></p>
+      <details id="referenceText"><summary></summary><p class="text"></p></details>
+    </div>
+    <div class="answers"><div class="card" id="answerA"></div><div class="card" id="answerB"></div></div>
+  </section>
+  <details id="list">
+    <summary>Список вопросов</summary>
+    <div id="rows"></div>
+  </details>
+</main>
+<footer>
+  <p>Средние значения рассчитаны по всему набору. «Лучше» означает, что F1 метода B выше.
+    Подсветка показывает дословную цитату. Совпадение источника проверяется по ID абзаца.</p>
+  <span>←&nbsp; → &nbsp;Листать &nbsp; · &nbsp; / &nbsp;Поиск</span>
+</footer>
+<script id="data" type="application/json">__REVIEW_DATA__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {docs, sets, selected} = JSON.parse($("data").textContent);
+const names = {legacy:"Исходный гибрид", stem:"BM25 со стеммингом", linear:"Линейное внимание",
+  oracle:"Эталонный абзац (oracle)", e5:"Dense E5", rrf:"Гибридный RRF", blend:"Взвешенная сумма",
+  adaptive:"Адаптивный поиск", agent:"Тематический агент"};
+const tabs = Array.from(document.querySelectorAll(".tab"));
+const sign = x => x > 0 ? "positive" : x < 0 ? "negative" : "neutral";
+const category = x => x > 0 ? "good" : x < 0 ? "bad" : "same";
+const pct = n => (100*n).toFixed(2).replace(".", ",");
+const diff = n => (n>0 ? "+" : n<0 ? "−" : "") + pct(Math.abs(n));
+const norm = text => String(text).toLowerCase().replaceAll("ё","е").trim();
+const modelName = model => model.replace(/^qwen/i, "Qwen").replace(/-(\d+)b$/i, " · $1B");
+function element(tag, text, cls="") {
+  const node=document.createElement(tag);
+  node.className=cls; node.textContent=text;
+  return node;
+}
+function options(id, choices, value) {
+  const select=$(id);
+  select.replaceChildren(...choices.map(([key,label]) => new Option(label, key)));
+  select.disabled=choices.length < 2;
+  if (choices.some(([key]) => key === value)) select.value=value;
+}
+function excerpt(record) {
+  if (!record.length) return "";
+  return Array.from(docs[record.doc]).slice(record.start,record.start+record.length).join("");
+}
+function highlight(node, doc, start, quote) {
+  const chars=Array.from(docs[doc]);
+  if (start < 0 || !quote) {node.textContent=docs[doc]; return;}
+  node.replaceChildren(chars.slice(0,start).join(""),element("mark",quote),
+                       chars.slice(start+Array.from(quote).length).join(""));
+}
+let dataset, run, a, b, all, visible, cursor=0, filter="all";
+function chooseDataset() {
+  dataset=sets[Number($("dataset").value)];
+  options("model",Object.keys(dataset.runs).map(key=>[key,modelName(key)]),$("model").value || selected);
+  $("find").value=""; filter="all";
+  chooseRun(false);
+}
+function chooseRun(keep) {
+  run=dataset.runs[$("model").value];
+  const methods=Object.keys(run[0]).map(k=>[k,names[k]||k]);
+  const left=methods.some(([k])=>k===a) ? a : "legacy";
+  const right=methods.some(([k])=>k===b) ? b : (run[0].adaptive ? "adaptive" : "linear");
+  options("base",methods,left);
+  options("target",methods,right);
+  if ($("base").value===$("target").value) $("target").value=methods.find(([k])=>k!==left)[0];
+  compare(keep);
+}
+function compare(keep=true) {
+  a=$("base").value; b=$("target").value;
+  const mean = name => run.reduce((sum,row)=>sum+row[name].f1,0) / run.length;
+  const first=mean(a), last=mean(b);
+  $("scoreA").textContent="F1 "+pct(first)+"%";
+  $("scoreB").textContent="F1 "+pct(last)+"%";
+  $("average").textContent=diff(last-first)+" п. п.";
+  $("average").className=sign(last-first);
+  all=dataset.labels.map((label,i)=>{
+    const A=run[i][a], B=run[i][b], delta=B.f1-A.f1;
+    const search=norm([label.question,...label.answers,excerpt(A),excerpt(B)].join(" "));
+    return {i,label,A,B,delta,search,kind:category(delta)};
+  });
+  for (const id of ["good","bad","same"]) {
+    $(id).style.width=(all.filter(row=>row.kind===id).length/all.length*100)+"%";
+  }
+  refresh(keep);
+}
+function refresh(keep=false) {
+  const current=keep && visible?.length ? visible[cursor].i : null;
+  const term=norm($("find").value);
+  const match=all.filter(row=>{
+    const id=term.replace(/^#/,"");
+    return !term || [row.label.id,row.label.doc,row.A.doc,row.B.doc].some(n=>norm(n)===id)
+      || row.search.includes(term);
+  });
+  for (const tab of tabs) {
+    const kind=tab.dataset.kind;
+    tab.setAttribute("aria-pressed",kind===filter);
+    tab.querySelector("b").textContent=kind==="all" ? match.length : match.filter(row=>row.kind===kind).length;
+  }
+  visible=filter==="all" ? match : match.filter(row=>row.kind===filter);
+  cursor=Math.max(0,visible.findIndex(row=>row.i===current));
+  $("empty").hidden=visible.length>0;
+  $("case").hidden=$("list").hidden=!visible.length;
+  $("list").querySelector("summary").textContent="Список вопросов · "+visible.length;
+  $("rows").replaceChildren();
+  if (visible.length) show(cursor);
+  if ($("list").open) listQuestions();
+}
+function renderCard(slot, method, result, doc) {
+  const box=$("answer"+slot), quote=excerpt(result), match=result.doc===doc;
+  const title=element("div","","row");
+  title.append(element("h3",slot+" · "+names[method]),element("span","F1 "+pct(result.f1)+"%","score"));
+  const track=element("div","","track"), fill=element("i","");
+  fill.style.width=result.f1*100+"%"; track.append(fill);
+  const prediction=element("p",quote || "Нет ответа",quote ? "quote" : "quote missing");
+  const source=element("p",match ? "✓ Выбран эталонный абзац" : "Выбран другой абзац",
+                       "result "+(match ? "positive" : "negative"));
+  const em=element("p",result.em ? "EM = 1 · точное совпадение" : "EM = 0 · нет точного совпадения","subtle");
+  const details=element("details",""), text=element("p","","text");
+  highlight(text,result.doc,result.start,quote);
+  details.append(element("summary","Абзац #"+result.doc),text);
+  box.replaceChildren(title,track,prediction,source,em,details);
+}
+function show(index) {
+  cursor=Math.max(0,Math.min(index,visible.length-1));
+  const {label,A,B,delta}=visible[cursor];
+  $("prev").disabled=cursor===0;
+  $("next").disabled=cursor===visible.length-1;
+  $("number").max=visible.length;
+  $("number").value=cursor+1;
+  $("count").textContent=visible.length;
+  $("qid").textContent="ID "+label.id;
+  $("question").textContent=label.question;
+  $("change").className=sign(delta);
+  $("change").textContent="Δ F1 "+diff(delta)+" п. п.";
+  $("reference").replaceChildren(element("span","Эталон"),label.answers.join(" / "));
+  const ref=$("referenceText");
+  ref.open=false;
+  ref.querySelector("summary").textContent="Эталонный абзац #"+label.doc+
+    (label.start<0 ? " · нет дословного совпадения" : "");
+  highlight(ref.querySelector("p"),label.doc,label.start,label.answers[0]);
+  renderCard("A",a,A,label.doc);
+  renderCard("B",b,B,label.doc);
+  if ($("list").open) {
+    const old=$("rows").querySelector("[aria-current=true]");
+    if (old) old.removeAttribute("aria-current");
+    $("rows").children[cursor]?.setAttribute("aria-current","true");
+  }
+}
+function listQuestions() {
+  $("rows").replaceChildren(...visible.map(({label,delta},i)=>{
+    const button=element("button","","item");
+    button.append(element("span","ID "+label.id,"subtle"),element("span",label.question),
+                  element("strong",diff(delta),sign(delta)));
+    if (i===cursor) button.setAttribute("aria-current","true");
+    button.onclick=()=>{show(i); $("list").open=false; $("case").scrollIntoView({block:"nearest"});};
+    return button;
+  }));
+}
+function jump() {
+  const n=Number($("number").value);
+  show(Number.isInteger(n) && n>0 ? n-1 : cursor);
+}
+$("number").onchange=jump;
+$("number").onkeydown=e=>{if(e.key==="Enter") {jump(); $("number").blur();}};
+$("next").onclick=()=>show(cursor+1);
+$("prev").onclick=()=>show(cursor-1);
+$("list").ontoggle=()=>{if ($("list").open) listQuestions();};
+$("dataset").onchange=chooseDataset;
+$("model").onchange=()=>chooseRun(true);
+$("base").onchange=()=>{if ($("base").value===b) $("target").value=a; compare();};
+$("target").onchange=()=>{if ($("target").value===a) $("base").value=b; compare();};
+$("swap").onclick=()=>{$("base").value=b; $("target").value=a; compare();};
+$("find").oninput=()=>refresh();
+$("clear").onclick=()=>{$("find").value=""; filter="all"; refresh();};
+for(const tab of tabs) tab.onclick=()=>{filter=tab.dataset.kind; refresh();};
+document.addEventListener("keydown",event=>{
+  if (event.altKey || event.metaKey || event.ctrlKey || event.target.matches("input,select")) return;
+  if (event.key==="/") {event.preventDefault(); $("find").focus(); return;}
+  if (!visible.length || !["ArrowLeft","ArrowRight"].includes(event.key)) return;
+  event.preventDefault(); show(cursor+(event.key==="ArrowLeft" ? -1 : 1));
+});
+options("dataset",sets.map((dataset,i)=>[String(i),dataset.title+" · "+dataset.labels.length]),"0");
+chooseDataset();
+</script>
+</body>
+</html>

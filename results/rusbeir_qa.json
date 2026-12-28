@@ -1,0 +1,18 @@
+{
+  "model": "qwen3.8-27b",
+  "n": 512,
+  "methods": {
+    "expanded": {
+      "em": 0.5078125,
+      "f1": 0.764235144863086,
+      "same_text": 0.962890625,
+      "abstentions": 36
+    },
+    "joint_expanded": {
+      "em": 0.505859375,
+      "f1": 0.7653744677797525,
+      "same_text": 0.962890625,
+      "abstentions": 34
+    }
+  }
+}

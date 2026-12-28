@@ -1,333 +1,249 @@
+"""Optional hybrid search and grounded QA service."""
+
+import asyncio
+import hashlib
+import json
 import logging
 import uuid
 from contextlib import asynccontextmanager
-import asyncio
-import hashlib
+from dataclasses import asdict
 
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from qdrant_client.http.models import SparseVector
+from fastapi import FastAPI, HTTPException, Request
+from qdrant_client.http.exceptions import ApiException
 
 from src.api.schemas import (
+    AnswerRequest,
+    AnswerResponse,
     HealthResponse,
-    SearchRequest,
-    SearchResponse,
-    SearchItem,
     IngestRequest,
     IngestResponse,
+    SearchItem,
+    SearchRequest,
+    SearchResponse,
 )
-from src.storage.qdrant import get_qdrant_storage
-from src.retrieval.retriever import HybridRetriever
-from src.embeddings.dense import DenseEmbedder
-from src.embeddings.sparse import get_bm25_manager
-from src.llm.expander import QueryExpander
 from src.core.config import settings
-
+from src.reranker.cross_encoder import DEFAULT_MODEL, MODELS
 from src.reranker.factory import RerankerFactory
-from typing import Optional, Dict, Any
+from src.retrieval.retriever import HybridRetriever
+from src.storage.qdrant import QdrantStorage
 
-logging.basicConfig(level=logging.INFO)
 _log = logging.getLogger(__name__)
 
+
 def _make_point_id(filename: str, page_number: int, chunk_id: int, text: str) -> str:
-    """
-    Deterministic ID to make ingestion idempotent.
-    Prevents duplicates when the same chunks are ingested multiple times.
-    """
-    # Keep it stable + reasonably collision-resistant
     key = f"{filename}\n{page_number}\n{chunk_id}\n{text}"
-    digest = hashlib.sha256(key.encode("utf-8")).hexdigest()
-    # Use UUIDv5-ish string shape for Qdrant (string IDs are ok)
+    digest = hashlib.sha256(key.encode()).hexdigest()
     return str(uuid.uuid5(uuid.NAMESPACE_URL, digest))
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    _log.info("Starting Hybrid Vector Search API...")
+    storage = QdrantStorage()
+    app.state.retriever = None
+    app.state.ingest_lock = asyncio.Lock()
+    app.state.rerankers = RerankerFactory()
     try:
-        storage = await get_qdrant_storage()
-        await storage.initialize_collection(recreate=settings.qdrant.recreate_on_start)
-        _log.info("Qdrant collection initialized")
+        try:
+            await storage.initialize_collection(recreate=settings.qdrant.recreate_on_start)
+            retriever = HybridRetriever(storage)
+            if settings.warmup_local_models:
+                await retriever.dense_embedder.warmup()
+            app.state.retriever = retriever
+        except (ApiException, OSError, RuntimeError, ValueError, ImportError):
+            _log.exception("Initialization failed. Fix configuration and restart the service.")
+        yield
+    finally:
+        await storage.client.close()
 
-        # Optional warmup: download/load local models during startup.
-        if settings.warmup_local_models:
-            _log.info("Warmup enabled (LOCAL=%s). Loading local models (this may take time on first run)...", settings.local_mode)
-            dense = DenseEmbedder()
-            expander = QueryExpander()
-            await asyncio.gather(
-                dense.warmup(),
-                expander.warmup(),
-            )
-            _log.info("Warmup completed")
-    except Exception as e:
-        _log.error(f"Failed to initialize Qdrant: {e}")
-    yield
-    _log.info("Shutting down Hybrid Vector Search API...")
 
-app = FastAPI(
-    title="Hybrid Vector Search API",
-    description="Hybrid ingestion + search (dense + BM25 + optional LLM expansion + reranker) with local/API embeddings via ENV",
-    version="1.4.0",  # Увеличиваем версию
-    lifespan=lifespan,
-)
+app = FastAPI(title="Hybrid Vector Search", version="2.0.0", lifespan=lifespan)
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+
+def _retriever(request: Request) -> HybridRetriever:
+    if request.app.state.retriever is None:
+        raise HTTPException(503, "Search service not initialized. Check the server logs.")
+    return request.app.state.retriever
+
 
 @app.get("/", include_in_schema=False)
 async def root():
-    return {"message": "Hybrid Vector Search API with Reranker", "docs": "/docs"}
+    return {"message": "Hybrid Vector Search", "docs": "/docs"}
 
-@app.get("/health", response_model=HealthResponse, tags=["Health"])
-async def health_check():
-    qdrant_status = "unknown"
+
+@app.get("/health")
+async def health_check(request: Request) -> HealthResponse:
     try:
-        storage = await get_qdrant_storage()
-        stats = await storage.get_collection_stats()
-        qdrant_status = "healthy"
-        qdrant_info = {"status": stats.get("status"), "points_count": stats.get("points_count", 0)}
-    except Exception as e:
-        qdrant_status = "unhealthy"
-        qdrant_info = {"error": str(e)}
-    return HealthResponse(status="healthy" if qdrant_status == "healthy" else "degraded", qdrant=qdrant_status, qdrant_info=qdrant_info)
+        stats = await _retriever(request).storage.get_collection_stats()
+        return HealthResponse(status="healthy", qdrant="healthy", qdrant_info=stats)
+    except (ApiException, HTTPException, RuntimeError, ValueError, OSError):
+        return HealthResponse(status="degraded", qdrant="unavailable")
 
-@app.post("/ingest", response_model=IngestResponse, tags=["Ingestion"])
-async def ingest(req: IngestRequest):
+
+@app.post("/ingest")
+async def ingest(req: IngestRequest, request: Request) -> IngestResponse:
+    retriever = _retriever(request)
+    storage = retriever.storage
+    deterministic = settings.ingest_id_mode == "deterministic"
+    payloads = {}
+    for chunk in req.chunks:
+        fields = {
+            "filename": chunk.filename,
+            "page_number": chunk.page_number or 0,
+            "chunk_id": chunk.chunk_id or 0,
+            "text": chunk.text,
+        }
+        pid = _make_point_id(**fields) if deterministic else str(uuid.uuid4())
+        payloads[pid] = {**(chunk.payload or {}), **fields}
+
     try:
-        storage = await get_qdrant_storage()
-        dense = DenseEmbedder()
-        bm25 = get_bm25_manager()
-
-        texts = [c.text for c in req.chunks]
-        filenames = [c.filename for c in req.chunks]
-        pages = [c.page_number or 0 for c in req.chunks]
-        chunk_ids = [c.chunk_id or 0 for c in req.chunks]
-        payloads = []
-        for i, c in enumerate(req.chunks):
-            base_payload = c.payload.copy() if c.payload else {}
-            base_payload.update({
-                "text": texts[i],
-                "filename": filenames[i],
-                "page_number": pages[i],
-                "chunk_id": chunk_ids[i],
-            })
-            payloads.append(base_payload)
-
-        dense_vectors = await dense.embed_texts(texts)
-
-        bm25.start_batch()
-        bm25.add_documents(texts, auto_save=False)
-        bm25.end_batch(auto_save=True)
-        sparse_pairs = bm25.get_sparse_vectors(texts)
-        sparse_vectors = [SparseVector(indices=idxs, values=vals) for idxs, vals in sparse_pairs]
-
-        # ID strategy:
-        # - deterministic (default): overwrite same chunk on re-ingest (no duplicates)
-        # - uuid: always create new points (can create duplicates if you ingest same data repeatedly)
-        mode = (settings.ingest_id_mode or "deterministic").strip().lower()
-        if mode == "uuid":
-            ids = [str(uuid.uuid4()) for _ in texts]
-        else:
-            ids = [
-                _make_point_id(filenames[i], pages[i], chunk_ids[i], texts[i])
-                for i in range(len(texts))
-            ]
-        storage.upsert_points(ids=ids, dense_vectors=dense_vectors, sparse_vectors=sparse_vectors, payloads=payloads)
-
-        return IngestResponse(inserted=len(ids), ids=ids)
-    except Exception as e:
+        async with request.app.state.ingest_lock:
+            existing = await storage.existing_payloads(list(payloads)) if deterministic else {}
+            new = {pid: data for pid, data in payloads.items() if pid not in existing}
+            if new:
+                vectors = await retriever.dense_embedder.embed_texts(
+                    [p["text"] for p in new.values()]
+                )
+                await storage.upsert_points(new, vectors)
+            updated = 0
+            for pid, old in existing.items():
+                if old != payloads[pid]:
+                    await storage.client.overwrite_payload(
+                        collection_name=storage.collection,
+                        points=[pid],
+                        payload=payloads[pid],
+                        wait=True,
+                    )
+                    updated += 1
+        return IngestResponse(inserted=len(new), updated=updated, ids=list(payloads))
+    except Exception as exc:
         _log.exception("Ingestion failed")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(503, "Cannot embed or store chunks. Check the server logs.") from exc
 
-# Обновляем схему SearchRequest для поддержки реранкинга
-from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
 
-class RerankerSearchRequest(BaseModel):
-    query: str
-    top_k: int = Field(default=5, ge=1, le=100)
-    use_reranker: bool = False
-    reranker_model: Optional[str] = "cross-encoder/ms-marco-MiniLM-L-6-v2"
-    reranker_top_k: Optional[int] = Field(default=None, ge=1, le=50)  # Сколько документов реранжировать
-    filename_filter: Optional[str] = None
-    payload_filter: Optional[Dict[str, Any]] = None
+def _rerank(factory: RerankerFactory, model: str, query: str, documents: list[dict], top_k: int):
+    # Both weight loading and inference run outside the API event loop.
+    return factory.get_reranker(model).rerank(query, documents, top_k)
 
-@app.post("/search", response_model=SearchResponse, tags=["Search"])
-async def search(req: RerankerSearchRequest):
+
+@app.post("/search")
+async def search(req: SearchRequest, request: Request) -> SearchResponse:
+    retriever = _retriever(request)
+    cutoff = (req.reranker_top_k or req.top_k * 3) if req.use_reranker else req.top_k
     try:
-        retriever = HybridRetriever()
-        
-        # Определяем сколько документов искать изначально
-        initial_top_k = req.reranker_top_k or (req.top_k * 3 if req.use_reranker else req.top_k)
-        
-        # Получаем результаты поиска
-        results = await retriever.retrieve(
-            query=req.query,
-            top_k=initial_top_k,
+        candidates = await retriever.retrieve(
+            req.query,
+            cutoff,
             filename_filter=req.filename_filter,
             payload_filter=req.payload_filter,
         )
-        
-        # Преобразуем результаты в словари для реранкера
-        results_dicts = []
-        for r in results:
-            result_dict = {
-                "text": r.text,
-                "filename": r.filename,
-                "page_number": r.page_number,
-                "chunk_id": r.chunk_id,
-                "score": r.score,
-                "combined_score": r.combined_score,
-                "source_url": r.source_url,
-                "metadata": {}  # базовый словарь для дополнительных полей
-            }
-            # Добавляем дополнительные поля из payload если есть
-            if hasattr(r, 'metadata'):
-                result_dict["metadata"].update(r.metadata)
-            results_dicts.append(result_dict)
-        
-        # Применяем реранкер если нужно
-        if req.use_reranker and results_dicts:
-            try:
-                _log.info(f"Applying reranker {req.reranker_model} to {len(results_dicts)} documents")
-                reranker_factory = RerankerFactory.get_instance()
-                reranker = reranker_factory.get_reranker(req.reranker_model)
-                
-                # Реранжируем
-                reranked_results = reranker.rerank(
-                    query=req.query,
-                    documents=results_dicts,
-                    top_k=req.top_k
-                )
-                
-                # Преобразуем обратно в SearchItem
-                final_results = []
-                for idx, doc in enumerate(reranked_results):
-                    item = SearchItem(
-                        text=doc["text"],
-                        filename=doc["filename"],
-                        page_number=doc["page_number"],
-                        chunk_id=doc["chunk_id"],
-                        score=doc.get("rerank_score", doc["score"]),  # Используем rerank_score если есть
-                        combined_score=doc["combined_score"],
-                        source_url=doc["source_url"],
-                    )
-                    # Сохраняем оригинальный score и rerank_score в metadata
-                    item.metadata = {
-                        "original_score": doc["score"],
-                        "rerank_score": doc.get("rerank_score"),
-                        "original_rank": doc.get("original_rank", idx)
-                    }
-                    final_results.append(item)
-                
-                results = final_results
-                _log.info(f"Reranking completed, returned {len(results)} documents")
-                
-            except Exception as e:
-                _log.error(f"Reranker failed: {e}")
-                # Возвращаем топ-K оригинальных результатов если реранкер упал
-                results = results[:req.top_k]
-                for i, r in enumerate(results):
-                    r.metadata = {"reranker_error": str(e)}
-        
-        # Если реранкер не используется, берем топ-K результатов
-        elif not req.use_reranker:
-            results = results[:req.top_k]
-        
-        return SearchResponse(
-            results=[
-                SearchItem(
-                    text=r.text,
-                    filename=r.filename,
-                    page_number=r.page_number,
-                    chunk_id=r.chunk_id,
-                    score=r.score,
-                    combined_score=r.combined_score,
-                    source_url=r.source_url,
-                    metadata=getattr(r, 'metadata', {})  # Сохраняем metadata если есть
-                )
-                for r in results
-            ]
-        )
-    except Exception as e:
-        _log.exception("Search failed")
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception as exc:
+        _log.exception("Retrieval failed")
+        raise HTTPException(503, "Retrieval unavailable. Check the server logs.") from exc
 
-@app.get("/reranker/models", tags=["Reranker"])
+    docs = [asdict(candidate) for candidate in candidates]
+    if req.use_reranker and docs:
+        try:
+            docs = await asyncio.to_thread(
+                _rerank,
+                request.app.state.rerankers,
+                req.reranker_model,
+                req.query,
+                docs,
+                req.top_k,
+            )
+        except Exception as exc:
+            _log.exception("Reranking failed")
+            raise HTTPException(503, "Requested reranker unavailable.") from exc
+
+    results = []
+    for doc in docs[: req.top_k]:
+        score = doc["score"]
+        metadata = {
+            k: v
+            for k, v in doc["metadata"].items()
+            if k not in {"original_rank", "original_score", "rerank_score"}
+        }
+        url = metadata.get("source_url")
+        if req.use_reranker:
+            metadata.update(
+                original_rank=doc["original_rank"],
+                original_score=score,
+                rerank_score=doc["rerank_score"],
+            )
+        results.append(
+            SearchItem(
+                **{k: doc[k] for k in ("text", "filename", "page_number", "chunk_id")},
+                metadata=metadata,
+                source_url=url if isinstance(url, str) else None,
+                combined_score=score,
+                score=doc.get("rerank_score", score),
+            )
+        )
+    return SearchResponse(results=results)
+
+
+def _extract(question: str, text: str) -> str:
+    from src.experiment.reader import QwenReader
+
+    return QwenReader().extract(question, text)
+
+
+@app.post("/answer")
+async def answer(req: AnswerRequest, request: Request) -> AnswerResponse:
+    results = (await search(req, request)).results
+    for rank, item in enumerate(results, start=1):
+        try:
+            quote = await asyncio.to_thread(_extract, req.query, item.text)
+        except Exception as exc:
+            _log.exception("Reader unavailable")
+            raise HTTPException(503, "Qwen reader unavailable.") from exc
+        if quote and quote.strip() and quote in item.text:
+            start = item.text.index(quote)
+            return AnswerResponse(
+                answer=quote,
+                source=item,
+                start=start,
+                end=start + len(quote),
+                contexts_checked=rank,
+            )
+    return AnswerResponse(answer="", contexts_checked=len(results))
+
+
+@app.get("/reranker/models")
 async def get_reranker_models():
-    """Получить список доступных моделей для реранкинга"""
-    try:
-        from src.reranker.cross_encoder import CrossEncoderReranker
-        models = CrossEncoderReranker.available_models()
-        
-        # Проверяем доступность каждой модели
-        available_models = []
-        for model in models:
-            try:
-                reranker_factory = RerankerFactory.get_instance()
-                # Пробуем создать реранкер (без загрузки полной модели)
-                reranker = reranker_factory.get_reranker(model)
-                available_models.append({
-                    "name": model,
-                    "status": "available",
-                    "description": "Cross-encoder model for reranking"
-                })
-            except Exception as e:
-                available_models.append({
-                    "name": model,
-                    "status": "unavailable",
-                    "error": str(e)[:100]  # Обрезаем длинное сообщение об ошибке
-                })
-        
-        return {
-            "models": available_models,
-            "default_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-            "recommendation": "Для начала используйте cross-encoder/ms-marco-MiniLM-L-6-v2 (баланс скорости и качества)"
-        }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Failed to get reranker models: {str(e)}")
+    return {"default_model": DEFAULT_MODEL, "models": [{"name": name} for name in MODELS]}
 
-@app.post("/reranker/test", tags=["Reranker"])
+
+@app.post("/reranker/test")
 async def test_reranker(
-    query: str = "пример запроса",
-    documents: Optional[str] = None  # Принимаем как строку, потом парсим JSON
+    request: Request, query: str = "Поиск по документам", documents: str | None = None
 ):
-    """Тестовый эндпоинт для проверки работы реранкера"""
     try:
-        import json
-        
-        if documents:
-            docs = json.loads(documents)
-        else:
-            # Тестовые документы по умолчанию
-            docs = [
-                {"text": "Это документ о машинном обучении и искусственном интеллекте", "id": 1},
-                {"text": "Реранкер улучшает качество поиска переупорядочиванием результатов", "id": 2},
-                {"text": "Qdrant - это векторная база данных для семантического поиска", "id": 3},
-                {"text": "Кросс-энкодеры оценивают релевантность запроса и документа", "id": 4},
-                {"text": "Гибридный поиск сочетает dense и sparse векторы", "id": 5},
+        docs = (
+            json.loads(documents)
+            if documents
+            else [
+                {"text": "Переранжирование учитывает одновременно вопрос и документ."},
+                {"text": "Векторный поиск помогает найти подходящий документ."},
             ]
-        
-        reranker_factory = RerankerFactory.get_instance()
-        reranker = reranker_factory.get_reranker("cross-encoder/ms-marco-MiniLM-L-6-v2")
-        
-        reranked = reranker.rerank(
-            query=query,
-            documents=docs,
-            top_k=3
         )
-        
-        return {
-            "query": query,
-            "original_documents": docs,
-            "reranked_documents": reranked,
-            "model": "cross-encoder/ms-marco-MiniLM-L-6-v2"
-        }
-    except json.JSONDecodeError as e:
-        raise HTTPException(status_code=400, detail=f"Invalid JSON in documents: {str(e)}")
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Reranker test failed: {str(e)}")
+        if (
+            not isinstance(docs, list)
+            or not 1 <= len(docs) <= 100
+            or not all(isinstance(d, dict) and isinstance(d.get("text"), str) for d in docs)
+        ):
+            raise ValueError
+    except ValueError as exc:
+        raise HTTPException(400, "Expected a JSON array of 1–100 objects with text.") from exc
+    try:
+        ranked = await asyncio.to_thread(
+            _rerank, request.app.state.rerankers, DEFAULT_MODEL, query, docs, 3
+        )
+    except Exception as exc:
+        raise HTTPException(503, "Requested reranker unavailable.") from exc
+    return {
+        "query": query,
+        "original_documents": docs,
+        "reranked_documents": ranked,
+        "model": DEFAULT_MODEL,
+    }

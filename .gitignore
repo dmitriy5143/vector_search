@@ -32,4 +32,13 @@ Thumbs.db
 .tmp/
 *.pkl
 *.indices.pkl
+*.gguf
+*.gguf.part
+.cache/
+.pytest_cache/
+*.log
 
+# Local review may contain dataset passages
+/output/review*/
+/Разбор ответов.html
+/review.html

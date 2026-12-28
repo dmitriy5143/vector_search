@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SberQuAD · Поиск с цитатой</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --bg:#f7f8f4; --ink:#142d29; --muted:#586965; --line:#dce1dc; --teal:#006353;
+  --tint:#e1f1ea; --paper:#fff; --marker:#f9e595; --serif:Georgia,"Times New Roman",serif;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0; color:var(--ink); background:var(--bg); font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,select,textarea {font:inherit; color:inherit}
+button,select,summary {cursor:pointer}
+button {border:0; background:none; padding:0}
+button:disabled,select:disabled {cursor:wait; opacity:.65}
+:focus-visible {outline:3px solid #1d998a; outline-offset:3px}
+svg {fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; flex:none}
+header,main,footer {width:min(1088px,90%); margin:auto}
+header,footer,.row,.tools,.answerMeta,.brand,.sample,.go,.local,.selectWrap,.timing {display:flex; align-items:center}
+header,footer,.row,.tools,.answerMeta {justify-content:space-between}
+header {height:83px; border-bottom:1px solid var(--line); gap:14px}
+.brand {gap:11px; font-size:21px; font-weight:680; letter-spacing:-.7px}
+.brand svg {color:var(--teal); stroke-width:2.6}
+.local {font-size:13px; gap:9px; color:var(--muted)}
+.local::before {content:""; width:7px; height:7px; border-radius:50%; background:var(--teal)}
+main {min-height:calc(100svh - 163px); padding:clamp(54px,9vh,112px) 0}
+#prompt {width:min(100%,810px); margin:auto}
+h1,h2,h3,p {margin:0}
+h1 {font:normal clamp(40px,5.6vw,65px)/1.07 var(--serif); letter-spacing:-.042em; text-align:center}
+h1 em {color:var(--teal)}
+#description {text-align:center; font-size:17px; color:var(--muted); margin:14px 0 34px}
+form {background:var(--paper); border:1px solid #cdd8d1; border-radius:20px; padding:22px; box-shadow:0 10px 24px #24372f09,0 1px 3px #1e352607}
+form:focus-within {border-color:var(--teal); box-shadow:0 0 0 3px #00635310}
+textarea {display:block; background:none; width:100%; min-height:69px; border:0; outline:0!important; resize:none; padding:0 2px; font-size:20px; line-height:1.45}
+textarea::placeholder {color:#73817c}
+.tools {gap:8px; margin-top:11px}
+.selectWrap {position:relative; border:1px solid var(--line); border-radius:10px; min-width:0; color:var(--muted)}
+.selectWrap svg {position:absolute; left:12px; pointer-events:none}
+select {max-width:100%; appearance:none; padding:10px 34px 10px 40px; background:none; border:none; font-size:14px; text-overflow:ellipsis}
+.selectWrap::after {content:""; position:absolute; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); right:14px; top:15px; pointer-events:none}
+.go {justify-content:center; background:var(--teal); color:white; gap:14px; padding:12px 19px; border-radius:11px; font-weight:550; flex-shrink:0}
+.go:hover {background:#01463c}
+#examples {margin:38px 6px 0}
+.eyebrow {color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.09em}
+#examples h2 {margin-bottom:10px}
+.sample {text-align:left; width:100%; gap:14px; border-bottom:1px solid var(--line); padding:16px 0; font-size:16px}
+.sample span {font-size:13px; width:95px; color:var(--muted); flex:none}
+.sample svg {color:var(--muted); margin-left:auto}
+.sample:hover,.sample:hover svg {color:var(--teal)}
+#status {margin:18px 0; text-align:center; color:var(--teal)}
+#status:empty {display:none}
+#status[role=alert] {color:#9e3611}
+#status.busy::before {content:""; display:inline-block; height:11px; width:11px; border-radius:50%; border:2px solid #d6e5df; border-top-color:var(--teal); animation:spin .85s linear infinite; margin-right:10px; vertical-align:-2px}
+@keyframes spin {to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#status.busy::before {animation:none}}
+.showing main {padding:28px 0 58px}
+.showing #prompt {width:100%}
+.showing #intro,.showing #examples {display:none}
+.showing form {padding:14px 18px; border-radius:16px; display:flex; align-items:center; gap:20px}
+.showing textarea {font-size:17px; min-height:0; height:50px; resize:vertical}
+.showing .tools {margin:0; flex-shrink:0}
+.showing .go {height:43px; font-size:14px}
+#results {display:grid; grid-template-columns:minmax(0,1.58fr) minmax(325px,1fr); gap:clamp(27px,4.2vw,64px); align-items:start; margin-top:36px}
+article,aside {min-width:0; overflow-wrap:anywhere}
+.answerMeta {gap:10px; flex-wrap:wrap}
+.answerMeta .eyebrow {color:var(--teal)}
+.time,.small,footer,summary,.timing {color:var(--muted); font-size:13px}
+#answer {font:normal 37px/1.2 var(--serif); letter-spacing:-.025em; margin:10px 0 14px}
+#answer.empty {font-size:24px; color:var(--muted)}
+#verified {display:inline-flex; gap:6px; align-items:center; font-size:13px; color:var(--teal)}
+#source {margin-top:27px; padding-top:21px; border-top:1px solid var(--line)}
+#passage {white-space:pre-wrap; margin-top:12px; font:19px/1.62 var(--serif)}
+mark {background:var(--marker); color:inherit; padding:2px 0; border-radius:2px}
+aside {background:var(--paper); border:1px solid var(--line); padding:21px; border-radius:16px}
+aside h2 {font-size:18px; letter-spacing:-.02em}
+#comparison {margin:18px 0 13px}
+.method,.head {width:100%; display:grid; grid-template-columns:minmax(0,1fr) 68px 58px; gap:6px; padding:11px 9px; align-items:center; text-align:left; border-radius:8px}
+.method {font-size:14px; line-height:1.35}
+.head {font-size:12px; color:var(--muted); padding-top:0}
+.method :not(:first-child),.head :not(:first-child) {text-align:right; font-variant-numeric:tabular-nums}
+.method[aria-pressed=true] {background:var(--tint); color:var(--teal); font-weight:600}
+.method:hover {background:#f2f6f3}
+.method[aria-pressed=true]:hover {background:#d6eae1}
+.noRef .method,.noRef .head {grid-template-columns:1fr 72px}
+.noRef .rank {display:none}
+#gold,#steps {margin-top:18px; padding-top:15px; border-top:1px solid var(--line)}
+summary {color:var(--teal); font-weight:550}
+details p {margin-top:8px}
+ol {padding-left:22px; font-size:14px; margin-bottom:0}
+#again {color:var(--teal); font-size:14px; margin-bottom:17px}
+#again:hover, summary:hover {text-decoration:underline}
+#skip {display:none}
+footer {height:80px; gap:14px; border-top:1px solid var(--line)}
+@media(max-width:900px){
+  .showing form {display:block}
+  .showing .tools {margin-top:12px}
+  #results {grid-template-columns:minmax(0,1fr) minmax(300px,.85fr); gap:25px}
+  aside {padding:15px}
+}
+@media(max-width:735px){
+  header {height:65px}
+  .brand {font-size:18px; gap:7px}
+  .brand svg {width:27px}
+  .local {font-size:12px}
+  main {min-height:calc(100svh - 137px); padding:42px 0}
+  h1 {font-size:42px; max-width:15ch; margin:auto}
+  #description {font-size:15px; margin:12px auto 24px; max-width:31ch}
+  form,.showing form {padding:14px}
+  textarea {font-size:17px}
+  .go,.showing .go {font-size:14px; gap:7px; padding:10px 13px; height:42px}
+  .selectWrap svg {display:none}
+  select {padding:10px 26px 10px 9px; font-size:13px}
+  .selectWrap::after {right:10px}
+  #examples {margin:27px 2px 0}
+  .sample {font-size:15px; display:grid; grid-template-columns:1fr auto; gap:2px 16px; padding:13px 0}
+  .sample span {grid-column:1/3; font-size:12px}
+  .showing main {padding-top:18px}
+  #results {display:block; margin-top:15px}
+  #skip {display:inline-block; font-size:14px; color:var(--teal); margin-bottom:22px; text-decoration:none}
+  #answer {font-size:31px}
+  #passage {font-size:18px; line-height:1.5}
+  aside {margin-top:28px}
+  footer {font-size:12px; height:72px}
+}
+</style>
+</head>
+<body>
+<header>
+  <button class="brand" type="button" aria-label="SberQuAD, к началу" id="home">
+    <svg width="35" height="35" viewBox="0 0 34 34" aria-hidden="true">
+      <path d="M4 5h24M4 12h17M4 19h8M4 26h8"/><circle cx="23" cy="21" r="6.4"/><path d="m28 26 4 4"/>
+    </svg>
+    SberQuAD
+  </button>
+  <span class="local" id="model">Локальный поиск</span>
+</header>
+<main>
+  <div id="prompt">
+    <div id="intro">
+      <h1>Найдите <em>ответ</em> в&nbsp;тексте</h1>
+      <p id="description">Поиск по абзацам русской Википедии</p>
+    </div>
+    <button id="again" type="button" hidden>← К примерам</button>
+    <form id="form">
+      <textarea id="query" rows="2" required maxlength="700" aria-label="Ваш вопрос" placeholder="Что вы хотите узнать?"></textarea>
+      <div class="tools">
+        <div class="selectWrap">
+          <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h4m4 0h8M2 15h8m4 0h4"/><circle cx="8" cy="5" r="2"/><circle cx="12" cy="15" r="2"/></svg>
+          <select id="method" aria-label="Метод поиска"></select>
+        </div>
+        <button class="go" type="submit" id="submit" disabled>Найти ответ
+          <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="examples" hidden><h2 class="eyebrow">Вопросы из коллекции</h2></section>
+  </div>
+  <div id="results" hidden>
+    <article aria-live="polite">
+      <a href="#methods" id="skip">Сравнить методы ↓</a>
+      <div class="answerMeta">
+        <h2 class="eyebrow" id="answerLabel">Ответ Qwen</h2>
+        <span class="time" id="readingTime"></span>
+      </div>
+      <p id="answer"></p>
+      <p id="verified" hidden>
+        <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6 10 3 3 5-6"/></svg>
+        Цитата совпадает с текстом
+      </p>
+      <details id="steps" hidden open><summary>Шаги агента</summary><ol id="actions"></ol></details>
+      <section id="source" hidden>
+        <div class="row"><h3 class="eyebrow" id="doc"></h3><span class="small">SberQuAD · validation</span></div>
+        <p id="passage"></p>
+      </section>
+    </article>
+    <aside id="methods">
+      <div class="row"><h2>Сравнение поиска</h2><span class="time" id="searchTime"></span></div>
+      <div id="comparison"></div>
+      <p class="small" id="note"></p>
+      <details id="gold" hidden><summary id="reference"></summary><p id="expected"></p></details>
+    </aside>
+  </div>
+</main>
+<footer><span>ODS · NLP Course</span><span id="dataset">SberQuAD · validation</span></footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const names = {linear:"Линейное внимание", adaptive:"Каскад BGE", legacy:"Исходный гибрид", rrf:"Гибридный RRF", blend:"Взвешенная сумма",
+               stem:"BM25 со стеммингом", raw:"BM25", e5:"Dense E5", agent:"Тематический агент"};
+const fmt = ms => ms < 1000 ? Math.round(ms) + " мс" : (ms/1000).toFixed(2).replace(".",",") + " с";
+let current = "", search = null, cache = new Map(), run = 0;
+const el = (tag, text, cls="") => {
+  const node = document.createElement(tag);
+  node.textContent = text; node.className = cls;
+  return node;
+};
+async function api(url, data) {
+  const response = await fetch("/api/" + url, data ? {
+    method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)
+  } : {});
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    throw new Error(typeof body.detail === "string" ? body.detail : "Запрос не выполнен. Попробуйте ещё раз.");
+  }
+  return response.json();
+}
+function status(text="", error=false) {
+  $("status").setAttribute("role", error ? "alert" : "status");
+  $("status").classList.toggle("busy", !!text && !error);
+  $("status").textContent = text;
+}
+function reset() {
+  run++; cache.clear(); current = ""; search = null;
+  document.body.classList.remove("showing");
+  $("query").value = "";
+  $("results").hidden = $("again").hidden = true;
+  $("method").value = "linear";
+  for (const opt of $("method").options) opt.disabled = ["legacy","adaptive"].includes(opt.value);
+  $("submit").disabled = false;
+  status(); $("query").focus(); window.scrollTo(0,0);
+}
+function compare() {
+  const ref = search.reference, box = $("comparison");
+  for (const opt of $("method").options) {
+    opt.disabled = opt.value !== "agent" && !search.methods[opt.value];
+  }
+  box.classList.toggle("noRef", !ref);
+  $("searchTime").textContent = fmt(search.milliseconds);
+  const head = el("div", "", "head");
+  head.append(el("span","Метод"),el("span","Топ-1"),el("span","Ранг","rank"));
+  box.replaceChildren(head);
+  for (const [key,label] of Object.entries(names)) {
+    const result = search.methods[key];
+    if (!result) continue;
+    const button = el("button","","method");
+    button.setAttribute("aria-pressed", $("method").value === key);
+    button.append(el("span",label),el("span","#"+result.doc_id),el("span",result.position||">10","rank"));
+    button.onclick = () => {
+      $("method").value = key;
+      ask(current);
+      window.scrollTo(0,0);
+    };
+    box.append(button);
+  }
+  $("note").textContent = "Выберите метод, чтобы прочитать первый абзац его выдачи." +
+    (ref ? " Ранг показывает место эталонного абзаца в первой десятке." : "") +
+    (search.methods.legacy ? " Исходный гибрид показан по сохранённой выдаче." : "") +
+    (search.methods.adaptive ? " Каскад BGE проверил " + search.pairs + " пар." : "") +
+    (search.methods.agent ? " Агент выбирает один источник." : "");
+  $("gold").hidden = !ref;
+  if (ref) {
+    $("reference").textContent = "Эталонный ответ · абзац #" + ref.doc_id;
+    $("expected").textContent = ref.answers.join(" / ");
+  }
+}
+function render(result, agent, cached) {
+  const {answer,text,doc_id,steps,offline} = result;
+  const at = answer ? text.indexOf(answer) : -1;
+  $("answer").textContent = offline ? "Сервер Qwen недоступен. Ниже найденный текст." :
+    at >= 0 ? answer : "В этом абзаце не удалось выделить ответ.";
+  $("answer").classList.toggle("empty", at < 0);
+  $("verified").hidden = at < 0;
+  $("readingTime").textContent = (agent ? "Агент " : "Чтение ") + fmt(result.milliseconds) + (cached ? " · из памяти" : "");
+  $("steps").hidden = !steps.length;
+  $("actions").replaceChildren(...steps.map(step => el("li",step)));
+  $("source").hidden = false;
+  $("doc").textContent = "Абзац #" + doc_id;
+  if (at < 0) $("passage").textContent = text;
+  else $("passage").replaceChildren(text.slice(0,at),el("mark",answer),text.slice(at+answer.length));
+}
+async function ask(question) {
+  question = question.trim();
+  if (!question) { $("query").focus(); return; }
+  const token = ++run;
+  let method = $("method").value;
+  const agent = method === "agent";
+  if (question !== current) {
+    current = question; search = null; cache.clear(); $("gold").open = false;
+  }
+  $("query").value = current;
+  document.body.classList.add("showing");
+  $("again").hidden = false;
+  $("submit").disabled = true;
+  $("results").hidden = !search;
+  $("verified").hidden = $("source").hidden = $("steps").hidden = true;
+  $("answer").textContent = $("readingTime").textContent = "";
+  $("answerLabel").textContent = "Ответ Qwen · " + names[method];
+  try {
+    if (!search) {
+      status("Сравниваем методы поиска…");
+      const data = await api("search", {question});
+      if (token !== run) return;
+      search = data;
+    }
+    if (!agent && !search.methods[method]) {
+      method = $("method").value = "linear";
+      $("answerLabel").textContent = "Ответ Qwen · " + names[method];
+    }
+    $("results").hidden = false;
+    compare();
+    const id = agent ? "agent" : search.methods[method].doc_id;
+    if (!agent && search.sources) {
+      $("source").hidden = false;
+      $("doc").textContent = "Абзац #" + id;
+      $("passage").textContent = search.sources[id];
+    }
+    const cached = cache.has(id);
+    if (!cached) {
+      status(agent ? "Агент выбирает тему и проверяет источники…" : "Qwen ищет цитату в абзаце…");
+      const result = agent ? await api("agent",{question}) : await api("read",{question,doc_id:id});
+      if (token !== run) return;
+      if (!result.offline) cache.set(id,result);
+      if (agent) {
+        search.methods.agent = {doc_id:result.doc_id, position:result.doc_id === search.reference?.doc_id ? 1 : "—"};
+        compare();
+      }
+      render(result,agent,false);
+    } else render(cache.get(id),agent,true);
+    status();
+  } catch (e) {
+    if (token === run) status(e.message,true);
+  } finally {
+    if (token === run) $("submit").disabled = false;
+  }
+}
+$("form").onsubmit = event => {event.preventDefault(); ask($("query").value);};
+$("method").onchange = () => {if (current && $("query").value.trim() === current) ask(current);};
+$("query").onkeydown = event => {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+    event.preventDefault(); if (!$("submit").disabled) $("form").requestSubmit();
+  }
+};
+$("home").onclick = $("again").onclick = reset;
+for (const [value,name] of Object.entries(names)) {
+  const item = new Option(name,value);
+  item.disabled = ["legacy","adaptive"].includes(value);
+  $("method").add(item);
+}
+api("info").then(info => {
+  if (info.adaptive) {
+    $("method").querySelector('option[value="adaptive"]').disabled = false;
+    $("method").value = "adaptive";
+  }
+  $("model").textContent = info.model.replace(/^qwen/i,"Qwen").replace(/-(\d+)b$/i," · $1B") + " · локально";
+  $("description").textContent = "В коллекции " + info.size.toLocaleString("ru-RU") + " абзац из русской Википедии";
+  for (const {topic,question} of info.samples) {
+    const button = el("button","","sample");
+    const arrow = $("submit").querySelector("svg").cloneNode(true);
+    arrow.style.transform = "rotate(-40deg)";
+    button.append(el("span",topic),question,arrow);
+    button.onclick = () => { ask(question); window.scrollTo(0,0); };
+    $("examples").append(button);
+  }
+  $("examples").hidden = !info.samples.length;
+  $("submit").disabled = false;
+}).catch(() => status("Не удалось загрузить коллекцию. Проверьте локальный сервер.",true));
+</script>
+</body>
+</html>

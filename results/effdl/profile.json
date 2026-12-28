@@ -1,0 +1,483 @@
+{
+  "threads": 2,
+  "device": "cpu",
+  "dtype": "float32",
+  "batch": 1,
+  "seed": 42,
+  "times": {
+    "32": {
+      "pointwise": {
+        "forward": {
+          "median_ms": 0.168209,
+          "p90_ms": 0.20531660000000002,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 0.6665209999999999,
+          "p90_ms": 0.8053625000000001,
+          "repeats": 20
+        },
+        "state_bytes": 0
+      },
+      "full_attn": {
+        "forward": {
+          "median_ms": 0.40475,
+          "p90_ms": 0.446658,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 1.3218334999999999,
+          "p90_ms": 1.5153916,
+          "repeats": 20
+        },
+        "state_bytes": 65536
+      },
+      "linear_attn": {
+        "forward": {
+          "median_ms": 0.400292,
+          "p90_ms": 0.425716,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 1.5532080000000001,
+          "p90_ms": 1.9094961000000006,
+          "repeats": 20
+        },
+        "state_bytes": 32768
+      },
+      "gated_deltanet": {
+        "forward": {
+          "median_ms": 0.647583,
+          "p90_ms": 0.7203414,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 2.7509375,
+          "p90_ms": 2.9392041,
+          "repeats": 20
+        },
+        "state_bytes": 45056
+      },
+      "hybrid": {
+        "forward": {
+          "median_ms": 0.552334,
+          "p90_ms": 0.704358,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 2.154375,
+          "p90_ms": 2.3159327000000003,
+          "repeats": 20
+        },
+        "state_bytes": 55296
+      }
+    },
+    "64": {
+      "pointwise": {
+        "forward": {
+          "median_ms": 0.18625,
+          "p90_ms": 0.21440800000000002,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 0.9603955,
+          "p90_ms": 1.0812042000000002,
+          "repeats": 20
+        },
+        "state_bytes": 0
+      },
+      "full_attn": {
+        "forward": {
+          "median_ms": 0.471583,
+          "p90_ms": 0.530634,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 1.7589795000000001,
+          "p90_ms": 1.9562164000000002,
+          "repeats": 20
+        },
+        "state_bytes": 131072
+      },
+      "linear_attn": {
+        "forward": {
+          "median_ms": 0.46075,
+          "p90_ms": 0.5299168,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 1.6249375000000001,
+          "p90_ms": 1.9889080000000001,
+          "repeats": 20
+        },
+        "state_bytes": 32768
+      },
+      "gated_deltanet": {
+        "forward": {
+          "median_ms": 0.863958,
+          "p90_ms": 0.987358,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 3.2150835000000004,
+          "p90_ms": 3.4633753,
+          "repeats": 20
+        },
+        "state_bytes": 45056
+      },
+      "hybrid": {
+        "forward": {
+          "median_ms": 0.714333,
+          "p90_ms": 0.8403499999999999,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 2.5681244999999997,
+          "p90_ms": 2.9309161,
+          "repeats": 20
+        },
+        "state_bytes": 88064
+      }
+    },
+    "128": {
+      "pointwise": {
+        "forward": {
+          "median_ms": 0.277,
+          "p90_ms": 0.308925,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 1.4287915,
+          "p90_ms": 1.5475003,
+          "repeats": 20
+        },
+        "state_bytes": 0
+      },
+      "full_attn": {
+        "forward": {
+          "median_ms": 0.731,
+          "p90_ms": 0.7977420000000001,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 2.4732915,
+          "p90_ms": 2.6944211000000005,
+          "repeats": 20
+        },
+        "state_bytes": 262144
+      },
+      "linear_attn": {
+        "forward": {
+          "median_ms": 0.774208,
+          "p90_ms": 0.8918166,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 2.6142295000000004,
+          "p90_ms": 2.8257286,
+          "repeats": 20
+        },
+        "state_bytes": 32768
+      },
+      "gated_deltanet": {
+        "forward": {
+          "median_ms": 1.632125,
+          "p90_ms": 1.8140662,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 5.968896,
+          "p90_ms": 6.2668333,
+          "repeats": 20
+        },
+        "state_bytes": 45056
+      },
+      "hybrid": {
+        "forward": {
+          "median_ms": 1.28375,
+          "p90_ms": 1.4368082,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 4.232708499999999,
+          "p90_ms": 4.6839959,
+          "repeats": 20
+        },
+        "state_bytes": 153600
+      }
+    },
+    "256": {
+      "pointwise": {
+        "forward": {
+          "median_ms": 0.43325,
+          "p90_ms": 0.4795338,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 2.4653335,
+          "p90_ms": 2.7192702,
+          "repeats": 20
+        },
+        "state_bytes": 0
+      },
+      "full_attn": {
+        "forward": {
+          "median_ms": 1.337666,
+          "p90_ms": 1.4641918,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 4.1527709999999995,
+          "p90_ms": 4.353337499999999,
+          "repeats": 20
+        },
+        "state_bytes": 524288
+      },
+      "linear_attn": {
+        "forward": {
+          "median_ms": 1.4285,
+          "p90_ms": 1.5540164,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 4.621396,
+          "p90_ms": 4.8250747,
+          "repeats": 20
+        },
+        "state_bytes": 32768
+      },
+      "gated_deltanet": {
+        "forward": {
+          "median_ms": 2.868583,
+          "p90_ms": 3.0259916000000002,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 9.839833,
+          "p90_ms": 10.1080715,
+          "repeats": 20
+        },
+        "state_bytes": 45056
+      },
+      "hybrid": {
+        "forward": {
+          "median_ms": 2.222459,
+          "p90_ms": 2.3718668000000003,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 7.037167,
+          "p90_ms": 7.216317300000001,
+          "repeats": 20
+        },
+        "state_bytes": 284672
+      }
+    },
+    "512": {
+      "pointwise": {
+        "forward": {
+          "median_ms": 0.78575,
+          "p90_ms": 0.9706250000000001,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 4.4945005,
+          "p90_ms": 4.7653586,
+          "repeats": 20
+        },
+        "state_bytes": 0
+      },
+      "full_attn": {
+        "forward": {
+          "median_ms": 2.967916,
+          "p90_ms": 3.1692252,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 10.1247915,
+          "p90_ms": 10.4805628,
+          "repeats": 20
+        },
+        "state_bytes": 1048576
+      },
+      "linear_attn": {
+        "forward": {
+          "median_ms": 2.831709,
+          "p90_ms": 3.2149664,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 10.137771,
+          "p90_ms": 11.4157173,
+          "repeats": 20
+        },
+        "state_bytes": 32768
+      },
+      "gated_deltanet": {
+        "forward": {
+          "median_ms": 5.894125,
+          "p90_ms": 6.3120666000000005,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 22.479333,
+          "p90_ms": 23.569299700000002,
+          "repeats": 20
+        },
+        "state_bytes": 45056
+      },
+      "hybrid": {
+        "forward": {
+          "median_ms": 4.946708,
+          "p90_ms": 5.423883,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 15.388938,
+          "p90_ms": 16.1248414,
+          "repeats": 20
+        },
+        "state_bytes": 546816
+      }
+    },
+    "1024": {
+      "pointwise": {
+        "forward": {
+          "median_ms": 1.644208,
+          "p90_ms": 1.9499084,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 9.563354499999999,
+          "p90_ms": 10.0978036,
+          "repeats": 20
+        },
+        "state_bytes": 0
+      },
+      "full_attn": {
+        "forward": {
+          "median_ms": 7.991625,
+          "p90_ms": 8.196108,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 23.375729,
+          "p90_ms": 24.1182,
+          "repeats": 20
+        },
+        "state_bytes": 2097152
+      },
+      "linear_attn": {
+        "forward": {
+          "median_ms": 5.525,
+          "p90_ms": 5.706542,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 17.9919375,
+          "p90_ms": 18.4324831,
+          "repeats": 20
+        },
+        "state_bytes": 32768
+      },
+      "gated_deltanet": {
+        "forward": {
+          "median_ms": 12.330375,
+          "p90_ms": 12.808224599999999,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 39.037437,
+          "p90_ms": 40.5279997,
+          "repeats": 20
+        },
+        "state_bytes": 45056
+      },
+      "hybrid": {
+        "forward": {
+          "median_ms": 9.984,
+          "p90_ms": 10.2977166,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 30.4421455,
+          "p90_ms": 31.150242300000002,
+          "repeats": 20
+        },
+        "state_bytes": 1071104
+      }
+    },
+    "2048": {
+      "pointwise": {
+        "forward": {
+          "median_ms": 3.358042,
+          "p90_ms": 3.7787418,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 17.2768125,
+          "p90_ms": 17.9365965,
+          "repeats": 20
+        },
+        "state_bytes": 0
+      },
+      "full_attn": {
+        "forward": {
+          "median_ms": 18.669791,
+          "p90_ms": 19.2883496,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 57.4220415,
+          "p90_ms": 58.4902955,
+          "repeats": 20
+        },
+        "state_bytes": 4194304
+      },
+      "linear_attn": {
+        "forward": {
+          "median_ms": 10.146208,
+          "p90_ms": 10.701825000000001,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 34.2922705,
+          "p90_ms": 35.9807464,
+          "repeats": 20
+        },
+        "state_bytes": 32768
+      },
+      "gated_deltanet": {
+        "forward": {
+          "median_ms": 24.629584,
+          "p90_ms": 25.3744164,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 78.22987499999999,
+          "p90_ms": 82.9999039,
+          "repeats": 20
+        },
+        "state_bytes": 45056
+      },
+      "hybrid": {
+        "forward": {
+          "median_ms": 21.218125,
+          "p90_ms": 21.7867664,
+          "repeats": 35
+        },
+        "forward_backward": {
+          "median_ms": 67.18975,
+          "p90_ms": 67.7948789,
+          "repeats": 20
+        },
+        "state_bytes": 2119680
+      }
+    }
+  },
+  "e5_real_128": {
+    "median_ms": 36.4454165,
+    "p90_ms": 45.1565168,
+    "repeats": 64
+  }
+}
