@@ -221,18 +221,54 @@
       {
         "kind": "short-paragraph",
         "severity": "medium",
-        "location": "chapters/input.md:121",
+        "location": "chapters/input.md:123",
         "message": "Paragraph is very short and may need integration with neighbouring prose."
       },
       {
         "kind": "short-paragraph",
         "severity": "medium",
-        "location": "chapters/input.md:123",
+        "location": "chapters/input.md:127",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:129",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:131",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:133",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:135",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:137",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:139",
         "message": "Paragraph is very short and may need integration with neighbouring prose."
       }
     ],
-    "issue_count": 38,
-    "summary": "Paragraph logic review: 38 issues found."
+    "issue_count": 44,
+    "summary": "Paragraph logic review: 44 issues found."
   },
   "citations": {
     "schema_version": 1,

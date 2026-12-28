@@ -1,4 +1,4 @@
-"""Audit 23 rank files against pinned RusBEIR dev data with Python's standard library.
+"""Audit TREC rankings against pinned RusBEIR dev data with Python's standard library.
 
 No model code, prediction archives, Google metadata or local evaluation
 library are imported. The official files can also be supplied locally.
@@ -57,6 +57,25 @@ RUNS = {
     "gdn_pairs": "effdl/gdn_pairs",
     "bge_pairs": "effdl/bge_pairs",
 }
+TAGS = {
+    "gdn_mean": "gated_deltanet_mean",
+    "linear_mean": "linear_attn_mean",
+    "linear_live": "effdl_linear",
+}
+BUDGETS = (93, 166)
+LEADER_RULES = ("gdn_check", "bge_gap", "pool2", "gdn_signed")
+RESCUE_RULES = ("gdn", "mha")
+
+
+def leader_tags(budget):
+    # rescue_control and pool2 are identical. The bundle builder verifies the full lists.
+    return [f"all{budget}_{k}" for k in LEADER_RULES] + [
+        f"rescue{budget}_{k}" for k in RESCUE_RULES
+    ]
+
+
+for budget in BUDGETS:
+    RUNS.update({tag: f"effdl/{tag}" for tag in leader_tags(budget)})
 
 
 def lines(name, directory):
@@ -71,10 +90,12 @@ def lines(name, directory):
     return raw.decode("utf8").splitlines()
 
 
-def rank_file(data, refs, docs):
+def rank_file(data, refs, docs, expected_tag=None):
     run = {q: {} for q in refs}
     for line in data.splitlines():
-        q, _, doc, i, v, _ = line.split()
+        q, marker, doc, i, v, tag = line.split()
+        if marker != "Q0" or (expected_tag is not None and tag != expected_tag):
+            raise ValueError(f"Unexpected TREC marker or run tag for {q}")
         if q not in run or doc not in docs or doc in run[q]:
             raise ValueError(f"Unknown or repeated pair for {q}")
         if int(i) != len(run[q]) + 1 or float(v) != 11 - int(i):
@@ -134,6 +155,17 @@ def compare(a, b):
     }
 
 
+def paired_change(ranks, table, method, control):
+    a, b = ranks[method], ranks[control]
+    return {
+        "control": control,
+        "gains_at_1": [q for q in a if a[q] == 1 and b[q] != 1],
+        "losses_at_1": [q for q in a if a[q] != 1 and b[q] == 1],
+        "changed_gold_ranks": sum(a[q] != b[q] for q in a),
+        **compare(table[method], table[control]),
+    }
+
+
 def audit(directory):
     questions = {r["_id"]: r["text"] for r in map(json.loads, lines("queries.jsonl", directory))}
     docs = {r["_id"] for r in map(json.loads, lines("corpus.jsonl", directory))}
@@ -147,10 +179,17 @@ def audit(directory):
         or len(docs) != 240
     ):
         raise ValueError("Unexpected task")
-    table = {}
+    table, ranks = {}, {}
     for k, name in RUNS.items():
         data = gzip.decompress((OUT / (name + ".trec.gz")).read_bytes()).decode()
-        table[k] = summary(rank_file(data, refs, docs), questions, refs)
+        ranks[k] = rank_file(data, refs, docs, TAGS.get(k, k))
+        table[k] = summary(ranks[k], questions, refs)
+    controls = {}
+    for budget in BUDGETS:
+        for rule in ("gdn_check", "gdn_signed"):
+            controls[f"all{budget}_{rule}"] = f"all{budget}_bge_gap"
+        for rule in RESCUE_RULES:
+            controls[f"rescue{budget}_{rule}"] = f"all{budget}_pool2"
     return {
         "run_count": len(table),
         "queries": len(questions),
@@ -158,6 +197,11 @@ def audit(directory):
         "articles": len(table["primary"]["leave_article_out"]),
         "primary_minus": {
             k: compare(table["primary"], v) for k, v in table.items() if k != "primary"
+        },
+        "leader_comparisons": {k: paired_change(ranks, table, k, v) for k, v in controls.items()},
+        "budget_166_minus_93": {
+            k: paired_change(ranks, table, k, v)
+            for k, v in zip(leader_tags(166), leader_tags(93), strict=True)
         },
         "runs": table,
     }

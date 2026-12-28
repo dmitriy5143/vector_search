@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>15 ошибок поиска · rus-XQuAD</title>
+<style>
+:root{color-scheme:light;--text:#172b30;--muted:#51656b;--green:#006454;--soft:#ddf0e9;--orange:#9a3e1b;--warm:#fce7d8;--line:#d5dfdd;--paper:#fff;--bg:#f4f6f3;--radius:15px;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--bg);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:9px}
+button,select{cursor:pointer}button{padding:.5rem .76rem;font-weight:600}button:hover:not(:disabled),select:hover{border-color:var(--green)}button:disabled{opacity:.42;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #108b89;outline-offset:3px}
+h1,h2,h3,p{margin:0}strong,h3{font-weight:650}button,select,input{min-height:38px}select,input{padding:.5rem .7rem}
+main{width:min(1520px,96%);margin:0 auto;padding:24px 12px 35px}
+header,.pair,.row,.badge,.controls,.meta,.pager,.status{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.pair{justify-content:space-between}
+header{margin-bottom:20px}
+h1{font:600 clamp(33px,3vw,48px)/1.12 Georgia,serif;letter-spacing:-.03em}
+h2{font-size:clamp(20px,1.66vw,26px);font-weight:630;line-height:1.28;margin:14px 0}
+h3{font-size:16px}
+.kicker,.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:750;color:var(--green)}
+.kicker{margin-bottom:5px}
+.meta,small,.fine{color:var(--muted);font-size:13px}
+.controls{align-items:flex-end}
+label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:12px;font-weight:600}
+select{font-size:14px;color:var(--text);min-width:177px}
+.scoreline{display:grid;grid-template-columns:1fr 1fr 1.65fr;border-radius:var(--radius);background:#153737;color:#f5fbfb;overflow:hidden}
+.scoreline>div{padding:18px 22px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.scoreline>div+div{border-left:1px solid #ffffff36}
+.scoreline .eyebrow{color:#abd7ce}
+.scoreline .metric{font-size:28px;line-height:1.2;font-weight:650;letter-spacing:-.025em}
+.scoreline .metric small{font-weight:400;font-size:16px;color:#bed3d1;letter-spacing:normal}
+.scoreline .num{font-family:var(--mono);font-size:13px;color:#d0e6e1}
+.focus{line-height:1.45;font-size:14px}
+.focus button{align-self:flex-start;border:0;background:transparent;color:#a6f1d8;padding:0;min-height:26px;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 14px}
+.filters button{border-radius:22px;font-size:13px;background:transparent;padding:7px 12px;display:flex;align-items:center;gap:10px}
+.filters .count{font-size:13px;opacity:.86}
+.filters [aria-pressed=true]{background:var(--text);color:white;border-color:var(--text)}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:currentColor;flex:none}
+.dot.good{background:#159a79}.dot.bad{background:#e08353}
+.layout{display:grid;grid-template-columns:minmax(265px,23%) minmax(0,1fr);gap:16px;align-items:start}
+aside,article,.method{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);min-width:0}
+aside{position:sticky;top:14px;overflow:hidden}
+aside .tools{border-bottom:1px solid var(--line);padding:14px}
+input{width:100%;font-size:14px;background:var(--bg);color:var(--text)}
+#list{max-height:min(75vh,940px);overflow-y:auto;overscroll-behavior:contain}
+.item{border:0;border-radius:0;border-bottom:1px solid var(--line);width:100%;padding:14px 16px;display:block;text-align:left;background:white;font-size:14px;font-weight:500;line-height:1.35}
+.item:last-child{border-bottom:0}
+.item:hover:not(:disabled){background:var(--bg);border-color:var(--line)}
+.item[aria-current=true],.item[aria-current=true]:hover{background:#e8f3ee;box-shadow:inset 4px 0 var(--green)}
+.item:focus-visible{outline-offset:-3px}
+.item .pair{margin-bottom:6px;gap:4px;font-size:11px;color:var(--muted);font-weight:650}
+.item .question{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.item .ix,.code{font:12px var(--mono);color:var(--muted);overflow-wrap:anywhere}
+article{padding:clamp(15px,1.55vw,26px);overflow:hidden}
+.pager{gap:7px}
+.pager button{padding:3px 11px;font-size:18px;min-height:34px}
+.meta{gap:8px;overflow-wrap:anywhere}
+.badge{font-size:12px;display:inline-flex;font-weight:680;border-radius:6px;padding:4px 8px;gap:6px;background:#eef0f1;color:var(--muted)}
+.good{color:var(--green)}.bad{color:var(--orange)}.badge.good{background:var(--soft)}.badge.bad{background:var(--warm)}
+.answers{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;margin:8px 0 16px}
+mark{background:#ffe5a0;color:#432a05;padding:1px 2px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.answers mark{padding:2px 6px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.rule{background:var(--bg);padding:12px 14px;font-size:13px;line-height:1.5;border-radius:10px}
+.rule .pair{gap:4px;margin-bottom:5px}
+.rule b{font-size:14px}
+.rule strong{font-size:14px}
+.texts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:14px 0}
+.passage{padding:16px;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
+.passage.gold{border-top:3px solid #15866e;padding-top:14px}
+.passage.other{border-top:3px solid #bd7658;padding-top:14px}
+.passage .source{font-size:12px;overflow-wrap:anywhere;margin:4px 0 12px;color:var(--muted)}
+.passage .body{font:17px/1.58 Georgia,serif;white-space:pre-wrap}
+.passage .foot{font-size:12px;color:var(--muted);display:block;margin-top:12px}
+.passage h3{line-height:1.3}
+#choose{max-width:100%;width:100%;margin-top:5px;font-size:13px;font-weight:500;min-height:32px;padding:5px 8px}
+#choose-label{margin-bottom:8px}
+#choose-label[hidden], [hidden]{display:none!important}
+.tablebox{overflow-x:auto;margin:8px 0 9px;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap;line-height:1.4}
+td,th{text-align:right;padding:8px 9px;vertical-align:middle;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:640;background:var(--bg)}
+td{font-variant-numeric:tabular-nums}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+tr.gold{background:#e9f6f0}tr.other{background:#fcf1ec}
+td button{padding:3px 6px;min-height:26px;font-size:12px}
+td .best{font-weight:700;color:var(--green)}
+#score-title{margin-top:18px}
+details{padding:14px 18px;font-size:14px}
+summary{font-weight:620;cursor:pointer}
+details p{max-width:95ch;margin:10px 0 2px}
+.method{margin-top:16px}
+.empty{padding:28px 16px;color:var(--muted)}
+footer{margin-top:16px;font-size:12px;color:var(--muted)}
+@media(max-width:1060px){.scoreline{grid-template-columns:1fr 1fr}.scoreline>div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid #ffffff36;gap:4px;padding-top:12px;padding-bottom:12px}.layout{grid-template-columns:minmax(220px,27%) minmax(0,1fr)}.notes,.texts{grid-template-columns:1fr}.controls{gap:8px}.passage .body{font-size:16px}}
+@media(max-width:760px){main{width:100%;padding:16px 12px}.layout{display:block}aside{position:static;margin-bottom:12px}#list{max-height:180px}.filters{gap:5px}.filters button{font-size:12px;padding:6px 9px;min-height:32px;gap:6px}.controls{width:100%}.controls label{flex:1;min-width:140px}select{width:100%;min-width:0;max-width:100%}.scoreline>div{padding:14px}.scoreline .metric{font-size:23px}.scoreline .num{font-size:11px}.scoreline .eyebrow{font-size:10px}.scoreline .metric small{font-size:13px}article{padding:14px}.meta .code{font-size:11px}}
+@media print{body{background:white}main{width:100%}.filters,aside,.controls,.pager,#direct,#choose-label{display:none}.layout{display:block}.scoreline{background:white;color:var(--text);border:1px solid var(--line)}.scoreline *{color:var(--text)!important}article{margin-top:10px}.passage{break-inside:avoid}.tablebox{overflow:visible}table,td button{font-size:9px}td,th{padding:3px}mark{outline:1px solid #b89446}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="kicker">rus-XQuAD · 1 190 вопросов · 240 абзацев</div><h1>15 ошибок поиска</h1></div>
+<div class="controls">
+<label>Исходная выдача<select id="reference"><option value="base">База · document_tail</option><option value="control">Сумма BGE + Qwen</option></select></label>
+<label>С чем сравнить<select id="model"><option value="gdn">Новая схема · GDN</option><option value="control">Сумма BGE + Qwen</option><option value="mha">Новая схема · MHA</option><option value="linear">Новая схема · Linear</option></select></label>
+</div>
+</header>
+<section class="scoreline" aria-label="Результаты на всём dev">
+<div id="left-score"></div>
+<div id="right-score"></div>
+<div class="focus"><p id="lead"></p><button id="direct">Где изменил решение сам GDN? →</button></div>
+</section>
+<nav id="filters" class="filters" aria-label="Отбор вопросов"></nav>
+<div class="layout">
+<aside aria-label="Список вопросов">
+<div class="tools"><input type="search" id="search" placeholder="Поиск по вопросу, ID или №" aria-label="Поиск в текущей группе"></div>
+<div id="list"></div>
+</aside>
+<article id="detail">
+<div class="pair">
+<div id="meta" class="meta"></div>
+<div class="pager"><span class="fine" id="current" aria-live="polite"></span><button id="prev" title="Предыдущий вопрос" aria-label="Предыдущий вопрос">←</button><button id="next" title="Следующий вопрос" aria-label="Следующий вопрос">→</button></div>
+</div>
+<h2 id="question"></h2>
+<div class="answers" id="answers"></div>
+<div class="notes"><div class="rule" id="before"></div><div class="rule" id="after"></div></div>
+<div class="texts">
+<section class="passage gold" id="gold"></section>
+<section class="passage other">
+<div id="other"></div>
+<label id="choose-label">Другой кандидат для сравнения<select id="choose"></select></label>
+</section>
+</div>
+<div class="pair" id="score-title"><h3>Как менялись места в пятёрке</h3><span class="fine">Порядок строк задан BGE</span></div>
+<div class="tablebox"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+<p class="fine" id="score-note"></p>
+<details id="details"><summary>Показать оценки каждой инициализации</summary><div id="seeds" class="tablebox"></div></details>
+</article>
+<section id="empty" class="method empty" hidden>По этому условию вопросов нет. Смените группу или очистите поиск.</section>
+</div>
+<details class="method"><summary>Как читать сравнение и почему эти результаты требуют осторожности</summary>
+<p><strong>Единица проверки — вопрос с собственным ID.</strong> Верным считается единственный указанный в разметке абзац. Жёлтая подсветка показывает дословные вхождения любого допустимого ответа с учётом регистра, включая вхождения внутри слов. Совпадение строки в другом тексте само по себе не делает его эталонным. Нумерация вопросов начинается с 1, ранги меньше означают лучший результат.</p>
+<p><strong>База document_tail.</strong> BGE отбирает 93 вопроса с отрывом первых двух абзацев меньше 3. Для 61 из них хотя бы одна из трёх моделей Linear Attention не согласна с лидером BGE, и первое место выбирает Qwen. Остальные места в пятёрке для всех 93 запросов определяет сумма логита BGE и среднего логита трёх документных GDN.</p>
+<p><strong>Сравнение.</strong> Новый прямой проход Qwen охватывает все 93 вопроса. Контроль суммирует два распределения softmax по пяти документам, полученные из оценок BGE и Qwen. Если сумма сохраняет лидера BGE, а Qwen предлагает другого кандидата, новая схема принимает предложение только при единогласии трёх классификаторов. Здесь важнее попарное предпочтение, чем первое место по каждому классификатору. После выбора лидера остальные абзацы идут по BGE. Для 1 097 вопросов все методы оставляют BGE без изменений.</p>
+<p><strong>Граница вывода.</strong> Эту проверку предложили после разбора конкретной ошибки на том же открытом dev. Варианты с MHA и Linear дают ту же выдачу, что и GDN. Результат показывает вклад правила в этом прогоне. Для утверждения о преимуществе архитектуры нужна новая выборка. Для сравнения именно вклада классификатора выберите «Сумма BGE + Qwen» в качестве исходной выдачи.</p>
+<p>Во всех группах показатели вверху рассчитаны на 1 190 вопросах. При ранге эталона r вклад в nDCG@10 равен 1/log₂(1+r). «Исправлено» и «Новые» относятся к первому месту. «Ранг изменился» учитывает и перестановки ниже первого места. Вы можете переключать вопросы стрелками на клавиатуре.</p>
+</details>
+<footer>Локальная копия · Google DeepMind XQuAD.ru и rus-XQuAD dev · Встроены тексты и разметка. Файл работает без сети и не отправляет запросов.</footer>
+<noscript>Для просмотра включите JavaScript. Все данные встроены в файл.</noscript>
+</main>
+<script id="data" type="application/json">__REVIEW_DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {docs,questions:cases,total}=JSON.parse($("data").textContent);
+const names={base:"База",control:"BGE + Qwen",gdn:"GDN",mha:"MHA",linear:"Linear"};
+const f=(value,digits=3)=>value.toLocaleString("ru-RU",{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const node=(tag,text,cls)=>{
+  const el=document.createElement(tag);
+  if(text!==undefined) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+};
+const rank=(q,method,doc=q.gold)=>q.order[method].indexOf(doc)+1;
+const first=(q,method)=>q.order[method][0];
+const best=arr=>arr.indexOf(Math.max(...arr));
+const avg=arr=>arr.reduce((a,b)=>a+b,0)/arr.length;
+const card=(value,cls)=>node("span",value,"badge "+cls);
+let ref="base", model="gdn", group="wrong", selected=null, visible=[], other, buttons=new Map();
+const wrong=(q,key)=>first(q,key)!==q.gold;
+const groups=[
+  ["wrong","Ошибки исходной",q=>wrong(q,ref)],
+  ["fix","Исправлено",q=>wrong(q,ref)&&!wrong(q,model),"good"],
+  ["new","Новые ошибки",q=>!wrong(q,ref)&&wrong(q,model),"bad"],
+  ["both","Остались ошибки",q=>wrong(q,ref)&&wrong(q,model)],
+  ["changed","Ранг изменился",q=>rank(q,ref)!==rank(q,model)],
+  ["all","Весь dev",()=>true]
+];
+function outcome(q){
+  if(wrong(q,ref)) return wrong(q,model)?["Осталась ошибка","bad"]:["Исправлено","good"];
+  return wrong(q,model)?["Новая ошибка","bad"]:["Верно в обеих","good"];
+}
+function metric(target,key){
+  const n=total[key];
+  const value=node("div",f(n.correct,0),"metric");
+  value.append(node("small"," / 1 190"));
+  $(target).replaceChildren(node("span",names[key]+" · верно на первом месте","eyebrow"),
+    value,node("span","nDCG@10  "+f(n.ndcg,6)+"   ·   "+(key==="base"?"61 вызов":"93 вызова")+" Qwen","num"));
+}
+function header(){
+  metric("left-score",ref);
+  metric("right-score",model);
+  const counts=groups.map(v=>cases.filter(v[2]).length);
+  $("lead").textContent="Исправлено "+counts[1]+" из "+counts[0]+". Новых ошибок — "+counts[2]+". "+
+    (ref==="base"?"Число вызовов выросло с 61 до 93. Правило появилось после разбора ошибки на dev.":"Все три архитектуры предотвратили одну и ту же ошибку. Правило появилось после её разбора на dev.");
+  const direct=ref==="control";
+  $("direct").textContent=direct?"Вернуться к 15 ошибкам базы →":"Где изменил решение сам GDN? →";
+  $("filters").replaceChildren();
+  groups.forEach(([key,label,_,color],i)=>{
+    const b=node("button");
+    if(color)b.append(node("span","","dot "+color));
+    b.append(node("span",label),node("span",f(counts[i],0),"count"));
+    b.setAttribute("aria-pressed",String(key===group));
+    b.onclick=()=>{group=key;$("search").value="";refresh();};
+    $("filters").append(b);
+  });
+}
+function item(q,index){
+  const [label,color]=outcome(q);
+  const b=node("button",undefined,"item");
+  const caption=node("span",undefined,"pair");
+  caption.append(node("span","№ "+(index+1),"ix"),node("span",label,color),node("span",rank(q,ref)+" → "+rank(q,model)));
+  b.append(caption,node("span",q.question,"question"));
+  b.onclick=()=>choose(index);
+  return b;
+}
+function list(){
+  const pass=groups.find(g=>g[0]===group)[2];
+  const query=$("search").value.trim().toLowerCase();
+  visible=[];
+  const old=selected;
+  selected=null;
+  buttons=new Map();
+  const panel=$("list");
+  panel.replaceChildren();
+  const fragment=document.createDocumentFragment();
+  cases.forEach((q,i)=>{
+    if(!pass(q))return;
+    if(/^№?\s*\d{1,4}$/.test(query)){if(Number(query.replace("№","").trim())!==i+1)return;}
+    else if(query && !q.qid.toLowerCase().includes(query) &&
+       !q.question.toLowerCase().includes(query) &&
+       !docs[q.docs[q.gold]].name.toLowerCase().includes(query))return;
+    visible.push(i);
+    const b=item(q,i);
+    buttons.set(i,b);
+    fragment.append(b);
+  });
+  panel.append(fragment);
+  $("detail").hidden=!visible.length;
+  $("empty").hidden=!!visible.length;
+  if(visible.length)choose(visible.includes(old)?old:visible[0]);
+  else panel.append(node("p","Нет совпадений","empty"));
+}
+function choose(index){
+  if(index===undefined)return;
+  if(buttons.has(selected))buttons.get(selected).removeAttribute("aria-current");
+  selected=index;
+  const btn=buttons.get(index);
+  btn.setAttribute("aria-current","true");
+  const panel=$("list");
+  const rect=btn.getBoundingClientRect(),box=panel.getBoundingClientRect();
+  if(rect.top<box.top) panel.scrollTop+=rect.top-box.top;
+  else if(rect.bottom>box.bottom)panel.scrollTop+=rect.bottom-box.bottom;
+  const q=cases[index];
+  const pos=visible.indexOf(index);
+  $("current").textContent=(pos+1)+" из "+visible.length;
+  $("prev").disabled=pos===0;
+  $("next").disabled=pos===visible.length-1;
+  $("meta").replaceChildren(card(...outcome(q)),node("span","Вопрос № "+(index+1)+" · индекс "+index),node("span",q.qid,"code"));
+  $("question").textContent=q.question;
+  $("answers").replaceChildren(node("span","Допустимые ответы","fine"),...q.answers.map(t=>node("mark",t)));
+  for(const [k,target] of [[ref,"before"],[model,"after"]])rule(q,k,target);
+  other=wrong(q,ref)?first(q,ref):wrong(q,model)?first(q,model):q.order[model][1];
+  $("choose").replaceChildren();
+  for(let j=0;j<10;j++){
+    if(j===q.gold)continue;
+    const opt=node("option","BGE № "+(j+1)+" · "+docs[q.docs[j]].name);
+    opt.value=String(j);
+    $("choose").append(opt);
+  }
+  $("choose").value=String(other);
+  passage(q,q.gold,"gold");
+  updateOther();
+}
+function rule(q,key,id){
+  const data=q.signal, pos=first(q,key);
+  const top=node("div",undefined,"pair");
+  top.append(node("b",names[key]),card("Ранг эталона "+rank(q,key),wrong(q,key)?"bad":"good"));
+  let explanation="";
+  if(!data)explanation="Qwen и GDN пропущены. Отрыв BGE "+f(q.bge[0]-q.bge[1],2)+" ≥ 3.";
+  else if(key==="base") explanation=(data.oldQ?"Qwen выбрал BGE № "+(pos+1)+". ":"Qwen пропущен. Лидер BGE сохранён. ")+"GDN и BGE упорядочили остальные места.";
+  else{
+    const rival=best(data.q), pooled=best(data.pool);
+    explanation="Qwen за № "+(rival+1)+", сумма за № "+(pooled+1)+". ";
+    if(key==="control")explanation+="Без проверки классификатором.";
+    else if(rival===0)explanation+="Qwen согласен с BGE.";
+    else if(pooled!==0)explanation+="Сумма уже сменила лидера BGE.";
+    else explanation+=names[key]+" за соперника "+data.votes[key]+"/3. "+(pos!==0?"Лидер заменён.":"Лидер сохранён.");
+  }
+  $(id).replaceChildren(top,node("p",explanation));
+}
+function passage(q,j,target){
+  const doc=docs[q.docs[j]],links=q.marks[j];
+  const who=[];
+  if(first(q,ref)===j)who.push(names[ref]);
+  if(first(q,model)===j)who.push(names[model]);
+  const role=target==="gold"?"Эталонный абзац":who.length?"Лидер · "+who.join(" и "):"Кандидат для сравнения";
+  const title=node("div",undefined,"pair");
+  title.append(node("h3",role),node("span",names[ref]+" № "+rank(q,ref,j)+" → "+names[model]+" № "+rank(q,model,j),"fine"));
+  const body=node("p",undefined,"body");
+  let prev=0;
+  for(const [a,b] of links){
+    body.append(doc.text.slice(prev,a),node("mark",doc.text.slice(a,b)));
+    prev=b;
+  }
+  body.append(doc.text.slice(prev));
+  const note=links.length?"Дословных совпадений — "+links.length:"Дословного совпадения нет";
+  $(target).replaceChildren(title,node("div","BGE № "+(j+1)+" · "+doc.name,"source"),body,node("span",note,"foot"));
+}
+function updateOther(){
+  const q=cases[selected];
+  passage(q,other,"other");
+  table(q);
+}
+function row(values,tag="td"){
+  const tr=node("tr");
+  for(const v of values){
+    const c=node(tag);
+    if(v instanceof Node)c.append(v);
+    else c.textContent=v;
+    if(tag==="th") c.setAttribute("scope","col");
+    tr.append(c);
+  }
+  return tr;
+}
+function table(q){
+  const data=q.signal;
+  const includeBase=ref==="base";
+  const verifier=model!=="control"?model:"gdn";
+  const cols=["Абзац","Логит BGE",names[ref]+" · ранг",names[model]+" · ранг"];
+  if(includeBase)cols.push("Qwen · база","GDN · база");
+  cols.push("Qwen · 93","Сумма",names[verifier]+" · ср.");
+  $("thead").replaceChildren(row(cols,"th"));
+  $("tbody").replaceChildren();
+  for(let j=0;j<5;j++){
+    const select=j===q.gold?node("strong","№ "+(j+1)+" · эталон"):node("button","№ "+(j+1)+" ↗");
+    if(j!==q.gold){
+      select.setAttribute("aria-label","Показать абзац BGE № "+(j+1));
+      select.onclick=()=>{other=j;$("choose").value=String(j);updateOther();};
+    }
+    const cells=[select,f(q.bge[j]),rank(q,ref,j),rank(q,model,j)];
+    if(includeBase)cells.push(data?.oldQ?f(data.oldQ[j]):"—",data?f(data.oldG[j]):"—");
+    cells.push(data?f(data.q[j]):"—",data?f(data.pool[j]):"—",data?f(avg(data.heads[verifier][j])):"—");
+    const tr=row(cells);
+    tr.className=j===q.gold?"gold":j===other?"other":"";
+    $("tbody").append(tr);
+  }
+  $("score-note").textContent="№ — позиция BGE. Нажмите номер для чтения абзаца. Для Qwen показаны логарифмы вероятностей цифр в прямом порядке. Если цифры нет в списке 100 наиболее вероятных токенов, взято наименьшее значение из этого списка. Сумма — сумма двух softmax. Логиты классификатора усреднены по трём запускам. Прочерк означает пропуск. Для решения используются неокруглённые оценки."+
+    (model==="control"?" GDN в последней колонке дан для справки и на сумму не влияет.":"");
+  $("details").hidden=!data;
+  if(!data)return;
+  const t=node("table"), head=node("thead"), body=node("tbody");
+  head.append(row(["Кандидат",names[verifier]+" · 42",names[verifier]+" · 43",names[verifier]+" · 44"],"th"));
+  for(let j=0;j<5;j++){
+    const r=row(["BGE № "+(j+1),...data.heads[verifier][j].map(v=>f(v,5))]);
+    r.className=j===q.gold?"gold":j===other?"other":"";
+    body.append(r);
+  }
+  t.append(head,body);
+  $("seeds").replaceChildren(t);
+}
+function refresh(){header();list();}
+function switchMethods(){
+  ref=$("reference").value;
+  if(ref==="control"&&$("model").value==="control")$("model").value="gdn";
+  model=$("model").value;
+  for(const option of $("model").options) option.disabled=option.value===ref;
+  $("search").value="";
+  refresh();
+}
+$("model").onchange=switchMethods;
+$("reference").onchange=()=>{group="wrong";switchMethods();};
+$("direct").onclick=()=>{
+  const back=ref==="control";
+  $("reference").value=back?"base":"control";
+  $("model").value="gdn";
+  group=back?"wrong":"fix";
+  switchMethods();
+};
+$("choose").onchange=()=>{other=Number($("choose").value);updateOther();};
+$("search").oninput=list;
+const step=d=>choose(visible[visible.indexOf(selected)+d]);
+$("prev").onclick=()=>step(-1);
+$("next").onclick=()=>step(1);
+document.addEventListener("keydown",ev=>{
+  if(ev.altKey||ev.ctrlKey||ev.metaKey||!visible.length||/^(INPUT|SELECT|TEXTAREA)$/.test(ev.target.tagName))return;
+  if(ev.key==="ArrowLeft"||ev.key==="ArrowRight"){
+    ev.preventDefault();step(ev.key==="ArrowLeft"?-1:1);
+  }
+});
+switchMethods();
+</script>
+</body>
+</html>

@@ -8,7 +8,7 @@ import math
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from scripts.audit_xquad import RUNS
+from scripts.audit_xquad import BUDGETS, LEADER_RULES, RESCUE_RULES, RUNS
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results"
@@ -37,6 +37,74 @@ LABELS = {
     "gdn_pairs": "Проверка 16 пар по BGE и GDN",
     "bge_pairs": "Проверка 16 пар только по BGE",
 }
+for budget in BUDGETS:
+    LABELS.update(
+        {
+            f"all{budget}_gdn_check": f"{budget} вызовов, проверка с GDN",
+            f"all{budget}_bge_gap": f"{budget} вызовов, проверка по отрыву BGE",
+            f"all{budget}_pool2": f"{budget} вызовов, сумма BGE и Qwen",
+            f"all{budget}_gdn_signed": f"{budget} вызовов, знаковая поправка GDN",
+            f"rescue{budget}_gdn": f"{budget} вызовов, сумма и единогласие GDN",
+            f"rescue{budget}_mha": f"{budget} вызовов, сумма и единогласие MHA",
+        }
+    )
+
+
+def leader_methods(budget, qids, doc_ids, gold):
+    """Rebuild ranks without qrels, then compare the NPZ, TREC and reported metrics."""
+    import numpy as np
+
+    from scripts.xquad_infer import trec
+    from src.effdl import leader_eval, rescue
+    from src.experiment.metrics import per_question
+
+    if budget not in BUDGETS:
+        raise ValueError(f"Unknown call budget {budget}")
+    extra = budget == 166
+    scope = f"all{budget}_"
+    leader = leader_eval.compute(extra=extra)
+    rescued = rescue.rankings(extra=extra)[0]
+    archive, report = leader_eval.paths(extra)
+    for path, data in ((archive, leader), (rescue.order_file(extra), rescued)):
+        with np.load(path, allow_pickle=False) as saved:
+            np.testing.assert_equal(dict(saved), data)
+        np.testing.assert_array_equal(qids, data["qid"])
+    np.testing.assert_array_equal(leader[scope + "pool2"], rescued["control"])
+    np.testing.assert_array_equal(leader[scope + "rows"], leader["rows"])
+    if len(leader["rows"]) != budget:
+        raise ValueError(f"Unexpected number of calls for {scope}")
+    tokens = int(leader[scope + "tokens"].sum())
+    base = json.loads(report.read_text())
+    followup = json.loads((OUT / f"effdl/rescue_{budget}.json").read_text())
+    for name, result in (("leader", base), ("rescue", followup)):
+        protocol = (ROOT / f"docs/gdn_{name}_protocol.md").read_bytes()
+        if hashlib.sha256(protocol).hexdigest() != result["protocol_sha256"]:
+            raise ValueError(f"Changed protocol for {name}")
+    fresh = followup["fresh"]
+    if fresh["calls"] != budget or fresh["tokens"] != tokens:
+        raise ValueError(f"Wrong rescue budget for {scope}")
+    methods = {}
+
+    def check(tag, order, record):
+        stored = gzip.decompress((OUT / f"{RUNS[tag]}.trec.gz").read_bytes())
+        if stored != trec(qids, doc_ids, order, tag):
+            raise ValueError(f"TREC does not match reconstructed ranks for {tag}")
+        values = per_question(order, gold)
+        metrics = {k: float(v.mean()) for k, v in values.items()}
+        np.testing.assert_equal(record["correct"], int(values["hit1"].sum()))
+        np.testing.assert_equal(record["metrics"], metrics)
+        methods[tag] = metrics
+
+    for rule in LEADER_RULES:
+        tag = scope + rule
+        record = base["methods"][tag]
+        if record["calls"] != budget or record["tokens"] != tokens:
+            raise ValueError(f"Wrong leader budget for {tag}")
+        check(tag, leader[tag], record)
+    np.testing.assert_equal(fresh["methods"]["control"]["metrics"], methods[scope + "pool2"])
+    for rule in RESCUE_RULES:
+        check(f"rescue{budget}_{rule}", rescued[rule], fresh["methods"][rule])
+    return methods
 
 
 def reference_methods():
@@ -89,6 +157,8 @@ def reference_methods():
         gdn_pairs=pairs["gdn"],
         bge_pairs=pairs["bge"],
     )
+    for budget in BUDGETS:
+        methods.update(leader_methods(budget, qids, doc_ids, gold))
     return {name: methods[name] for name in RUNS}
 
 
@@ -113,12 +183,18 @@ def contents():
         "docs/gdn_xquad_protocol.md",
         "docs/gdn_risk_protocol.md",
         "docs/gdn_pair_protocol.md",
+        "docs/gdn_leader_protocol.md",
+        "docs/gdn_rescue_protocol.md",
         "results/effdl/route_controls.json",
         "results/effdl/xquad_route.json",
         "results/effdl/gdn_xquad.json",
         "results/effdl/gdn_reading.json",
         "results/effdl/gdn_risk.json",
         "results/effdl/gdn_pairs.json",
+        "results/effdl/leader_a.json",
+        "results/effdl/leader_b.json",
+        "results/effdl/rescue_93.json",
+        "results/effdl/rescue_166.json",
     ):
         files[path] = (ROOT / path).read_bytes()
     rows = []
@@ -135,13 +211,23 @@ def contents():
     table = "\n".join(rows)
     files["README.md"] = f"""# rus-XQuAD dev · Проверка nDCG@10 по файлам TREC
 
+**На открытой выборке dev лучший результат среди 35 проверенных выдач равен 0,99647840 nDCG@10.** Два варианта с 93 вызовами Qwen, проверкой GDN либо MHA, вернули одинаковые списки и 1 179 верных первых мест из 1 190. Прирост к сумме BGE и Qwen получен на одном вопросе, после разбора которого предложили правило. При 166 вызовах оба варианта потеряли одно верное первое место. Эти сравнения не доказывают превосходства одной архитектуры. Первоначальная оценка по протоколу — 0,99312.
+
+## Как повторить расчёт
+
 Распакуйте архив и выполните `python3 scripts/audit_xquad.py` из каталога с этим файлом. Нужен только Python 3.11 или новее и доступ к Hugging Face. Скрипт проверяет контрольные суммы трёх открытых файлов. Локальные файлы можно передать параметром `--directory`. Для этого нужны `queries.jsonl`, `corpus.jsonl` и `dev.tsv` по ссылкам в коде. Модели и готовые метрики для расчёта не требуются.
 
-На каждый из 1 190 ID приходится один правильный абзац из 240. Для позиции r от 1 до 10 используем 1/log₂(1+r), для пропуска ноль. В архиве {len(RUNS)} полные выдачи. Каждая охватывает все 1 190 ID и содержит десять разных документов на каждый запрос. Выданные баллы в файлах кодируют порядок.
+На каждый из 1 190 ID приходится один правильный абзац из 240. Для позиции r от 1 до 10 используем 1/log₂(1+r), для пропуска ноль. Архив содержит {len(RUNS)} полных выдач. Каждая охватывает все 1 190 ID и содержит десять разных документов на каждый запрос. Выданные баллы в файлах кодируют порядок.
+
+Команда `python3 scripts/audit_xquad.py --directory путь_к_данным --write` сохраняет независимый расчёт в `results/xquad_audit.json`. Поле `leader_comparisons` показывает ID выигранных и проигранных вопросов против соответствующего контроля при том же бюджете. В `budget_166_minus_93` каждый вариант сопоставлен с тем же правилом при 93 вызовах. В обоих разделах `changed_gold_ranks` считает изменения позиции размеченного абзаца. Изменения других позиций на этот счётчик не влияют.
+
+## Выдачи на 1 190 вопросах
 
 | Метод | nDCG@10 | Recall@1 | Recall@10 | Файл в results |
 |---|---:|---:|---:|---|
 {table}
+
+## Как читать сравнение
 
 Основной метод передаёт 95 сложных вопросов в Qwen3.6-27B с пятью абзацами в двух порядках. Ранги основаны на вероятностях цифр первого токена и логитах BGE. Контроль с одним порядком дал более высокую оценку. Правило выбора основного метода сохранено в docs/xquad_protocol.md. Четыре варианта с окном 1 024 проверялись после обнаружения усечённого ответа. Их результаты описательные. Лучший из них дал 0,99454.
 
@@ -151,7 +237,19 @@ def contents():
 
 Для сравнения полных и сокращённых абзацев BGE и GDN отбирают одинаковый набор из 61 вопроса для Qwen. Сжатие сохраняет два абзаца полностью и ограничивает остальные три фрагментами до 40 слов. Оно сокращает расход с 91 012 до 58 271 входного токена. Совместное правило усредняет оценки двух проходов и требует 122 вызова.
 
-Две последние строки проверяют лидера после 61 обращения по обученному риску BGE. Для 16 пар Qwen сравнивает два полных абзаца в обоих порядках. Соперник занимает первое место, только если выигрывает дважды. Обе схемы требуют 93 вызова. В первой пары выбирают BGE и GDN, во второй только BGE. Протокол приведён в docs/gdn_pair_protocol.md, число замен и расход токенов — в results/effdl/gdn_pairs.json. При сборке архива пять последних выдач проверены по исходным оценкам в NPZ из полного репозитория. Сам архив позволяет независимо пересчитать метрики из TREC без NPZ.
+Парные варианты проверяют лидера после 61 обращения по обученному риску BGE. Для 16 пар Qwen сравнивает два полных абзаца в обоих порядках. Соперник занимает первое место, только если выигрывает дважды. Обе схемы требуют 93 вызова. В первой пары выбирают BGE и GDN, во второй только BGE. Протокол приведён в docs/gdn_pair_protocol.md, число замен и расход токенов — в results/effdl/gdn_pairs.json. При сборке выдачи для сравнения сжатия и пар восстановлены по исходным оценкам NPZ.
+
+## Проверка первого места при 93 и 166 вызовах
+
+В каждом из двух бюджетов сравниваются шесть правил по одним и тем же оценкам. При 93 вызовах отрыв первых двух документов BGE меньше 3. При 166 к этим вопросам добавлены ещё 73 с отрицательным максимумом BGE и отрывом не менее 3. По остальным вопросам остаётся порядок BGE. Оба опыта охватывают все 1 190 вопросов. Бюджет 166 включает исходные 93 вызова.
+
+- В [первой серии](docs/gdn_leader_protocol.md) основное правило `gdn_check` требует дополнительного подтверждения, если GDN поддерживает лидера BGE. У `bge_gap` учитывается только отрыв BGE от кандидата Qwen. В варианте `gdn_signed` вклад GDN может как повысить, так и понизить порог. При каждом бюджете основное правило выигрывает у `bge_gap` один вопрос и проигрывает два.
+- В `pool2` складываются два распределения по пяти абзацам после отдельных softmax BGE и Qwen. В [дополнительной серии](docs/gdn_rescue_protocol.md) классификаторы могут поддержать кандидата Qwen, если сумма сохранила лидера BGE. Нужно единогласие трёх моделей одной архитектуры. Контроль совпадает с `pool2` во всех 11 900 позициях при каждом бюджете, поэтому отдельную копию выдачи не включали.
+- Во всех шести парах дополнительные 73 вызова привели к потере первого места на вопросе `57111380a58dae1900cd6bd7`. Новых верных первых мест не появилось. Это наблюдение на одной выборке.
+
+При сборке двенадцать выдач восстановлены по сохранённым оценкам из полного репозитория и сверены с NPZ и файлами TREC. В `results/effdl/leader_a.json`, `leader_b.json`, `rescue_93.json` и `rescue_166.json` есть также другие диагностические варианты. Файлы TREC в архиве покрывают варианты из таблицы. Для независимого пересчёта их метрик NPZ не нужны.
+
+## Границы сравнения
 
 Для той же задачи максимум [RusBEIR](https://huggingface.co/spaces/kaengreg/rusBEIR) равен 0,99026, максимум [Lite](https://huggingface.co/spaces/sergeyzh/rusBEIR-lite) равен 0,99093 на 28 декабря 2026 года. Снимки приведены в results/xquad_frontier.json. Это сравнение чисел для одного открытого раздела после знакомства с первыми результатами. Парные тесты в results/xquad_challenge.json относятся к локальным повторным запускам. Внешние прогнозы по вопросам недоступны. Официальной регистрации нет.
 

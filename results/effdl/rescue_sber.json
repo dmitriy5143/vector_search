@@ -1,0 +1,79 @@
+{
+  "n": 64,
+  "in_five": 56,
+  "tokens": 78441,
+  "methods": {
+    "control": {
+      "correct": 52,
+      "ndcg5": 0.8519331095982161,
+      "changes": 0
+    },
+    "majority": {
+      "correct": 52,
+      "ndcg5": 0.8519331095982161,
+      "changes": 1
+    },
+    "gdn": {
+      "correct": 52,
+      "ndcg5": 0.8519331095982161,
+      "changes": 1
+    },
+    "mha": {
+      "correct": 52,
+      "ndcg5": 0.8519331095982161,
+      "changes": 1
+    },
+    "linear": {
+      "correct": 51,
+      "ndcg5": 0.8461663869977701,
+      "changes": 2
+    },
+    "mlp": {
+      "correct": 51,
+      "ndcg5": 0.8461663869977701,
+      "changes": 2
+    },
+    "hybrid": {
+      "correct": 52,
+      "ndcg5": 0.8519331095982161,
+      "changes": 0
+    },
+    "seed42": {
+      "correct": 51,
+      "ndcg5": 0.8461663869977701,
+      "changes": 2
+    },
+    "seed43": {
+      "correct": 52,
+      "ndcg5": 0.8519331095982161,
+      "changes": 1
+    },
+    "seed44": {
+      "correct": 52,
+      "ndcg5": 0.8519331095982161,
+      "changes": 1
+    },
+    "bge": {
+      "correct": 47,
+      "ndcg5": 0.8210537191964322,
+      "changes": 17
+    },
+    "qwen": {
+      "correct": 51,
+      "ndcg5": 0.8461663869977701,
+      "changes": 2
+    }
+  },
+  "effect": {
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "losses": 0
+  },
+  "gains": [],
+  "losses": [],
+  "protocol_sha256": "b18d5b6cf01eb05a26ca68823110635922fa1939d2a49c2817651cabe30e5664"
+}

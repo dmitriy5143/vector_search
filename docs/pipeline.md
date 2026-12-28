@@ -62,10 +62,10 @@ python -m scripts.gdn_dashboard --output "../Поиск и GDN.html"
 python -m scripts.pipeline_audit --verify --with-text
 python -m src.effdl.gdn_pairs --with-text
 python scripts/audit_xquad.py
-python -m scripts.xquad_bundle --output ../XQuAD_GDN_audit.zip
+python -m scripts.xquad_bundle --output ../XQuAD_leader_audit.zip
 ```
 
-В отдельном распакованном архиве из каталога XQuAD выполняются следующие команды. Вторая использует только стандартную библиотеку Python и три публичных файла с зафиксированными SHA-256. Для проверки без сети можно добавить --directory с путём к папке с corpus.jsonl, queries.jsonl и dev.tsv. Внутри 23 выдачи по 11 900 строк, в том числе контрольные варианты с совпадающими рангами.
+В отдельном распакованном архиве из каталога XQuAD выполняются следующие команды. Вторая использует только стандартную библиотеку Python и три публичных файла с зафиксированными SHA-256. Для проверки без сети можно добавить --directory с путём к папке с corpus.jsonl, queries.jsonl и dev.tsv. Внутри 35 выдачи по 11 900 строк, в том числе контрольные варианты с совпадающими рангами.
 
 ```bash
 shasum -c SHA256SUMS

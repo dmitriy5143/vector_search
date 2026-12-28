@@ -1,5 +1,6 @@
 """Cross-check TREC-only audit and its article-level robustness tests."""
 
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -15,10 +16,13 @@ def test_audit_identifies_misses_and_damaged_runs():
     text = "".join(f"q Q0 {i} {i + 1} {10 - i} run\n" for i in range(10))
     assert audit.rank_file(text, {"q": "0"}, docs) == {"q": 1}
     assert audit.rank_file(text, {"q": "10"}, docs) == {"q": 0}
+    with pytest.raises(ValueError, match="run tag"):
+        audit.rank_file(text, {"q": "10"}, docs, "other")
     assert audit.ndcg(1) == 1 and audit.ndcg(0) == 0
     for damaged in (
         text.replace("Q0 0", "Q0 1"),
         text.replace("10 run", "8 run"),
+        text.replace("Q0", "Q1"),
         text.splitlines()[0],
     ):
         with pytest.raises(ValueError):
@@ -45,7 +49,7 @@ def test_official_trec_audit_matches_numpy():
     reference = read("challenge")
     methods = bundle.reference_methods()
     stored = read("audit")
-    assert stored["run_count"] == len(audit.RUNS) == len(set(audit.RUNS.values())) == 23
+    assert stored["run_count"] == len(audit.RUNS) == len(set(audit.RUNS.values())) == 35
     assert stored["runs"].keys() == audit.RUNS.keys() == methods.keys() == bundle.LABELS.keys()
     assert stored["queries"] == reference["n"] == 1190
     assert stored["articles"] == reference["articles"] == 48
@@ -61,8 +65,17 @@ def test_official_trec_audit_matches_numpy():
 
 def test_gdn_bundle_contains_all_rankings_and_verifiable_checksums():
     files = bundle.contents()
-    assert "23 полные выдачи" in files["README.md"].decode()
+    assert "35 полных выдач" in files["README.md"].decode()
     assert "docs/gdn_pair_protocol.md" in files
+    for kind in ("leader", "rescue"):
+        assert f"docs/gdn_{kind}_protocol.md" in files
+    for budget, letter in ((93, "a"), (166, "b")):
+        assert f"results/effdl/leader_{letter}.json" in files
+        assert f"results/effdl/rescue_{budget}.json" in files
+        assert f"rescue{budget}_control" not in audit.RUNS
+        for tag in audit.leader_tags(budget):
+            payload = gzip.decompress(files[f"results/effdl/{tag}.trec.gz"])
+            assert payload.count(f" {tag}\n".encode()) == 11900
     methods = json.loads(files["results/effdl/gdn_pairs.json"])["methods"]
     assert methods["start"]["calls"] == 61
     assert methods["gdn"]["calls"] == methods["bge"]["calls"] == 93
@@ -76,6 +89,48 @@ def test_gdn_bundle_contains_all_rankings_and_verifiable_checksums():
     assert manifest == [
         f"{hashlib.sha256(data).hexdigest()}  {name}" for name, data in sorted(files.items())
     ]
+
+
+@pytest.mark.parametrize("budget,letter", [(93, "a"), (166, "b")])
+def test_leader_audit_matches_both_protocols_and_control(budget, letter):
+    import numpy as np
+
+    root = Path("results/effdl")
+    report = json.loads(Path("results/xquad_audit.json").read_text())
+    base = json.loads((root / f"leader_{letter}.json").read_text())
+    rescue = json.loads((root / f"rescue_{budget}.json").read_text())["fresh"]
+    prefix = f"all{budget}_"
+    followup = "rescue_extra_orders" if budget == 166 else "rescue_orders"
+    with (
+        np.load(root / f"leader_{letter}_orders.npz") as a,
+        np.load(root / f"{followup}.npz") as b,
+    ):
+        np.testing.assert_array_equal(a["qid"], b["qid"])
+        np.testing.assert_array_equal(a[prefix + "pool2"], b["control"])
+        np.testing.assert_array_equal(b["gdn"], b["mha"])
+        assert rescue["calls"] == len(a["rows"]) == budget
+        assert rescue["tokens"] == int(a[prefix + "tokens"].sum())
+    for tag in audit.leader_tags(budget):
+        if tag.endswith(("pool2", "bge_gap")):
+            continue
+        paired = report["leader_comparisons"][tag]
+        if tag.startswith("rescue"):
+            assert paired["control"] == prefix + "pool2"
+            effect = rescue["effect"]
+        else:
+            assert paired["control"] == prefix + "bge_gap"
+            effect = base["comparisons"][tag]["effect"]
+        assert paired["gains_at_1"] == effect["gains"]
+        assert paired["losses_at_1"] == effect["losses"]
+        assert paired["delta"] == pytest.approx(effect["article"]["delta"], abs=1e-12)
+    if budget == 166:
+        changes = report["budget_166_minus_93"]
+        assert changes.keys() == set(audit.leader_tags(166))
+        for tag, values in changes.items():
+            assert values["control"] == tag.replace("166", "93")
+            assert values["changed_gold_ranks"] == 1
+            assert values["gains_at_1"] == []
+            assert values["losses_at_1"] == rescue["extra_effect"]["gdn"]["losses"]
 
 
 def test_pair_plans_start_from_the_same_risk_ranking():
