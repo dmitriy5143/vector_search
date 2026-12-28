@@ -311,6 +311,7 @@ const names={
   adaptive:"Адаптивный каскад", wide:"BGE · 20 или 50 кандидатов",
   forward:"Qwen · прямой порядок", reverse:"Qwen · обратный порядок",
   balanced:"Qwen · два порядка", primary:"BGE + Qwen · два порядка",
+  gdn_mean:"Gated DeltaNet · ранний выход",linear_mean:"Linear · среднее",linear_live:"Linear · единогласие",
   mini100:"mini-FRIDA + BGE · 100 кандидатов"
 };
 const fmt=(x,k=5)=>x.toFixed(k).replace(".",",").replace("-","−");
@@ -338,7 +339,7 @@ function button(cls,text,onClick){
 const stats={};
 function calculate(init){
 for(const method of Object.keys(runs)){
-  if(init) for(const key of ["left","right"]) $(key).add(new Option(names[method],method));
+  for(const key of ["left","right"]) if(!Array.from($(key).options).some(o=>o.value===method)) $(key).add(new Option(names[method],method));
   const places=questions.map((q,i)=>rank(method,i,q.gold));
   stats[method]={
     places,ndcg:places.reduce((a,r)=>a+metric(r),0)/N,
@@ -496,6 +497,11 @@ function explain(i,q){
   $("gate").textContent="BGE оценил "+q.depth+" кандидатов. "+
     (q.vote?"Отрыв лидера меньше "+settings.margin+". "+settings.model+" сравнил пять абзацев в двух порядках.":
      "Отрыв лидера не меньше "+settings.margin+". В вариантах с Qwen сохранился порядок BGE.");
+  if(q.vote_ids){
+    const labels_=[];
+    for(const k of new Set([left,right])) if(Object.hasOwn(q,k)) labels_.push(names[k]+(q[k]?" вызывает Qwen.":" оставляет BGE без Qwen."));
+    if(labels_.length) $("gate").textContent="Лидер BGE №"+first("wide",i)+". Три модели Linear выбрали абзацы "+q.vote_ids.map(id=>"№"+id).join(", ")+". "+labels_.join(" ")+" Ниже для сравнения приведены обе оценки Qwen из полного опыта.";
+  }
   if(!q.vote) {
     runs.wide[i].slice(0,4).forEach((d,j)=>{
       const cell=button(d===q.gold?"correct":"","BGE · "+fmt(q.bge[j],2),()=>showDoc(d,true));
@@ -548,6 +554,11 @@ document.addEventListener("keydown",event=>{
 });
 function changeLength(){
   ({questions,runs}=$("limit").value==="long"?data.long:data);
+  for(const key of ["left","right"]) {
+    const old=$(key).value;
+    for(const o of Array.from($(key).options)) if(!Object.hasOwn(runs,o.value)) o.remove();
+    if(!Object.hasOwn(runs,old)) $(key).value="forward";
+  }
   calculate(false);
   update();
 }
@@ -555,6 +566,9 @@ $("limit").onchange=changeLength;
 $("best").onclick=()=>{
   $("limit").value="long";
   $("left").value="adaptive"; $("right").value="forward";
+  if(data.long.runs.linear_live){
+    changeLength(); $("right").value="linear_live";
+  }
   filter="errors"; $("query").value=""; $("scope").value="all"; selected=null;
   changeLength();
 };

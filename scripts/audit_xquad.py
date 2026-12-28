@@ -1,4 +1,4 @@
-"""Audit nine rank files against pinned RusBEIR dev data with Python's standard library.
+"""Audit twelve rank files against pinned RusBEIR dev data with Python's standard library.
 
 No model code, prediction archives, Google metadata or local evaluation
 library are imported. The official files can also be supplied locally.
@@ -42,6 +42,9 @@ RUNS = {
     "forward_full": "xquad_forward_full",
     "wide_full": "xquad_wide_full",
     "mini100_full": "xquad_mini100_full",
+    "gdn_mean": "effdl/gated_deltanet_mean",
+    "linear_mean": "effdl/linear_attn_mean",
+    "linear_live": "effdl/linear_live",
 }
 
 

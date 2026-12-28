@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>EffDL · Память и внимание</title>
+<style>
+:root{--ink:#16332e;--muted:#566864;--green:#006756;--line:#dce4df;--mint:#e1f3eb;--blue:#496aaf;--orange:#b85b30}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0 auto;width:min(1190px,94%);background:#f6f7f3;color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,.brand,nav,.flex,.bar,.legend,.foot{display:flex;align-items:center;gap:12px}
+header,.flex,.foot{justify-content:space-between}
+header{height:76px;border-bottom:1px solid var(--line)}
+.brand{font-size:23px;font-weight:720;letter-spacing:-.7px}
+.logo{width:32px;height:30px;display:flex;gap:3px;align-items:end;transform:skewX(-11deg)}
+.logo i{height:50%;background:var(--green);width:7px;border-radius:2px}
+.logo i+i{height:78%}.logo i:last-child{height:100%;background:#76b592}
+button,select{cursor:pointer;color:inherit;font:inherit;background:transparent;border:0}
+button:focus-visible,select:focus-visible{outline:3px solid #bc934d}
+nav{gap:4px;padding:4px;border:1px solid var(--line);border-radius:11px;background:white}
+nav button{padding:7px 15px;border-radius:7px;font-size:14px;font-weight:550}
+button:hover{background:#edf4ef}
+nav button[aria-pressed=true]{background:var(--ink);color:white}
+h1,h2,p{margin:0}
+h1,h2{font:normal clamp(32px,3.8vw,48px)/1.12 Georgia,serif;letter-spacing:-.04em}
+h2{font-size:26px;margin:0 0 6px}
+em{color:var(--green)}
+h3{font-size:15px;margin:0 0 6px}
+.intro{margin:24px 0 16px}
+.intro p{margin:6px 0;color:var(--muted)}
+.flex{flex-wrap:wrap}
+select{max-width:100%;background:white;border:1px solid var(--line);border-radius:7px;padding:7px 8px;font-size:14px;font-weight:550;color:var(--ink)}
+label,.sub,.foot,small{font-size:13px;color:var(--muted)}
+label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sheet{min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.cols{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(295px,1fr);gap:14px;align-items:start}
+.control{margin-bottom:13px;gap:7px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;text-align:right}
+td,th{padding:8px 7px;border-bottom:1px solid #e8ede8}
+th{font-weight:550;color:var(--muted);font-size:12px}
+td:first-child,th:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:none}
+tbody tr[data-id]{cursor:pointer}
+tr[data-id]:hover{background:#f3f8f6}
+tr.selected{background:var(--mint);color:var(--green);font-weight:600}
+td button{padding:0;text-align:left;width:100%}
+.bar{gap:7px;justify-content:flex-end}
+.track{display:block;width:clamp(34px,4.35vw,62px);height:7px;border-radius:3px;background:#e8edea;overflow:hidden}
+.fill{display:block;height:100%;background:var(--green);border-radius:inherit}
+.copy .fill,.dot.copy{background:var(--blue)}
+.speed .fill,.dot.speed{background:var(--orange)}
+.bar b{font-weight:500;min-width:44px}
+.legend{gap:14px;font-size:12px;color:var(--muted);margin:8px 0;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--green);margin-right:5px}
+.note{padding:13px 15px;border-left:3px solid #6ab59a;background:#edf6f1;border-radius:3px 9px 9px 3px;font-size:14px;margin-top:14px}
+.split{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin:7px 0}
+.row b{color:var(--ink);font-size:14px;font-weight:580;text-align:right}
+.chart{width:100%;display:block}
+.chart text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.kpi{padding:14px 18px;font-size:13px;color:var(--muted)}
+.kpi b{display:block;color:var(--green);font-size:24px;font-weight:550;letter-spacing:-.03em}
+.foot{margin:20px 0 22px;padding-top:15px;border-top:1px solid var(--line);flex-wrap:wrap;gap:6px}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.kgrid .track,#readers .track{flex:1}
+.kgrid .bar{margin:6px 0}
+.kgrid .bar b{min-width:79px}
+.footnote{margin-top:12px}
+#kernel .control{justify-content:flex-start;gap:20px}
+#readers .bar{width:60%}
+#readers .bar b{min-width:49px}
+#xboard td{padding:12px 8px}
+#budget{font-size:13px}
+@media(max-width:1050px){
+.cols{grid-template-columns:minmax(0,1fr)}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+aside .split{border:none;margin:0;padding:0}
+.chart{max-width:370px}
+.track{width:7vw}
+}
+@media(max-width:690px){
+body{font-size:14px}
+header{height:auto;flex-wrap:wrap;padding:13px 0;gap:8px}
+nav{flex:1 0 100%;gap:2px}nav button{padding:7px 5px;flex:auto;font-size:13px}
+.intro{margin:15px 0 12px}
+.sheet{padding:12px}
+.kgrid,aside{grid-template-columns:minmax(0,1fr)}
+.kpis{gap:5px}.kpi{padding:8px;font-size:11px}.kpi b{font-size:17px}
+td,th{padding:7px 4px}table{font-size:13px}
+#bench .track{width:100%;height:4px}
+#bench .bar{gap:2px;flex-direction:column-reverse;align-items:flex-end}
+#bench th{font-size:11px}
+#bench th .dot{display:none}
+#bench td:first-child,#xboard td:first-child{position:sticky;left:0;background:#fff;box-shadow:1px 0 var(--line)}
+#bench tr.selected td:first-child,#xboard tr.selected td:first-child{background:var(--mint)}
+#bench td button{max-width:81px;white-space:normal;line-height:1.2}
+.control label{width:100%;justify-content:space-between}
+.control{gap:5px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>EffDL <small>Attention Benchmark</small></div>
+<nav aria-label="Разделы"><button aria-pressed="true" data-page="bench">Механизмы</button><button aria-pressed="false" data-page="transfer">rus-XQuAD</button><button aria-pressed="false" data-page="kernel">Triton v2</button></nav>
+</header>
+<main>
+<section id="bench">
+<div class="intro">
+<h1>Скорость и <em>память</em></h1>
+<p>13 механизмов · RTX 4090 · BF16 · два независимых эксперимента</p>
+</div>
+<div class="cols">
+<div class="sheet">
+<div class="flex control">
+<label>Длина теста LM <select id="qLen"></select></label>
+<label>Длина для слоя <select id="lLen"></select></label>
+<label>Порядок <select id="sort"><option value="base">По семействам</option><option value="mqar">MQAR ↓</option><option value="copy">Copy ↓</option><option value="speed">Время ↑</option><option value="state">Состояние ↑</option></select></label>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Механизм</th><th><i class="dot"></i>MQAR, %</th><th><i class="dot copy"></i>Copy, %</th><th><i class="dot speed"></i>F, мс</th><th>Состояние</th></tr></thead>
+<tbody id="board"></tbody></table></div>
+<p class="sub footnote">Выберите строку для разбора. Обе шкалы точности идут от 0 до 100%. Время прямого прохода показано от нуля до максимума в столбце.</p>
+</div>
+<aside class="sheet" aria-live="polite">
+<div>
+<h2 id="name"></h2>
+<p class="sub" id="budget"></p>
+<div class="legend"><span><i class="dot"></i>MQAR</span><span><i class="dot copy"></i>Selective Copy</span></div>
+<svg class="chart" id="chart" viewBox="0 0 300 161" role="img" aria-label="Доля верных токенов на четырёх длинах"></svg>
+<div id="qstats"></div>
+</div>
+<div class="split">
+<h3 id="costTitle"></h3>
+<div id="cost"></div>
+<p class="note" id="versus"></p>
+</div>
+</aside>
+</div>
+<p class="note"><strong>Почему Gated DeltaNet.</strong> При 2 048 позициях только GDN превысил 99% на обеих задачах. KDA вспомнила 9 дополнительных значений из 8 192, но правильно скопировала на 2 227 токенов меньше. При длине слоя 512 MHA быстрее GDN. Поменяйте длину слоя, чтобы увидеть, как меняется преимущество.</p>
+<p class="sub footnote">MQAR проверяет восстановление значений по ключам, Copy — порядок выбранных токенов. Два блока, обучение на длине 256, один seed, LR выбран на валидации MQAR. Для GQA и MQA взят LR модели MHA, MQAR в основной серии отсутствует. Время и состояние относятся к отдельному слою ширины 1 024 с 16 головами по 64 и батчем 1. Для каждого режима выбрана минимальная медиана среди успешных реализаций. Состояние измерено после prefill, пик памяти — при обучении.</p>
+</section>
+<section id="transfer" hidden>
+<div class="intro"><h1>Перенос на <em>rus-XQuAD</em></h1><p>Диагностика на известной выборке dev · модели SberQuAD без дообучения · три инициализации</p></div>
+<div class="kpis" id="top"></div>
+<div class="cols">
+<div class="sheet">
+<h2>Когда можно пропустить Qwen</h2>
+<p class="sub">При отрыве лидера BGE меньше 3 логитов проверяем пятёрку в E5 и EffDL. Если модель подтверждает лидера BGE, сохраняем выдачу. В остальных случаях решает Qwen. Выберите правило и строку для сравнения с простым отбором по наименьшему отрыву BGE при том же числе вызовов.</p>
+<div class="flex control"><label>Согласие с BGE<select id="rule"><option value="unanimous">Все три модели</option><option value="mean">По средней оценке</option></select></label></div>
+<div class="scroll"><table id="xboard">
+<thead><tr><th>Модель</th><th>Вызовы</th><th>Пропущено</th><th>Верно @1</th><th>nDCG@10</th><th>Замена¹</th></tr></thead>
+<tbody id="routing"></tbody></table></div>
+<div id="xstats" class="note" aria-live="polite"></div>
+<p class="sub footnote">Правило единогласия добавили после анализа dev. Для Linear Attention его проверили отдельным запуском Qwen. ¹ nDCG@10 при полной замене Qwen ранжированием EffDL в пятёрке. При раннем выходе остаются затраты на 465 пар в E5 и EffDL. Сокращение вызовов само по себе не измеряет ускорение всей системы. Доверительные интервалы получены парным бутстрэпом по исходным абзацам, 2 000 повторов.</p>
+</div>
+<div class="sheet">
+<h2>Извлечение ответа</h2>
+<p class="sub">F1 ансамбля на одном и том же первом абзаце выдачи с Qwen. Шкала от 0 до 1.</p>
+<div id="readers"></div>
+<div class="note" id="readNote"></div>
+</div>
+</div>
+<div class="sheet" style="margin-top:16px">
+<h2>Скорость на Apple M5 Pro</h2>
+<p class="sub">Две версии GDN и три контрольные модели. Выберите режим, чтобы сравнить время работы на одних и тех же входах.</p>
+<div class="flex control">
+<label>Устройство<select id="device"></select></label>
+<label>Задача<select id="task"><option value="reader">Извлечение · B = 1</option><option value="document">Выбор абзаца · B = 5</option></select></label>
+<label>Слов<select id="words"></select></label>
+</div>
+<div class="scroll"><table><thead><tr><th>Модель</th><th>Медиана, мс</th><th>p95, мс</th></tr></thead><tbody id="localstats"></tbody></table></div>
+<p class="note" id="localnote" aria-live="polite"></p>
+<p class="sub footnote">FP32, 6 прогревов, 41 повтор в случайном порядке. Время вычислений моделей на готовых признаках. Подготовка E5, загрузка, компиляция и Qwen исключены.</p>
+</div>
+</section>
+<section id="kernel" hidden>
+<div class="intro"><h1>Ядро GDN <em>· Triton v2</em></h1><p>RTX 4090 · BF16 · 13 форм входа · два отдельных прогона</p></div>
+<div class="flex control">
+<label>Батч · длина · головы × d<select id="shape"></select></label>
+<label>Режим<select id="execution"><option value="graph">CUDA Graph</option><option value="eager">Eager</option></select></label>
+<label>Сравнить с FLA<select id="impl"><option value="fused_strided">fused_strided</option><option value="fused_prep">fused_prep</option></select></label>
+</div>
+<div class="legend"><span><i class="dot copy"></i>FLA</span><span><i class="dot"></i>Выбранное ядро</span></div>
+<div id="timing" class="kgrid"></div>
+<p class="note">Для каждой пары делим время FLA на время выбранной реализации. Берём медиану 200 отношений, затем медиану двух прогонов, как в отчёте. Значение выше 1 означает ускорение. Сравните подготовку с полным проходом слоя. Выигрыш одной операции может исчезнуть при учёте остальных вычислений.</p>
+<p class="sub footnote">Каждая строка времени — медиана 200 измерений после 30 прогревочных пар. В каждой карточке шкала от нуля до самой длинной медианы двух прогонов. Это отдельная серия измерений, её времена нельзя напрямую переносить на первый экран или весь поиск.</p>
+</section>
+</main>
+<footer class="foot"><span>EffDL · Локальная панель</span><span>Слои a4d30c0 · Triton 83e4564</span></footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {models,xquad:x,kernels,policies,native}=JSON.parse($("data").textContent);
+const num=(n,k=3)=>n.toFixed(k).replace(".",",").replace("-","−");
+const integer=n=>Number(n).toLocaleString("ru");
+const fmtMem=n=>n>=1048576?num(n/1048576,1)+" МиБ":num(n/1024,0)+" КиБ";
+function element(tag,cls="",text=""){
+ const e=document.createElement(tag);e.className=cls;e.textContent=text;return e;
+}
+function add(parent,...children){$(parent).append(...children)}
+function row(label,value){
+ const e=element("div","row",label);e.append(element("b","",value));return e;
+}
+function bar(n,text,cls=""){
+ const b=element("div","bar "+cls),t=element("span","track"),f=element("span","fill");
+ f.style.width=(100*n)+"%";t.append(f);b.append(t,element("b","",text));return b;
+}
+function record(id,key,label,active,values,click){
+ const r=element("tr",active?"selected":"");
+ r.dataset.id=key;r.onclick=click;
+ const head=element("td"),button=element("button","",label);
+ button.setAttribute("aria-pressed",String(active));head.append(button);r.append(head);
+ for(const v of values){const td=element("td");td.append(v);r.append(td)}
+ add(id,r);
+}
+function options(id,values,initial){
+ values.forEach(v=>$(id).add(new Option(v,v)));$(id).value=initial;
+}
+const lens=["256","512","1024","2048"];
+options("qLen",lens,"2048");options("lLen",Object.keys(models.full_attn.points),"65536");
+options("shape",Object.keys(kernels),"B1 · 8192 · 16×64");
+function chart(m,q){
+ const svg=$("chart");svg.replaceChildren();
+ function draw(tag,attrs,text){
+  const v=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [k,val] of Object.entries(attrs))v.setAttribute(k,val);
+  if(text!==undefined)v.textContent=text;svg.append(v);
+ }
+ for(let i=0;i<3;i++){
+  const y=16+i*54;draw("text",{x:0,y:y+4},(100-i*50)+"%");
+  draw("line",{x1:42,y1:y,x2:287,y2:y,stroke:"#dce4df"});
+ }
+ lens.forEach((v,i)=>draw("text",{x:52+74*i,y:148,"text-anchor":"middle","font-weight":v===q?700:400},v));
+ for(const [k,color] of [["mqar","#006756"],["copy","#496aaf"]]){
+  if(!m[k])continue;
+  const points=lens.map((n,i)=>[52+74*i,124-108*m[k][n]]);
+  draw("polyline",{points:points.join(" "),stroke:color,fill:"none","stroke-width":2.5});
+  points.forEach(([cx,cy],i)=>draw("circle",{cx,cy,r:lens[i]===q?5:3,stroke:color,"stroke-width":2,fill:lens[i]===q?color:"#fff"}));
+ }
+}
+let selected="gated_deltanet";
+function render(){
+ const q=$("qLen").value,l=$("lLen").value,order=$("sort").value;
+ const block=m=>m.points[l],all=Object.entries(models);
+ const sortBy={speed:m=>block(m).forward,state:m=>block(m).state,mqar:m=>-(m.mqar?.[q]??-1),copy:m=>-m.copy[q]}[order];
+ if(sortBy)all.sort((a,b)=>sortBy(a[1])-sortBy(b[1]));
+ const max=Math.max(...all.map(([,m])=>block(m).forward));
+ $("board").replaceChildren();
+ for(const [k,m] of all){
+  const p=block(m);
+  record("board",k,m.name,k===selected,[
+    m.mqar?bar(m.mqar[q],num(100*m.mqar[q],2)):"—",bar(m.copy[q],num(100*m.copy[q],2),"copy"),
+    bar(p.forward/max,num(p.forward),"speed"),fmtMem(p.state)
+  ],()=>{selected=k;render()});
+ }
+ const m=models[selected],p=block(m),ref=block(models.full_attn);
+ $("name").textContent=m.name;
+ $("budget").textContent=integer(m.params)+" параметров LM без эмбеддингов · LR "+m.lr.toExponential();
+ chart(m,q);
+ $("qstats").replaceChildren(row("MQAR · "+q,m.mqar?num(m.mqar[q],4):"нет запуска"),row("Copy · "+q,num(m.copy[q],4)));
+ $("costTitle").textContent="Слой · "+integer(l)+" токенов";
+ $("cost").replaceChildren(row("Реализация F",p.impl),row("F · p90",num(p.p90)+" мс"),row("F + backward",num(p.train)+" мс"),row("Пик при обучении",num(p.peak/1048576,1)+" МиБ"));
+ const ratio=p.forward/ref.forward;
+ $("versus").textContent=selected==="full_attn"?"MHA служит базой сравнения времени и объёма состояния.":"На этой длине прямой проход в "+num(Math.max(ratio,1/ratio),2)+" раза "+(ratio<1?"быстрее":"медленнее")+" MHA. Состояние занимает "+num(100*p.state/ref.state,3)+"% от MHA.";
+}
+for(const id of ["qLen","lLen","sort"])$(id).onchange=render;
+const labels={pointwise:"MLP",full_attn:"MHA",linear_attn:"Linear Attention",gated_deltanet:"GDN",hybrid:"GDN → MHA",matched:"MHA + MLP"};
+function kpi(t,v){const e=element("div","kpi sheet",t);e.append(element("b","",v));add("top",e)}
+kpi("Вопросов",integer(x.n));kpi("BGE · nDCG@10",num(x.wide.ndcg10,5));kpi(x.routed+" вызова Qwen",num(x.forward.ndcg10,5));
+const ci=a=>"["+num(a[0],5)+" … "+num(a[1],5)+"]";
+let currentModel="linear_attn";
+function routes(chosen){
+ currentModel=chosen;
+ const get=k=>policies[k+"_"+$("rule").value];
+ $("routing").replaceChildren();
+ for(const [k,m] of Object.entries(x.documents)){
+  const r=get(k),saved=x.routed-r.calls;
+  record("routing",k,labels[k],chosen===k,[r.calls,bar(saved/x.routed,String(saved)),r.metrics.correct,num(r.metrics.ndcg10,5),num(m.replace.ndcg10,5)],()=>routes(k));
+ }
+ const m=get(chosen),d=m.vs_forward;
+ $("xstats").textContent=labels[chosen]+" · пропущено "+(x.routed-m.calls)+" из "+x.routed+" вызовов. При том же бюджете отбор по отрыву BGE даёт "+num(m.gap_only.ndcg10,5)+". Разность с этим контролем "+num(m.vs_gap.delta,5)+", 95% ДИ "+ci(m.vs_gap.ci95)+". Относительно всех вызовов Qwen изменение nDCG@10 равно "+num(d.delta,5)+", 95% ДИ "+ci(d.ci95)+".";
+}
+$("rule").onchange=()=>routes(currentModel);
+for(const k of Object.keys(native))$("device").add(new Option(k==="mps"?"Metal":"CPU",k));
+options("words",["32","64","128","256"],"128");
+function localTiming(){
+ const s=native[$("device").value][$("task").value+"_"+$("words").value];
+ const body=$("localstats");body.replaceChildren();
+ const max=Math.max(...Object.values(s).filter(a=>a.p50_ms).map(a=>a.p50_ms));
+ for(const k of ["full_attn","linear_attn","hybrid","gated_deltanet","native"]){
+  const m=s[k],r=element("tr",k==="native"?"selected":"");
+  const name=k==="native"?"GDN · "+($("device").value==="mps"?"Metal":"C++"):k==="gated_deltanet"?"GDN · PyTorch":labels[k];
+  const td=element("td");td.append(bar(m.p50_ms/max,num(m.p50_ms),"speed"));
+  r.append(element("td","",name),td,element("td","",num(m.p95_ms)));body.append(r);
+ }
+ const p=s.paired;
+ $("localnote").textContent="Ускорение GDN относительно PyTorch · "+num(p.median_speedup,2)+"×. Медиана парных отношений, 95% ДИ ["+p.ci95.map(v=>num(v,3)).join(" … ")+"].";
+}
+for(const id of ["device","task","words"])$(id).onchange=localTiming;
+localTiming();
+for(const [k,m] of Object.entries(x.reading)){
+ const r=element("div","row",labels[k]);r.append(bar(m.f1,num(m.f1,4)));add("readers",r);
+}
+$("readNote").textContent="Разница F1 между GDN и MHA с сопоставимым числом параметров — "+num(x.gdn_f1_minus.matched.delta,4)+". 95% ДИ "+ci(x.gdn_f1_minus.matched.ci95)+". Это отдельная проверка чтения абзаца.";
+function timings(){
+ const selectedImpl=$("impl").value,data=kernels[$("shape").value][$("execution").value];
+ $("timing").replaceChildren();
+ for(const [k,name] of Object.entries({prep:"Подготовка",forward:"Прямой проход",prefill:"Prefill",train:"Прямой и обратный проходы"})){
+  const box=element("div","sheet"),pairs=data[k],max=Math.max(...pairs.flatMap(r=>[r.fla,r[selectedImpl]]));
+  box.append(element("h2","",name));
+  const paired=pairs.map(r=>r.paired[selectedImpl]);
+  box.append(row("Оба прогона",num((paired[0]+paired[1])/2)+" ×"));
+  pairs.forEach((r,i)=>box.append(row("Прогон "+(i+1),num(paired[i])+" ×"),bar(r.fla/max,num(r.fla,5)+" мс","copy"),bar(r[selectedImpl]/max,num(r[selectedImpl],5)+" мс")));
+  add("timing",box);
+ }
+}
+for(const id of ["shape","execution","impl"])$(id).onchange=timings;
+const tabs=document.querySelectorAll("nav button");
+for(const t of tabs)t.onclick=()=>{for(const n of tabs){$(n.dataset.page).hidden=t!==n;n.setAttribute("aria-pressed",String(t===n))}};
+render();routes("linear_attn");timings();
+</script>
+</body>
+</html>

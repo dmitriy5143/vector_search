@@ -11,6 +11,9 @@ from scripts.audit_xquad import RUNS
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results"
 LABELS = {
+    "gdn_mean": "Gated DeltaNet, среднее",
+    "linear_mean": "Linear Attention, среднее",
+    "linear_live": "Linear Attention, единогласие",
     "primary": "Основной метод",
     "forward": "Прямой порядок Qwen",
     "adaptive": "Прежний каскад",
@@ -28,6 +31,12 @@ def contents():
     reference = json.loads((OUT / "xquad_challenge.json").read_text())
     extra = json.loads((OUT / "xquad_length.json").read_text())
     reference["methods"].update({k + "_full": v for k, v in extra["methods"].items()})
+    info = json.loads((OUT / "effdl/route_controls.json").read_text())
+    reference["methods"].update(
+        gdn_mean=info["controls"]["gated_deltanet_mean"]["metrics"],
+        linear_mean=info["controls"]["linear_attn_mean"]["metrics"],
+        linear_live=info["live"],
+    )
     files = {"scripts/audit_xquad.py": (ROOT / "scripts/audit_xquad.py").read_bytes()}
     for name in (
         "audit.json",
@@ -39,6 +48,12 @@ def contents():
     ):
         path = (ROOT / "docs" if name.endswith(".md") else OUT) / ("xquad_" + name)
         files[path.relative_to(ROOT).as_posix()] = path.read_bytes()
+    for path in (
+        "docs/effdl_xquad_protocol.md",
+        "results/effdl/route_controls.json",
+        "results/effdl/xquad_route.json",
+    ):
+        files[path] = (ROOT / path).read_bytes()
     rows = []
     for k, stem in RUNS.items():
         name = f"results/{stem}.trec.gz"
@@ -54,13 +69,13 @@ def contents():
 
 Распакуйте архив и выполните `python3 scripts/audit_xquad.py` из каталога с этим файлом. Нужен только Python 3.11 или новее и доступ к Hugging Face. Скрипт проверяет контрольные суммы трёх открытых файлов. Локальные файлы можно передать параметром `--directory`. Для этого нужны `queries.jsonl`, `corpus.jsonl` и `dev.tsv` по ссылкам в коде. Модели и готовые метрики для расчёта не требуются.
 
-На каждый из 1 190 ID приходится один правильный абзац из 240. Для позиции r от 1 до 10 используем 1/log₂(1+r), для пропуска ноль. Девять локальных прогонов включают все 1 190 ID и по десять уникальных позиций на каждый. Выданные баллы в файлах кодируют порядок.
+На каждый из 1 190 ID приходится один правильный абзац из 240. Для позиции r от 1 до 10 используем 1/log₂(1+r), для пропуска ноль. Двенадцать локальных прогонов включают все 1 190 ID и по десять уникальных позиций на каждый. Выданные баллы в файлах кодируют порядок.
 
 | Метод | nDCG@10 | Recall@1 | Recall@10 | Файл в results |
 |---|---:|---:|---:|---|
 {table}
 
-Основной метод передаёт 95 сложных вопросов в Qwen3.6-27B с пятью абзацами в двух порядках. Ранги основаны на вероятностях цифр первого токена и логитах BGE. Контроль с одним порядком дал более высокую оценку. Правило выбора основного метода сохранено в docs/xquad_protocol.md. Четыре варианта с окном 1 024 проверялись после обнаружения усечённого ответа. Их результаты описательные. Лучший из них дал 0,99454. Исходный протокол сохраняет основную оценку 0,99312.
+Основной метод передаёт 95 сложных вопросов в Qwen3.6-27B с пятью абзацами в двух порядках. Ранги основаны на вероятностях цифр первого токена и логитах BGE. Контроль с одним порядком дал более высокую оценку. Правило выбора основного метода сохранено в docs/xquad_protocol.md. Четыре варианта с окном 1 024 проверялись после обнаружения усечённого ответа. Их результаты описательные. Лучший из них дал 0,99454. В следующих опытах с EffDL проверили ранний выход. Три последних строки используют классификаторы на признаках E5. При единогласии трёх моделей Linear Attention с BGE система пропускает Qwen. Получено 0,99502 при 61 вызове вместо 93. Этот вариант выбран после анализа dev. Исходный протокол сохраняет основную оценку 0,99312.
 
 Для той же задачи максимум [RusBEIR](https://huggingface.co/spaces/kaengreg/rusBEIR) равен 0,99026, максимум [Lite](https://huggingface.co/spaces/sergeyzh/rusBEIR-lite) равен 0,99093 на 28 декабря 2026 года. Снимки приведены в results/xquad_frontier.json. Это сравнение чисел для одного открытого раздела после знакомства с первыми результатами. Парные тесты в results/xquad_challenge.json относятся к локальным повторным запускам. Внешние прогнозы по вопросам недоступны. Официальной регистрации нет.
 

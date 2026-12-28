@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/dmitriy5143/EffDL_AttentionBenchmark",
+  "revision": "83e4564654dab90d5edc5f6f6a20c35c74144451",
+  "kernel_sha256": "5cab94eaa86e1710d5290e83a6dafda9fab358a501b43fc1c8c095f0af00302f",
+  "upstream_directory": "results/gdn_prep/rtx4090/v2",
+  "sha256_uncompressed": {
+    "paired.yaml": "02b44cd4110b30c91e00c55d52197d2bd22d1db72600dcac6a56e8967a47bcf3",
+    "paired_eager_run1.jsonl": "e145ab0cc33759b71f5259049f1dd55fb91e9d66a043eb53a1f0fbcbb8962f18",
+    "paired_eager_run2.jsonl": "6f41a463565d3ba52b8316052668deeb9a54e7eb2c08ba5e2f09f965af84c601",
+    "paired_graph_run1.jsonl": "5da46ebbcd3addb9c59dd26fcbba7b3aca54b3bea34c9d989176b97c3b83d2e7",
+    "paired_graph_run2.jsonl": "57d7aabed338d6a65dc0a56d1f5df5285aec8c74728bd7b603bad000181558f0",
+    "quality_mqar_strided.json": "e607c7e56fd684a3ac8827f351f6f20ad7c129534768ed1f86f0ed2a0a141f7e",
+    "quality_selective_copy_strided.json": "9a7ba81a3066fb057d312eb51cd9297fcf6f7a38973dc6f9f253f057cef106a8"
+  }
+}

@@ -15,8 +15,14 @@ python -m src.experiment.comparison --verify
 python -m src.experiment.xquad --verify
 python -m src.experiment.xquad_controls --verify
 python -m src.experiment.xquad_budget --verify
+python -m scripts.effdl_evidence --check
+python -m src.effdl.xquad_route --verify
+python -m src.effdl.route_controls --verify
+python -m src.effdl.native_bench --verify
 python -m pytest -q
 ```
+
+[Проверка поиска EffDL и времени работы на CPU и Metal](effdl_native.md) включает повторный запуск с Qwen. Для [Triton и FLA](gdn_kernel.md) описано отдельное окружение с CUDA.
 
 Команда verify пересчитывает метрики ранжирования по первым десяти ID, агрегирует оценки ответов и проверяет согласованность выборок. Самостоятельная сверка границ цитат требует исходных текстов. Для неё достаточно скачать только данные и установить необязательную реализацию trec_eval.
 

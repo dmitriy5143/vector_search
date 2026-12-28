@@ -94,6 +94,9 @@ class Mixer(nn.Module):
         if arch == "linear_attn":
             self.norm = nn.RMSNorm(self.dh, eps=1e-5)
         elif arch == "gated_deltanet":
+            # Optional, parameter-free hook for [B,T,H,D] Q/K preparation.
+            # None preserves the published PyTorch normalization exactly.
+            self.gdn_prep = None
             self.a_proj = nn.Linear(d, self.h, bias=False)
             self.b_proj = nn.Linear(d, self.h, bias=False)
             self.A_log = nn.Parameter(torch.empty(self.h).uniform_(0, 16).log())
@@ -132,6 +135,8 @@ class Mixer(nn.Module):
         q, k, v = (a.reshape(b, t, self.h, self.dh) for a in qkv)
         if self.arch == "full_attn":
             q, k = rope(q), rope(k)
+        elif self.arch == "gated_deltanet" and self.gdn_prep is not None:
+            q, k, beta = self.gdn_prep(q, k, self.b_proj(x), beta_scale=1.0)
         q, k, v = (a.transpose(1, 2) for a in (q, k, v))
         if self.arch == "full_attn":
             y = F.scaled_dot_product_attention(q, k, v, is_causal=True)
@@ -141,9 +146,14 @@ class Mixer(nn.Module):
             y = self.norm(y)
             buffers = [s]
         else:
-            beta = self.b_proj(x).sigmoid().transpose(1, 2)
+            if self.gdn_prep is None:
+                beta = self.b_proj(x).sigmoid().transpose(1, 2)
+            else:
+                beta = beta.transpose(1, 2)
             g = (-self.A_log.exp() * F.softplus(self.a_proj(x) + self.dt_bias)).transpose(1, 2)
-            y, s = delta_rule(F.normalize(q, dim=-1), F.normalize(k, dim=-1), v, beta, g)
+            if self.gdn_prep is None:
+                q, k = F.normalize(q, dim=-1), F.normalize(k, dim=-1)
+            y, s = delta_rule(q, k, v, beta, g)
             gate = self.g_proj(x).reshape(b, t, self.h, self.dh).transpose(1, 2)
             y = self.o_norm(y) * F.silu(gate)
             buffers.append(s)

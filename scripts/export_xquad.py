@@ -170,6 +170,31 @@ def collect(folder=ROOT / "results"):
         expanded = package(
             corpus, base, dict(calls, **methods), stage, {"top": full.mini.sort(*data["mini100"])}
         )
+        live = folder / "effdl/linear_live.npz"
+        if live.is_file():
+            from scripts.effdl_infer import unanimous
+            from src.effdl.route_controls import policy
+
+            with np.load(live) as extra, np.load(folder / "effdl/xquad_route.npz") as original:
+                np.testing.assert_array_equal(extra["qids"], base["qid"])
+                np.testing.assert_array_equal(extra["wide"], top)
+                np.testing.assert_array_equal(extra["rows"], rows)
+                np.testing.assert_array_equal(extra["active"], rows[unanimous(extra["z"])])
+                for k, arch in [("gdn_mean", "gated_deltanet"), ("linear_mean", "linear_attn")]:
+                    ranking_, active = policy(
+                        top, methods["forward"], rows, original["document_" + arch], "mean"
+                    )
+                    expanded["runs"][k] = ranking_.tolist()
+                    for i in rows:
+                        expanded["questions"][i][k] = bool(i in active)
+                expanded["runs"]["linear_live"] = check_top(
+                    "linear_live", extra["top"], len(top), len(corpus[0])
+                ).tolist()
+                for j, i in enumerate(rows):
+                    expanded["questions"][i]["linear_live"] = bool(i in extra["active"])
+                    expanded["questions"][i]["vote_ids"] = top[
+                        i, extra["z"][:, j].argmax(1)
+                    ].tolist()
         result["long"] = {"questions": expanded["questions"], "runs": expanded["runs"]}
     return result
 

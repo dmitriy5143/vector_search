@@ -5,3 +5,9 @@ pythonpath = ["."]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# Frozen benchmark sources are verified by SHA-256, like the unmodified Triton kernel.
+extend-exclude = ["experiments/effdl_original"]
+
+[tool.ruff.format]
+# Byte-for-byte copy of the user's Triton source, checked against the upstream SHA-256.
+exclude = ["experiments/gdn_prep/kernel.py"]

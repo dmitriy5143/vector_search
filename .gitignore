@@ -42,3 +42,6 @@ Thumbs.db
 /output/review*/
 /Разбор ответов.html
 /review.html
+
+# Runs of the standalone upstream EffDL benchmark
+/experiments/effdl_original/results/

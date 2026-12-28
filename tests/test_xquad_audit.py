@@ -42,6 +42,12 @@ def test_official_trec_audit_matches_numpy():
 
     reference = read("challenge")
     reference["methods"].update({k + "_full": v for k, v in read("length")["methods"].items()})
+    info = json.loads(Path("results/effdl/route_controls.json").read_text())
+    reference["methods"].update(
+        gdn_mean=info["controls"]["gated_deltanet_mean"]["metrics"],
+        linear_mean=info["controls"]["linear_attn_mean"]["metrics"],
+        linear_live=info["live"],
+    )
     stored = read("audit")
     assert stored["queries"] == reference["n"] == 1190
     assert stored["articles"] == reference["articles"] == 48

@@ -1,0 +1,9 @@
+# Dedicated Linux/CUDA benchmark environment. Install CUDA PyTorch first.
+torch==2.14.1
+triton==3.8.0
+fla-core==0.6.0
+flash-linear-attention==0.6.0
+einops==0.8.2
+numpy==2.5.3
+PyYAML==6.0.3
+pytest==9.2.0
