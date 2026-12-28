@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Поиск и GDN · rus-XQuAD</title>
+<style>
+:root{--ink:#172e2a;--muted:#576961;--line:#dce4df;--soft:#ecf0eb;--green:#006553;--mint:#dff2e8;--rust:#aa502b;--blue:#466d9c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:#f7f8f4;color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;margin:0 auto;width:min(1140px,93%)}
+h1,h2,h3,p{margin:0}
+header,nav,.flex,footer,.group,.stat,.brand,.legend,.meter{display:flex;align-items:center;gap:12px}
+header,.flex,footer,.stat{justify-content:space-between}
+header{min-height:77px;border-bottom:1px solid var(--line);padding:10px 0}
+.brand{font-size:21px;font-weight:690;letter-spacing:-.7px;line-height:1.1}
+.brand svg{height:35px;width:35px;color:var(--green)}
+.brand small{display:block;font-size:12px;font-weight:490;letter-spacing:0;color:var(--muted);margin-top:4px}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select,summary{cursor:pointer}
+button{border:none;background:none;padding:0}
+button:hover{color:var(--green)}
+:focus-visible{outline:2px solid #aa502b;outline-offset:3px}
+nav,.card,select{background:white;border:1px solid var(--line);border-radius:11px}
+nav{padding:4px;gap:3px;font-size:14px}
+nav button{padding:7px 14px;font-weight:550;border-radius:7px}
+nav button[aria-pressed=true]{background:var(--ink);color:white}
+h1,h2{font:normal clamp(31px,3.8vw,47px)/1.14 Georgia,"Times New Roman",serif;letter-spacing:-.04em}
+h2{font-size:26px}
+h3{font-size:16px;letter-spacing:-.02em;font-weight:630}
+h1 em,.green,summary{color:var(--green)}
+.intro{margin:23px 0 16px}
+.intro p{margin-top:6px;color:var(--muted)}
+.card{min-width:0;padding:17px 19px}
+.flex,.group,.legend,footer{flex-wrap:wrap}
+.controls{margin:10px 0 15px}
+select{max-width:100%;padding:8px 10px;border-radius:8px;font-size:14px;font-weight:540}
+label{display:flex;align-items:center;gap:7px;max-width:100%;font-size:13px;color:var(--muted)}
+label select{color:var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(320px,1fr);gap:14px}
+.soft,footer,.legend,details{color:var(--muted);font-size:13px}
+.legend{gap:14px;margin:6px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin-right:5px}
+.dot.alt{background:var(--blue)}.dot.ref{background:var(--rust)}
+#scatter{width:100%;height:auto;display:block;margin:4px 0;overflow:visible}
+#scatter circle[role=button]{cursor:pointer}
+#scatter circle[role=button]:hover{stroke:var(--ink);stroke-width:3}
+#scatter text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:var(--muted)}
+#scatter text.selected{font-size:14px;font-weight:620;fill:var(--ink)}
+.eyebrow{font-size:12px;color:var(--green);font-weight:600;letter-spacing:.04em}
+.stat{font-size:14px;color:var(--muted);gap:5px;margin:7px 0}
+.stat b{color:var(--ink);text-align:right;font-size:15px;font-weight:580}
+.band{border-radius:9px;padding:12px 14px;font-size:14px;background:#edf5ee;margin-top:12px}
+.notice{padding:13px 15px;border-radius:4px 9px 9px 4px;border-left:3px solid #c58449;background:#f7eee1;color:#583c23;font-size:14px;margin:14px 0}
+.split{border-top:1px solid var(--line);padding-top:10px;margin-top:11px}
+.spacer{margin-top:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.tile{border-radius:8px;background:#f3f6f2;padding:12px;line-height:1.35;color:var(--muted);font-size:13px}
+.tile b{display:block;font-size:clamp(19px,2.1vw,26px);font-weight:570;letter-spacing:-.035em;color:var(--green);margin-top:4px}
+.tile small{font-size:12px}
+.ruler{position:relative;height:19px;margin:18px 3px 4px;background:linear-gradient(transparent 46%,var(--line) 46%,var(--line) 54%,transparent 54%)}
+.ruler i{display:block;position:absolute;top:7px;height:5px;background:var(--green);border-radius:4px}
+.ruler i.center{left:50%;height:100%;width:2px;background:#9aa8a0;top:0}
+.ruler i.mark{width:13px;height:13px;top:3px;border-radius:50%;background:var(--ink);margin-left:-6px;border:2px solid white;box-shadow:0 0 0 1px var(--ink)}
+.interval{font-size:12px;text-align:center;color:var(--muted)}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:14px;margin-top:8px}
+th,td{font-weight:400;padding:9px 8px;border-bottom:1px solid #e8ede8}
+th{font-size:12px;color:var(--muted);font-weight:550}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:none}
+tr.marked{background:var(--mint);color:var(--green)}
+tr.control{background:#f9efe3;color:#86492b}
+tr.marked td:first-child,tr.control td:first-child{font-weight:620}
+tr[data-click]{cursor:pointer}
+tr[data-click]:hover{background:#eff6f2}
+.meter{justify-content:flex-end;gap:8px}
+.track{display:block;background:#e6ebe7;border-radius:4px;width:clamp(50px,8vw,90px);height:7px;overflow:hidden}
+.fill{display:block;background:var(--green);border-radius:inherit;height:100%}
+.meter b{font-weight:inherit;min-width:56px}
+.control .fill{background:var(--rust)}
+.alt .fill{background:var(--blue)}
+details{margin-top:14px}
+details p{margin:6px 0}
+summary{font-weight:550}
+footer{margin:23px 0;padding-top:16px;border-top:1px solid var(--line)}
+#cudaBars .meter{flex:1}
+#cudaBars .track{flex:1;height:10px}
+#cudaBars .meter b{min-width:93px}
+#cudaBars .stat{margin:17px 0}
+#cudaBars .stat span:first-child{min-width:89px}
+#scanCard{display:grid;grid-template-columns:1.28fr 2fr auto;align-items:center;gap:14px;padding:13px 18px;margin:12px 0 16px}
+#scanCard .tiles{margin:0}
+#scanCard .tile{padding:9px 10px}
+#scanCard .tile:nth-child(2){background:var(--mint)}
+#scanCard .tile b{font-size:21px}
+#scanOpen{background:var(--ink);border-radius:8px;color:white;font-size:13px;padding:9px 12px}
+#scanOpen:hover{background:var(--green)}
+#scanCard label{justify-content:space-between}
+#scanCard select{padding:4px 8px}
+@media(max-width:900px){
+ #scanCard{grid-template-columns:1fr 2fr}
+ #scanCard .group{grid-column:1/-1;justify-content:space-between}
+ .card{padding:14px}
+ .cols{grid-template-columns:minmax(0,1fr)}
+ #scatter{max-width:640px;margin:auto}
+ header{flex-wrap:wrap}
+ nav button{padding:6px 11px}
+ .controls{gap:9px}
+}
+@media(max-width:650px){
+ #scanCard{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}
+ #scanCard .tile{padding:7px}
+ #scanCard .tile b{font-size:18px}
+ body{font-size:14px;width:94%}
+ header{gap:10px}
+ nav{width:100%;font-size:13px;display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}
+ nav button{padding:7px 3px}
+ .intro{margin:15px 0 12px}
+ .card{padding:12px}
+ .group,.controls{gap:7px}
+ .controls label,.controls .group{justify-content:space-between;width:100%}
+ select{font-size:13px;padding:7px}
+ .controls select{max-width:72%}
+ .legend,.soft{font-size:12px}
+ .tiles{gap:5px}
+ .tile{padding:8px;font-size:11px}
+ .tile b{font-size:17px}
+ .tile small{font-size:11px}
+ td,th{padding:7px 5px}
+ table{font-size:13px}
+ td:first-child,th:first-child{position:sticky;left:0;background:#fff;box-shadow:1px 0 var(--line)}
+ td:first-child button,td:first-child{max-width:119px;white-space:normal;line-height:1.2}
+ tr.marked td:first-child{background:var(--mint)}
+ tr.control td:first-child{background:#f9efe3}
+ table .track{display:none}
+ .stat{font-size:13px}.stat b{font-size:14px}
+ .cols{gap:10px}
+ #scatter text{font-size:16px}
+ #scatter text.selected{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M7 9 25 6 14 27 7 9M7 9l21 14"/><g fill="#f7f8f4"><circle cx="7" cy="9" r="4"/><circle cx="25" cy="6" r="4"/><circle cx="14" cy="27" r="4"/><circle cx="28" cy="23" r="4" fill="currentColor"/></g></svg>
+<div>rus-XQuAD<small>1 190 вопросов · 240 абзацев</small></div>
+</div>
+<nav aria-label="Разделы">
+<button data-go="index" aria-pressed="true">Индекс</button>
+<button data-go="routing" aria-pressed="false">GDN и Qwen</button>
+<button data-go="cuda" aria-pressed="false" hidden>CUDA</button>
+<button data-go="pipeline" aria-pressed="false" hidden>Весь путь</button>
+</nav>
+</header>
+<main>
+<section id="index">
+<div class="intro"><h1>Цена <em>первой десятки</em></h1>
+<p>Что происходит с качеством поиска, когда мы сжимаем индекс или добавляем граф соседних абзацев?</p></div>
+<div id="scanCard" class="card" hidden>
+<div><div class="eyebrow" id="scanDevice"></div><h3>Ускорение всего читателя</h3><div class="soft">128 позиций · без E5 и Qwen</div></div>
+<div class="tiles" id="scanHighlights"></div>
+<div class="group"><label>Батч<select id="scanBatch"><option value="1">1</option><option value="5" selected>5</option></select></label><button id="scanOpen">Сравнить на GPU →</button></div>
+</div>
+<div class="flex controls">
+<label>Поиск <select id="family"><option value="blend">BM25 + E5</option><option value="plain">Отдельные методы</option><option value="all">Все 17 методов</option></select></label>
+<label>Ось X <select id="axis"><option value="index_bytes">Размер индекса, КиБ</option><option value="p50_us">Медиана, мкс</option><option value="p95_us">95-й процентиль, мкс</option><option value="temporary_peak_bytes">Временный пик, КиБ</option><option value="batch_us_per_query">Пакет, мкс на запрос</option></select></label>
+<label>Метод <select id="model"></select></label>
+</div>
+<div class="cols">
+<div class="card">
+<div class="flex"><h3>nDCG@10 ↑</h3><span class="soft">Левее и выше — выгоднее</span></div>
+<svg id="scatter" viewBox="0 0 570 274" role="group" aria-label="Сопоставление качества и затрат"></svg>
+<div class="legend"><span><i class="dot"></i>Гибрид</span><span><i class="dot alt"></i>Отдельный метод</span><span><i class="dot ref"></i>База сравнения</span></div>
+<div class="soft">Выберите точку или строку. Диапазон по вертикали меняется с группой методов.</div>
+</div>
+<div class="card" aria-live="polite">
+<div class="eyebrow">ВЫБРАННЫЙ МЕТОД</div>
+<h2 id="modelName"></h2>
+<div id="modelFacts"></div>
+<div class="split" id="modelDiff"></div>
+</div>
+</div>
+<div class="notice"><b>Граф не дал убедительного выигрыша.</b> В гибриде nDCG@10 вырос на 0,000300, но доверительный интервал включает ноль. INT8 сохранил все первые места гибрида и сократил индекс примерно вдвое. Распаковка в FP32 замедлила поиск и потребовала рабочей памяти.</div>
+<div class="card">
+<div class="flex"><h3>Результаты до повторного ранжирования</h3><label>Сортировка <select id="order"><option value="ndcg10">nDCG@10 ↓</option><option value="index_bytes">Размер ↑</option><option value="p50_us">Время ↑</option><option value="correct">Верно @1 ↓</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Метод</th><th>nDCG@10</th><th>Верно @1</th><th>Recall@10</th><th>Индекс, КиБ</th><th>Пик¹, КиБ</th><th>p50, мкс</th><th>p95, мкс</th><th>Пакет²</th></tr></thead><tbody id="indexRows"></tbody></table></div>
+<details><summary>Как устроен опыт и что входит в стоимость</summary>
+<p>Полный поиск на CPU Apple M5 Pro по векторам E5 small и счётчикам слов. Гибрид складывает нормированные оценки BM25 и E5 с весами 0,6 и 0,4. Для графа восемь ближайших соседей каждого абзаца связаны направленными рёбрами. Делаем 24 шага Personalized PageRank с вероятностью возврата 0,5.</p>
+<p>PCA обучена только на документах. CSR сохраняет 64 координаты с наибольшим модулем у документов (D) либо также у запросов (D+Q). Бинарный вариант сравнивает знаки по Хэммингу. Здесь сжаты численные индексы. Ввод фрагментов в декодер по методу REFRAG не проверялся.</p>
+<p>¹ Пик временных выделений tracemalloc по 64 запросам, без постоянного индекса. В размер индекса включены численные массивы, служебные массивы CSR, граф и проекция PCA там, где они нужны. Тексты, словарь и веса моделей исключены.</p>
+<p>² Микросекунды на один запрос в пакетах до 128. Для одиночных запросов сделано по три прохода, 3 570 замеров на метод. Время энкодера и токенизации исключено. Парные 95% интервалы получены бутстрэпом по абзацам, 2 000 повторов.</p>
+</details>
+</div>
+</section>
+<section id="routing" hidden>
+<div class="intro"><h1>Когда звать <em>Qwen</em></h1>
+<p>У 93 вопросов BGE неуверенно выбирает первый абзац. Сравниваем правила на всех 1 190 вопросах dev.</p></div>
+<div class="flex controls">
+<label>Сигнал <select id="series"><option value="docs">Классификатор</option><option value="reading">Цитата и сумма логитов</option></select></label>
+<label>Проверяем <select id="rule"></select></label>
+<label>База <select id="baseline"></select></label>
+</div>
+<div class="cols">
+<div class="card">
+<h2 id="hypothesis"></h2>
+<div class="tiles" id="routeTiles"></div>
+<p id="policy"></p>
+<div id="changes" class="band"></div>
+</div>
+<div class="card">
+<div class="flex"><h3>Δ nDCG@10</h3><label>Группы <select id="unit"><option value="article">48 статей</option><option value="paragraph">240 абзацев</option></select></label></div>
+<div id="routeStats" aria-live="polite"></div>
+</div>
+</div>
+<div class="notice" id="interpretation"></div>
+<div class="card">
+<div class="flex"><h3 id="seriesName"></h3><label><input id="allRules" type="checkbox"> Показать все правила</label></div>
+<div class="legend"><span><i class="dot"></i>Проверяемое правило</span><span><i class="dot ref"></i>База сравнения</span></div>
+<div class="scroll"><table><thead><tr><th>Правило</th><th>nDCG@10</th><th>Верно @1</th><th>MRR@10</th><th>Вызовы</th><th>Токены входа</th></tr></thead><tbody id="routeRows"></tbody></table></div>
+<details><summary>Что означают правила и интервалы</summary>
+<p>Linear пропускает запрос к Qwen, только если все три классификатора Linear Attention согласны с лидером BGE. Вызов Qwen меняет порядок пяти кандидатов, используя сохранённые оценки цифр при прямой подаче. Число вызовов и токенов не учитывает цену дополнительных моделей.</p>
+<p>В обоих опытах оценивается место размеченного абзаца. Уверенность в цитате служит сигналом для поиска. EM и F1 ответов здесь не измерялись. Первое место в правилах tail сохранено по конструкции. Для каждого бюджета есть сравнение с отбором по наименьшему отрыву BGE.</p>
+<p>Показаны только рассчитанные пары. Интервалы получены парным бутстрэпом по статьям или абзацам, 2 000 повторов. Результаты исследовательские, выборка dev уже изучалась. Множественные сравнения не учтены.</p>
+</details>
+</div>
+</section>
+<section id="cuda" hidden>
+<div class="intro"><h1>Что ускоряет <em>Triton</em></h1><p id="cudaMeta"></p></div>
+<div class="flex controls">
+<label>Опыт <select id="gpuSeries"></select></label><label>Форма <select id="gpuShape"></select></label>
+<label>Операция <select id="gpuScope"></select></label><label>База <select id="gpuBase"><option value="torch">PyTorch</option><option value="v1">Triton v1</option></select></label>
+</div>
+<div class="cols">
+<div class="card"><h2>Медиана времени, мкс</h2><div id="cudaBars"></div><p class="soft" id="cudaNote"></p></div>
+<div class="card"><h3>Ускорение относительно базы</h3><div id="cudaRatio"></div></div>
+</div>
+<p id="cudaLimit" class="notice"></p>
+<div class="card"><h3>Все формы для выбранной операции</h3><div class="scroll"><table><thead><tr id="cudaHead"></tr></thead><tbody id="cudaRows"></tbody></table></div></div>
+<div id="scanCompare" class="card spacer" hidden>
+<div class="flex"><h2>Подготовка или весь цикл GDN?</h2><label>Батч<select id="comparisonBatch"><option value="1">1</option><option value="5" selected>5</option></select></label></div>
+<p class="soft spacer">Обученный читатель целиком · одни и те же веса и входы E5 · FP32 · 128 позиций. В каждой строке показано ускорение относительно своей исходной реализации в том же прогоне.</p>
+<div class="scroll"><table><thead><tr><th>Что изменили</th><th>Режим</th><th>База, мкс</th><th>Итог, мкс</th><th>Ускорение</th><th>95% ДИ</th></tr></thead><tbody id="comparisonRows"></tbody></table></div>
+<p class="band">Ускорение только подготовки Q и K и вычисления β не дало убедительного выигрыша во времени всего читателя. Скан объединяет свёртку, нормировку и рекуррентное обновление состояния. CUDA Graph уменьшает накладные расходы и у исходной модели. Коэффициенты из разных прогонов нельзя перемножать.</p>
+</div>
+</section>
+<section id="pipeline" hidden>
+<div class="intro"><h1>От вопроса <em>до ответа</em></h1>
+<p>Полные и сокращённые подсказки для локальной Qwen3.6-27B. Два разных объёма работы.</p></div>
+<div class="card">
+<div class="flex controls"><h2>Сквозное время</h2>
+<label>Замер <select id="pathScope"><option value="retrieval">До выдачи · 1 190</option><option value="answers">До ответа · 64</option></select></label></div>
+<div class="tiles" id="pipelineTiles"></div>
+<p id="pipelineNote"></p>
+<div class="scroll"><table><thead><tr id="pipelineHead"></tr></thead><tbody id="pipelineRows"></tbody></table></div>
+<p class="soft spacer" id="pipelineUnit"></p>
+</div>
+<div class="notice">Для выбора документа два из пяти абзацев оставляем целиком. В остальных берём до 40 слов вокруг позиции с высоким вкладом по GDN. Это сокращение текста подсказки. Оно отличается от сжатия индекса на первом экране.</div>
+</section>
+</main>
+<footer><span>Проверка поиска · rus-XQuAD dev</span><span>Автономный отчёт · без сетевых запросов</span></footer>
+<script id="data" type="application/json">{"search":{"bm25":{"hit1":0.9067226890756303,"hit5":0.980672268907563,"hit10":0.9890756302521009,"mrr10":0.9395268107242897,"ndcg10":0.951883818339876,"correct":1079,"index_bytes":182088,"temporary_peak_bytes":9696,"p50_us":18.834,"p95_us":25.541,"batch_us_per_query":5.670903361344538,"ref":"e5","ndcg10_minus_ref":{"delta":-0.004722044878267123,"ci95":[-0.016441702997789822,0.005892612367596645],"wins":75,"losses":89},"changed_top1":158,"changed_top10":1190,"gained_top1":68,"lost_top1":68,"single_vs_batch_changed_top1":0},"e5":{"hit1":0.9067226890756303,"hit5":0.9890756302521009,"hit10":0.9949579831932773,"mrr10":0.9436597972522343,"ndcg10":0.9566058632181432,"correct":1079,"index_bytes":368640,"temporary_peak_bytes":9624,"p50_us":6.167,"p95_us":9.417,"batch_us_per_query":4.990861344537815,"ref":"e5","ndcg10_minus_ref":{"delta":0.0,"ci95":[0.0,0.0],"wins":0,"losses":0},"changed_top1":0,"changed_top10":0,"gained_top1":0,"lost_top1":0,"single_vs_batch_changed_top1":0},"fp16":{"hit1":0.9067226890756303,"hit5":0.9890756302521009,"hit10":0.9949579831932773,"mrr10":0.9436597972522343,"ndcg10":0.9566058632181432,"correct":1079,"index_bytes":184320,"temporary_peak_bytes":370352,"p50_us":11.584,"p95_us":14.958,"batch_us_per_query":5.008193277310925,"ref":"e5","ndcg10_minus_ref":{"delta":0.0,"ci95":[0.0,0.0],"wins":0,"losses":0},"changed_top1":0,"changed_top10":24,"gained_top1":0,"lost_top1":0,"single_vs_batch_changed_top1":0},"int8":{"hit1":0.907563025210084,"hit5":0.9890756302521009,"hit10":0.9949579831932773,"mrr10":0.9441219821261837,"ndcg10":0.9569528329637461,"correct":1080,"index_bytes":93120,"temporary_peak_bytes":370352,"p50_us":30.666,"p95_us":34.792,"batch_us_per_query":5.277065546218488,"ref":"e5","ndcg10_minus_ref":{"delta":0.000346969745602852,"ci95":[0.0,0.0010097093522808578],"wins":2,"losses":0},"changed_top1":1,"changed_top10":485,"gained_top1":1,"lost_top1":0,"single_vs_batch_changed_top1":0},"binary":{"hit1":0.5025210084033613,"hit5":0.7605042016806722,"hit10":0.83109243697479,"mrr10":0.6124179671868747,"ndcg10":0.6652951957434988,"correct":598,"index_bytes":11520,"temporary_peak_bytes":57996,"p50_us":15.583,"p95_us":19.542,"batch_us_per_query":10.783647899159662,"ref":"e5","ndcg10_minus_ref":{"delta":-0.29131066747464424,"ci95":[-0.3191715211521708,-0.2659038160454176],"wins":16,"losses":562},"changed_top1":575,"changed_top10":1190,"gained_top1":8,"lost_top1":489,"single_vs_batch_changed_top1":0},"pca64":{"hit1":0.8243697478991596,"hit5":0.9722689075630252,"hit10":0.9831932773109243,"mrr10":0.88812424969988,"ndcg10":0.9119431272628611,"correct":981,"index_bytes":161280,"temporary_peak_bytes":9624,"p50_us":13.416,"p95_us":15.209,"batch_us_per_query":5.078536134453781,"ref":"e5","ndcg10_minus_ref":{"delta":-0.04466273595528198,"ci95":[-0.0558175677817432,-0.0347100647320583],"wins":24,"losses":143},"changed_top1":151,"changed_top10":1190,"gained_top1":10,"lost_top1":108,"single_vs_batch_changed_top1":0},"sparse64":{"hit1":0.8151260504201681,"hit5":0.9663865546218487,"hit10":0.9873949579831933,"mrr10":0.8808970254768576,"ndcg10":0.9072497274711449,"correct":970,"index_bytes":123844,"temporary_peak_bytes":9779,"p50_us":14.25,"p95_us":17.958,"batch_us_per_query":6.0183478991596635,"ref":"e5","ndcg10_minus_ref":{"delta":-0.04935613574699824,"ci95":[-0.060717049780814686,-0.038955624011553565],"wins":23,"losses":163},"changed_top1":171,"changed_top10":1190,"gained_top1":14,"lost_top1":123,"single_vs_batch_changed_top1":0},"sparse64_both":{"hit1":0.7243697478991596,"hit5":0.9193277310924369,"hit10":0.9529411764705882,"mrr10":0.8080722288915566,"ndcg10":0.8437120272803029,"correct":862,"index_bytes":123844,"temporary_peak_bytes":130010,"p50_us":81.917,"p95_us":93.23519999999996,"batch_us_per_query":22.42230420168067,"ref":"e5","ndcg10_minus_ref":{"delta":-0.11289383593784022,"ci95":[-0.12937327090055006,-0.09692041922855331],"wins":26,"losses":290},"changed_top1":290,"changed_top10":1190,"gained_top1":17,"lost_top1":234,"single_vs_batch_changed_top1":0},"ppr":{"hit1":0.8504201680672269,"hit5":0.9680672268907563,"hit10":0.9857142857142858,"mrr10":0.9041343203948244,"ndcg10":0.9244210297626787,"correct":1012,"index_bytes":384964,"temporary_peak_bytes":9779,"p50_us":79.917,"p95_us":87.52309999999999,"batch_us_per_query":12.314810924369747,"ref":"e5","ndcg10_minus_ref":{"delta":-0.032184833455464364,"ci95":[-0.04261021015748076,-0.021991163194534744],"wins":32,"losses":117},"changed_top1":133,"changed_top10":1190,"gained_top1":21,"lost_top1":88,"single_vs_batch_changed_top1":0},"blend_e5":{"hit1":0.9394957983193277,"hit5":0.992436974789916,"hit10":0.9966386554621849,"mrr10":0.9634453781512605,"ndcg10":0.9718055577223323,"correct":1118,"index_bytes":550728,"temporary_peak_bytes":12139,"p50_us":41.958,"p95_us":51.39809999999999,"batch_us_per_query":15.216911764705882,"ref":"blend_e5","ndcg10_minus_ref":{"delta":0.0,"ci95":[0.0,0.0],"wins":0,"losses":0},"changed_top1":0,"changed_top10":0,"gained_top1":0,"lost_top1":0,"single_vs_batch_changed_top1":0},"blend_fp16":{"hit1":0.9394957983193277,"hit5":0.992436974789916,"hit10":0.9966386554621849,"mrr10":0.9634453781512605,"ndcg10":0.9718055577223323,"correct":1118,"index_bytes":366408,"temporary_peak_bytes":370405,"p50_us":47.209,"p95_us":56.917,"batch_us_per_query":15.23392857142857,"ref":"blend_e5","ndcg10_minus_ref":{"delta":0.0,"ci95":[0.0,0.0],"wins":0,"losses":0},"changed_top1":0,"changed_top10":10,"gained_top1":0,"lost_top1":0,"single_vs_batch_changed_top1":0},"blend_int8":{"hit1":0.9394957983193277,"hit5":0.992436974789916,"hit10":0.9966386554621849,"mrr10":0.9635854341736694,"ndcg10":0.9719155827253336,"correct":1118,"index_bytes":275208,"temporary_peak_bytes":370405,"p50_us":66.667,"p95_us":76.667,"batch_us_per_query":15.575244537815125,"ref":"blend_e5","ndcg10_minus_ref":{"delta":0.00011002500300122482,"ci95":[0.0,0.0003418680445392574],"wins":1,"losses":0},"changed_top1":0,"changed_top10":297,"gained_top1":0,"lost_top1":0,"single_vs_batch_changed_top1":0},"blend_binary":{"hit1":0.9176470588235294,"hit5":0.9873949579831933,"hit10":0.992436974789916,"mrr10":0.9479921968787515,"ndcg10":0.9591579233747839,"correct":1092,"index_bytes":193608,"temporary_peak_bytes":58051,"p50_us":49.7705,"p95_us":58.875,"batch_us_per_query":21.125490756302522,"ref":"blend_e5","ndcg10_minus_ref":{"delta":-0.012647634347548377,"ci95":[-0.017426197226323565,-0.008125525018153045],"wins":19,"losses":58},"changed_top1":59,"changed_top10":1190,"gained_top1":10,"lost_top1":36,"single_vs_batch_changed_top1":0},"blend_pca64":{"hit1":0.9336134453781513,"hit5":0.9941176470588236,"hit10":0.9966386554621849,"mrr10":0.9602194211017739,"ndcg10":0.9694303186419369,"correct":1111,"index_bytes":343368,"temporary_peak_bytes":12110,"p50_us":49.0,"p95_us":56.916,"batch_us_per_query":15.46782268907563,"ref":"blend_e5","ndcg10_minus_ref":{"delta":-0.002375239080395494,"ci95":[-0.005119148398546816,0.00018071330241506363],"wins":13,"losses":19},"changed_top1":23,"changed_top10":1184,"gained_top1":4,"lost_top1":11,"single_vs_batch_changed_top1":0},"blend_sparse64":{"hit1":0.9294117647058824,"hit5":0.992436974789916,"hit10":0.9957983193277311,"mrr10":0.9585724289715887,"ndcg10":0.9680414560496203,"correct":1106,"index_bytes":305932,"temporary_peak_bytes":12284,"p50_us":48.333,"p95_us":56.879199999999976,"batch_us_per_query":16.70444705882353,"ref":"blend_e5","ndcg10_minus_ref":{"delta":-0.0037641016727118994,"ci95":[-0.007849199892999044,-0.00043084177810435363],"wins":14,"losses":24},"changed_top1":31,"changed_top10":1189,"gained_top1":6,"lost_top1":18,"single_vs_batch_changed_top1":0},"blend_sparse64_both":{"hit1":0.9235294117647059,"hit5":0.9907563025210084,"hit10":0.9957983193277311,"mrr10":0.9548409363745497,"ndcg10":0.9652212342788646,"correct":1099,"index_bytes":305932,"temporary_peak_bytes":130072,"p50_us":115.792,"p95_us":131.27309999999997,"batch_us_per_query":32.64275210084033,"ref":"blend_e5","ndcg10_minus_ref":{"delta":-0.006584323443467715,"ci95":[-0.010802530929274011,-0.002495851481690541],"wins":15,"losses":43},"changed_top1":50,"changed_top10":1190,"gained_top1":10,"lost_top1":29,"single_vs_batch_changed_top1":0},"blend_ppr":{"hit1":0.938655462184874,"hit5":0.992436974789916,"hit10":0.9974789915966387,"mrr10":0.9635524209683873,"ndcg10":0.9721056738932238,"correct":1117,"index_bytes":567052,"temporary_peak_bytes":12108,"p50_us":112.417,"p95_us":124.58355,"batch_us_per_query":23.250770588235294,"ref":"blend_e5","ndcg10_minus_ref":{"delta":0.0003001161708914024,"ci95":[-0.0007429601630689964,0.0013745904102976214],"wins":9,"losses":7},"changed_top1":2,"changed_top10":1190,"gained_top1":0,"lost_top1":1,"single_vs_batch_changed_top1":0}},"docs":{"methods":{"bge":{"calls":0,"input_tokens":0,"correct":1163,"metrics":{"hit1":0.9773109243697479,"hit5":1.0,"hit10":1.0,"mrr10":0.9882352941176471,"ndcg10":0.9912960622569034}},"forward":{"calls":93,"input_tokens":137800,"correct":1174,"metrics":{"hit1":0.9865546218487395,"hit5":1.0,"hit10":1.0,"mrr10":0.9926470588235294,"ndcg10":0.9945393559671687}},"linear":{"calls":61,"input_tokens":91174,"correct":1175,"metrics":{"hit1":0.9873949579831933,"hit5":1.0,"hit10":1.0,"mrr10":0.9932773109243698,"ndcg10":0.9950177790276113}},"gdn_challenge":{"calls":63,"input_tokens":94348,"correct":1174,"metrics":{"hit1":0.9865546218487395,"hit5":1.0,"hit10":1.0,"mrr10":0.9928571428571429,"ndcg10":0.9947076359633855}},"linear_gap_63":{"calls":63,"input_tokens":93664,"correct":1174,"metrics":{"hit1":0.9865546218487395,"hit5":1.0,"hit10":1.0,"mrr10":0.9928571428571429,"ndcg10":0.9947076359633855}},"gdn_confidence":{"calls":61,"input_tokens":91174,"correct":1175,"metrics":{"hit1":0.9873949579831933,"hit5":1.0,"hit10":1.0,"mrr10":0.9932773109243698,"ndcg10":0.9950177790276113}},"gdn_tail":{"calls":61,"input_tokens":91174,"correct":1175,"metrics":{"hit1":0.9873949579831933,"hit5":1.0,"hit10":1.0,"mrr10":0.9934873949579832,"ndcg10":0.9951795740403981}},"gdn_risk":{"calls":61,"input_tokens":91012,"correct":1172,"metrics":{"hit1":0.984873949579832,"hit5":1.0,"hit10":1.0,"mrr10":0.9918067226890757,"ndcg10":0.9939190698387175}},"gdn_margin":{"calls":69,"input_tokens":102624,"correct":1172,"metrics":{"hit1":0.984873949579832,"hit5":1.0,"hit10":1.0,"mrr10":0.9918067226890757,"ndcg10":0.9939190698387175}},"mha_challenge":{"calls":62,"input_tokens":92529,"correct":1175,"metrics":{"hit1":0.9873949579831933,"hit5":1.0,"hit10":1.0,"mrr10":0.9932773109243698,"ndcg10":0.9950177790276113}},"linear_gap_62":{"calls":62,"input_tokens":92502,"correct":1175,"metrics":{"hit1":0.9873949579831933,"hit5":1.0,"hit10":1.0,"mrr10":0.9932773109243698,"ndcg10":0.9950177790276113}},"mha_confidence":{"calls":61,"input_tokens":91174,"correct":1175,"metrics":{"hit1":0.9873949579831933,"hit5":1.0,"hit10":1.0,"mrr10":0.9932773109243698,"ndcg10":0.9950177790276113}},"mha_tail":{"calls":61,"input_tokens":91174,"correct":1175,"metrics":{"hit1":0.9873949579831933,"hit5":1.0,"hit10":1.0,"mrr10":0.9934873949579832,"ndcg10":0.9951795740403981}},"mha_risk":{"calls":61,"input_tokens":90147,"correct":1172,"metrics":{"hit1":0.984873949579832,"hit5":1.0,"hit10":1.0,"mrr10":0.9920168067226891,"ndcg10":0.9940873498349344}},"mha_margin":{"calls":68,"input_tokens":101382,"correct":1173,"metrics":{"hit1":0.9857142857142858,"hit5":1.0,"hit10":1.0,"mrr10":0.992436974789916,"ndcg10":0.99439749289916}},"gap_61":{"calls":61,"input_tokens":89762,"correct":1173,"metrics":{"hit1":0.9857142857142858,"hit5":1.0,"hit10":1.0,"mrr10":0.9923669467787114,"ndcg10":0.9943392379059444}},"gap_62":{"calls":62,"input_tokens":91101,"correct":1173,"metrics":{"hit1":0.9857142857142858,"hit5":1.0,"hit10":1.0,"mrr10":0.9923669467787114,"ndcg10":0.9943392379059444}},"gap_63":{"calls":63,"input_tokens":92325,"correct":1174,"metrics":{"hit1":0.9865546218487395,"hit5":1.0,"hit10":1.0,"mrr10":0.9927871148459383,"ndcg10":0.9946493809701701}},"gap_68":{"calls":68,"input_tokens":99586,"correct":1173,"metrics":{"hit1":0.9857142857142858,"hit5":1.0,"hit10":1.0,"mrr10":0.9923669467787114,"ndcg10":0.9943392379059444}},"gap_69":{"calls":69,"input_tokens":100967,"correct":1172,"metrics":{"hit1":0.984873949579832,"hit5":1.0,"hit10":1.0,"mrr10":0.9918067226890757,"ndcg10":0.9939190698387175}},"bge_risk":{"calls":61,"input_tokens":89322,"correct":1174,"metrics":{"hit1":0.9865546218487395,"hit5":1.0,"hit10":1.0,"mrr10":0.9927871148459383,"ndcg10":0.99464938097017}},"bge_tail":{"calls":61,"input_tokens":91174,"correct":1175,"metrics":{"hit1":0.9873949579831933,"hit5":1.0,"hit10":1.0,"mrr10":0.9935574229691876,"ndcg10":0.9952378290336138}}},"comparisons":{"gdn_challenge":{"linear":{"changed_lists":1,"changed_first":1,"gain_first":0,"loss_first":1,"paragraph":{"delta":-0.00031014306422566594,"ci95":[-0.0009553155645259943,0.0],"wins":0,"losses":1},"article":{"delta":-0.00031014306422566594,"ci95":[-0.0009661735725938907,0.0],"wins":0,"losses":1}},"forward":{"changed_lists":12,"changed_first":6,"gain_first":3,"loss_first":3,"paragraph":{"delta":0.00016827999621686087,"ci95":[-0.0015226930635365513,0.001871733200147387],"wins":3,"losses":3},"article":{"delta":0.00016827999621686087,"ci95":[-0.0010788207831240208,0.001459808672170723],"wins":3,"losses":3}},"bge":{"changed_lists":32,"changed_first":18,"gain_first":14,"loss_first":3,"paragraph":{"delta":0.0034115737064823255,"ci95":[0.0009526492991609275,0.006133180594902984],"wins":14,"losses":3},"article":{"delta":0.0034115737064823255,"ci95":[0.00116729249727743,0.0055571732479780325],"wins":14,"losses":3}},"gap_63":{"changed_lists":16,"changed_first":10,"gain_first":5,"loss_first":5,"paragraph":{"delta":5.825499321563604e-05,"ci95":[-0.0021310643389893936,0.0021516374872905942],"wins":5,"losses":5},"article":{"delta":5.825499321563604e-05,"ci95":[-0.0014869212317867068,0.0016493070241628343],"wins":5,"losses":5}},"linear_gap_63":{"changed_lists":2,"changed_first":2,"gain_first":1,"loss_first":1,"paragraph":{"delta":0.0,"ci95":[-0.0009203938219411304,0.00091660318174266],"wins":1,"losses":1},"article":{"delta":0.0,"ci95":[-0.0009031267009976867,0.0009712588083689999],"wins":1,"losses":1}},"mha_challenge":{"changed_lists":1,"changed_first":1,"gain_first":0,"loss_first":1,"paragraph":{"delta":-0.00031014306422566594,"ci95":[-0.0009553155645259943,0.0],"wins":0,"losses":1},"article":{"delta":-0.00031014306422566594,"ci95":[-0.0009661735725938907,0.0],"wins":0,"losses":1}}},"gdn_confidence":{"linear":{"changed_lists":27,"changed_first":0,"gain_first":0,"loss_first":0,"paragraph":{"delta":0.0,"ci95":[0.0,0.0],"wins":0,"losses":0},"article":{"delta":0.0,"ci95":[0.0,0.0],"wins":0,"losses":0}},"forward":{"changed_lists":40,"changed_first":7,"gain_first":4,"loss_first":3,"paragraph":{"delta":0.0004784230604425268,"ci95":[-0.0012489686850373687,0.002331591473447555],"wins":4,"losses":3},"article":{"delta":0.0004784230604425268,"ci95":[-0.0008495892319838769,0.0019124883853920737],"wins":4,"losses":3}},"bge":{"changed_lists":53,"changed_first":17,"gain_first":14,"loss_first":2,"paragraph":{"delta":0.0037217167707079913,"ci95":[0.0011305422705795525,0.006568545231591458],"wins":14,"losses":2},"article":{"delta":0.0037217167707079913,"ci95":[0.0013665734420384105,0.005976713396260246],"wins":14,"losses":2}},"gap_61":{"changed_lists":38,"changed_first":8,"gain_first":5,"loss_first":3,"paragraph":{"delta":0.0006785411216669679,"ci95":[-0.0012627864943854793,0.002662698587648309],"wins":5,"losses":3},"article":{"delta":0.0006785411216669679,"ci95":[-0.0004467945083529837,0.0020515748596911933],"wins":5,"losses":3}},"mha_confidence":{"changed_lists":19,"changed_first":0,"gain_first":0,"loss_first":0,"paragraph":{"delta":0.0,"ci95":[0.0,0.0],"wins":0,"losses":0},"article":{"delta":0.0,"ci95":[0.0,0.0],"wins":0,"losses":0}}},"gdn_tail":{"linear":{"changed_lists":67,"changed_first":0,"gain_first":0,"loss_first":0,"paragraph":{"delta":0.00016179501278681355,"ci95":[-0.00011660797632734558,0.000506896994921237],"wins":2,"losses":1},"article":{"delta":0.00016179501278681355,"ci95":[-0.0001153603044633316,0.0005591875833332313],"wins":2,"losses":1}},"forward":{"changed_lists":73,"changed_first":7,"gain_first":4,"loss_first":3,"paragraph":{"delta":0.0006402180732293404,"ci95":[-0.0011447773662347695,0.0025125133665482692],"wins":6,"losses":4},"article":{"delta":0.0006402180732293404,"ci95":[-0.0007534492734021095,0.002204780633984173],"wins":6,"losses":4}},"bge":{"changed_lists":68,"changed_first":17,"gain_first":14,"loss_first":2,"paragraph":{"delta":0.003883511783494805,"ci95":[0.001442559369226746,0.006649292961925566],"wins":14,"losses":3},"article":{"delta":0.003883511783494805,"ci95":[0.0016758789016772702,0.006028848879771442],"wins":14,"losses":3}},"gap_61":{"changed_lists":71,"changed_first":8,"gain_first":5,"loss_first":3,"paragraph":{"delta":0.0008403361344537816,"ci95":[-0.0010311479178626603,0.0027484102937445003],"wins":6,"losses":4},"article":{"delta":0.0008403361344537816,"ci95":[-0.0002819798296500637,0.0021442374736248765],"wins":6,"losses":4}},"bge_tail":{"changed_lists":63,"changed_first":0,"gain_first":0,"loss_first":0,"paragraph":{"delta":-5.825499321563609e-05,"ci95":[-0.00017852682317048843,0.0],"wins":0,"losses":1},"article":{"delta":-5.825499321563609e-05,"ci95":[-0.00018211061802085886,0.0],"wins":0,"losses":1}},"mha_tail":{"changed_lists":39,"changed_first":0,"gain_first":0,"loss_first":0,"paragraph":{"delta":0.0,"ci95":[0.0,0.0],"wins":0,"losses":0},"article":{"delta":0.0,"ci95":[0.0,0.0],"wins":0,"losses":0}}},"gdn_risk":{"linear":{"changed_lists":8,"changed_first":5,"gain_first":1,"loss_first":4,"paragraph":{"delta":-0.0010987091888938587,"ci95":[-0.002732926614027805,0.0003151887550413051],"wins":1,"losses":4},"article":{"delta":-0.0010987091888938587,"ci95":[-0.002107509631925674,-0.00017721130003084704],"wins":1,"losses":4}},"forward":{"changed_lists":11,"changed_first":6,"gain_first":2,"loss_first":4,"paragraph":{"delta":-0.0006202861284513319,"ci95":[-0.002160155328548357,0.0006503583839609162],"wins":2,"losses":4},"article":{"delta":-0.0006202861284513319,"ci95":[-0.002016823264084721,0.0009182964649552979],"wins":2,"losses":4}},"bge":{"changed_lists":33,"changed_first":18,"gain_first":13,"loss_first":4,"paragraph":{"delta":0.002623007581814133,"ci95":[1.1722388457364485e-05,0.005377196478221376],"wins":13,"losses":4},"article":{"delta":0.002623007581814133,"ci95":[0.00047987117998126865,0.004704039173378696],"wins":13,"losses":4}},"gap_61":{"changed_lists":9,"changed_first":7,"gain_first":3,"loss_first":4,"paragraph":{"delta":-0.0004201680672268908,"ci95":[-0.0022708374539053724,0.0012489951238325641],"wins":3,"losses":4},"article":{"delta":-0.0004201680672268908,"ci95":[-0.0016950946687801117,0.0009885810172193103],"wins":3,"losses":4}},"bge_risk":{"changed_lists":12,"changed_first":8,"gain_first":3,"loss_first":5,"paragraph":{"delta":-0.0007303111314525567,"ci95":[-0.002729118724557167,0.0009687520403302031],"wins":3,"losses":5},"article":{"delta":-0.0007303111314525567,"ci95":[-0.002153245475855457,0.00080105239007611],"wins":3,"losses":5}},"mha_risk":{"changed_lists":4,"changed_first":4,"gain_first":2,"loss_first":2,"paragraph":{"delta":-0.00016827999621686087,"ci95":[-0.0016194682951440472,0.0012272685883081152],"wins":2,"losses":2},"article":{"delta":-0.00016827999621686087,"ci95":[-0.0009280894713207271,0.0003947861589740054],"wins":2,"losses":2}}},"gdn_margin":{"linear":{"changed_lists":9,"changed_first":5,"gain_first":1,"loss_first":4,"paragraph":{"delta":-0.0010987091888938587,"ci95":[-0.002720743978449394,0.00030992846054340474],"wins":1,"losses":4},"article":{"delta":-0.0010987091888938587,"ci95":[-0.0021219284052554394,-0.00017488219454537656],"wins":1,"losses":4}},"forward":{"changed_lists":8,"changed_first":4,"gain_first":1,"loss_first":3,"paragraph":{"delta":-0.0006202861284513319,"ci95":[-0.0018734926857488464,0.0006060391264147846],"wins":1,"losses":3},"article":{"delta":-0.0006202861284513319,"ci95":[-0.0017702986663539824,0.0006178342560346625],"wins":1,"losses":3}},"bge":{"changed_lists":36,"changed_first":20,"gain_first":14,"loss_first":5,"paragraph":{"delta":0.0026230075818141326,"ci95":[-7.976442191457963e-05,0.005563954196985834],"wins":14,"losses":5},"article":{"delta":0.0026230075818141326,"ci95":[0.00022427256055425343,0.0049129858701737715],"wins":14,"losses":5}},"gap_69":{"changed_lists":10,"changed_first":6,"gain_first":3,"loss_first":3,"paragraph":{"delta":0.0,"ci95":[-0.0015289376990333535,0.0015200586755706033],"wins":3,"losses":3},"article":{"delta":0.0,"ci95":[-0.0014152555078508378,0.0015772570055169032],"wins":3,"losses":3}},"mha_margin":{"changed_lists":6,"changed_first":5,"gain_first":2,"loss_first":3,"paragraph":{"delta":-0.0004784230604425268,"ci95":[-0.0021142296620202056,0.0009503954843653454],"wins":2,"losses":3},"article":{"delta":-0.0004784230604425268,"ci95":[-0.0013600013597917467,0.0002946260678748495],"wins":2,"losses":3}}},"bge_tail":{"linear":{"changed_lists":26,"changed_first":0,"gain_first":0,"loss_first":0,"paragraph":{"delta":0.00022005000600244963,"ci95":[0.0,0.0005604989657861827],"wins":2,"losses":0},"article":{"delta":0.00022005000600244963,"ci95":[0.0,0.0005727711770411811],"wins":2,"losses":0}},"forward":{"changed_lists":39,"changed_first":7,"gain_first":4,"loss_first":3,"paragraph":{"delta":0.0006984730664449764,"ci95":[-0.0010967721441517224,0.002568937612621904],"wins":6,"losses":3},"article":{"delta":0.0006984730664449764,"ci95":[-0.0007272541225010209,0.002312532260935072],"wins":6,"losses":3}},"bge":{"changed_lists":17,"changed_first":17,"gain_first":14,"loss_first":2,"paragraph":{"delta":0.003941766776710441,"ci95":[0.0015299921353826075,0.006707839840675296],"wins":14,"losses":2},"article":{"delta":0.003941766776710441,"ci95":[0.001714687898730898,0.006097306605912351],"wins":14,"losses":2}},"gap_61":{"changed_lists":34,"changed_first":8,"gain_first":5,"loss_first":3,"paragraph":{"delta":0.0008985911276694176,"ci95":[-0.0009471434895514349,0.0028097997948102692],"wins":6,"losses":3},"article":{"delta":0.0008985911276694176,"ci95":[-0.00025883189948812575,0.0022353372426719277],"wins":6,"losses":3}},"gdn_tail":{"changed_lists":63,"changed_first":0,"gain_first":0,"loss_first":0,"paragraph":{"delta":5.825499321563609e-05,"ci95":[0.0,0.00017852682317048835],"wins":1,"losses":0},"article":{"delta":5.825499321563609e-05,"ci95":[0.0,0.00018211061802085886],"wins":1,"losses":0}}}}},"reading":{"methods":{"bge":{"calls":0,"input_tokens":0,"correct":1163,"metrics":{"hit1":0.9773109243697479,"hit5":1.0,"hit10":1.0,"mrr10":0.9882352941176471,"ndcg10":0.9912960622569034}},"forward":{"calls":93,"input_tokens":137800,"correct":1174,"metrics":{"hit1":0.9865546218487395,"hit5":1.0,"hit10":1.0,"mrr10":0.9926470588235294,"ndcg10":0.9945393559671687}},"linear":{"calls":61,"input_tokens":91174,"correct":1175,"metrics":{"hit1":0.9873949579831933,"hit5":1.0,"hit10":1.0,"mrr10":0.9932773109243698,"ndcg10":0.9950177790276113}},"gap_61":{"calls":61,"input_tokens":89762,"correct":1173,"metrics":{"hit1":0.9857142857142858,"hit5":1.0,"hit10":1.0,"mrr10":0.9923669467787114,"ndcg10":0.9943392379059444}},"gated_deltanet_reader":{"calls":61,"input_tokens":88266,"correct":1173,"metrics":{"hit1":0.9857142857142858,"hit5":1.0,"hit10":1.0,"mrr10":0.9923669467787114,"ndcg10":0.9943392379059444}},"gated_deltanet_tail":{"calls":61,"input_tokens":91174,"correct":1175,"metrics":{"hit1":0.9873949579831933,"hit5":1.0,"hit10":1.0,"mrr10":0.9934873949579832,"ndcg10":0.9951795740403981}},"gated_deltanet_all":{"calls":93,"input_tokens":137800,"correct":1174,"metrics":{"hit1":0.9865546218487395,"hit5":1.0,"hit10":1.0,"mrr10":0.9930672268907563,"ndcg10":0.9948694309761723}},"matched_reader":{"calls":61,"input_tokens":90127,"correct":1172,"metrics":{"hit1":0.984873949579832,"hit5":1.0,"hit10":1.0,"mrr10":0.9918067226890757,"ndcg10":0.9939190698387175}},"matched_tail":{"calls":61,"input_tokens":91174,"correct":1175,"metrics":{"hit1":0.9873949579831933,"hit5":1.0,"hit10":1.0,"mrr10":0.9935574229691876,"ndcg10":0.9952378290336138}},"matched_all":{"calls":93,"input_tokens":137800,"correct":1174,"metrics":{"hit1":0.9865546218487395,"hit5":1.0,"hit10":1.0,"mrr10":0.9931372549019607,"ndcg10":0.9949276859693882}},"document_reader":{"calls":61,"input_tokens":89945,"correct":1172,"metrics":{"hit1":0.984873949579832,"hit5":1.0,"hit10":1.0,"mrr10":0.9919467787114845,"ndcg10":0.9940290948417185}},"document_tail":{"calls":61,"input_tokens":91174,"correct":1175,"metrics":{"hit1":0.9873949579831933,"hit5":1.0,"hit10":1.0,"mrr10":0.9935574229691876,"ndcg10":0.9952378290336138}},"document_all":{"calls":93,"input_tokens":137800,"correct":1174,"metrics":{"hit1":0.9865546218487395,"hit5":1.0,"hit10":1.0,"mrr10":0.9931372549019607,"ndcg10":0.9949276859693882}},"none_reader":{"calls":61,"input_tokens":89762,"correct":1173,"metrics":{"hit1":0.9857142857142858,"hit5":1.0,"hit10":1.0,"mrr10":0.9923669467787114,"ndcg10":0.9943392379059444}},"none_tail":{"calls":61,"input_tokens":91174,"correct":1175,"metrics":{"hit1":0.9873949579831933,"hit5":1.0,"hit10":1.0,"mrr10":0.9935574229691876,"ndcg10":0.9952378290336138}},"none_all":{"calls":93,"input_tokens":137800,"correct":1174,"metrics":{"hit1":0.9865546218487395,"hit5":1.0,"hit10":1.0,"mrr10":0.9931372549019607,"ndcg10":0.9949276859693882}}},"comparisons":{"gated_deltanet_reader":{"linear":{"changed_lists":12,"changed_first":6,"gain_first":2,"loss_first":4,"paragraph":{"delta":-0.0006785411216669679,"ci95":[-0.0024383302082672384,0.0010841848398953082],"wins":2,"losses":4},"article":{"delta":-0.0006785411216669679,"ci95":[-0.0019711390684882387,0.0002295303366575265],"wins":2,"losses":4}},"forward":{"changed_lists":13,"changed_first":7,"gain_first":3,"loss_first":4,"paragraph":{"delta":-0.00020011806122444112,"ci95":[-0.001907546018312271,0.001546826480433196],"wins":3,"losses":4},"article":{"delta":-0.00020011806122444112,"ci95":[-0.0018940884761819378,0.0015646040321255202],"wins":3,"losses":4}},"bge":{"changed_lists":31,"changed_first":17,"gain_first":13,"loss_first":3,"paragraph":{"delta":0.0030431756490410236,"ci95":[0.00043773440913398733,0.00590719836968219],"wins":13,"losses":3},"article":{"delta":0.0030431756490410236,"ci95":[0.0008078177595881696,0.005230204326356187],"wins":13,"losses":3}},"gap_61":{"changed_lists":7,"changed_first":4,"gain_first":2,"loss_first":2,"paragraph":{"delta":0.0,"ci95":[-0.0012555019153972875,0.001236520136465544],"wins":2,"losses":2},"article":{"delta":0.0,"ci95":[-0.0012180536185760478,0.0012344781998691338],"wins":2,"losses":2}},"none_reader":{"changed_lists":7,"changed_first":4,"gain_first":2,"loss_first":2,"paragraph":{"delta":0.0,"ci95":[-0.0012555019153972875,0.001236520136465544],"wins":2,"losses":2},"article":{"delta":0.0,"ci95":[-0.0012180536185760478,0.0012344781998691338],"wins":2,"losses":2}},"matched_reader":{"changed_lists":10,"changed_first":6,"gain_first":3,"loss_first":2,"paragraph":{"delta":0.0004201680672268908,"ci95":[-0.0011659151041013922,0.0019759897198531537],"wins":3,"losses":2},"article":{"delta":0.0004201680672268908,"ci95":[-0.0006638253079396,0.0016709822031697656],"wins":3,"losses":2}},"document_reader":{"changed_lists":9,"changed_first":5,"gain_first":3,"loss_first":2,"paragraph":{"delta":0.00031014306422566594,"ci95":[-0.0009487870426696443,0.0017902272686036334],"wins":3,"losses":2},"article":{"delta":0.00031014306422566594,"ci95":[-0.0010006504388923542,0.0015895871891741847],"wins":3,"losses":2}}},"gated_deltanet_tail":{"linear":{"changed_lists":59,"changed_first":0,"gain_first":0,"loss_first":0,"paragraph":{"delta":0.00016179501278681355,"ci95":[-0.00011660797632734558,0.000506896994921237],"wins":2,"losses":1},"article":{"delta":0.00016179501278681355,"ci95":[-0.0001153603044633316,0.0005591875833332313],"wins":2,"losses":1}},"forward":{"changed_lists":63,"changed_first":7,"gain_first":4,"loss_first":3,"paragraph":{"delta":0.0006402180732293404,"ci95":[-0.0011447773662347695,0.0025125133665482692],"wins":6,"losses":4},"article":{"delta":0.0006402180732293404,"ci95":[-0.0007534492734021095,0.002204780633984173],"wins":6,"losses":4}},"bge":{"changed_lists":61,"changed_first":17,"gain_first":14,"loss_first":2,"paragraph":{"delta":0.003883511783494805,"ci95":[0.001442559369226746,0.006649292961925566],"wins":14,"losses":3},"article":{"delta":0.003883511783494805,"ci95":[0.0016758789016772702,0.006028848879771442],"wins":14,"losses":3}},"gap_61":{"changed_lists":66,"changed_first":8,"gain_first":5,"loss_first":3,"paragraph":{"delta":0.0008403361344537816,"ci95":[-0.0010311479178626603,0.0027484102937445003],"wins":6,"losses":4},"article":{"delta":0.0008403361344537816,"ci95":[-0.0002819798296500637,0.0021442374736248765],"wins":6,"losses":4}},"none_tail":{"changed_lists":50,"changed_first":0,"gain_first":0,"loss_first":0,"paragraph":{"delta":-5.825499321563609e-05,"ci95":[-0.00017852682317048843,0.0],"wins":0,"losses":1},"article":{"delta":-5.825499321563609e-05,"ci95":[-0.00018211061802085886,0.0],"wins":0,"losses":1}},"matched_tail":{"changed_lists":35,"changed_first":0,"gain_first":0,"loss_first":0,"paragraph":{"delta":-5.825499321563609e-05,"ci95":[-0.00017852682317048843,0.0],"wins":0,"losses":1},"article":{"delta":-5.825499321563609e-05,"ci95":[-0.00018211061802085886,0.0],"wins":0,"losses":1}},"document_tail":{"changed_lists":53,"changed_first":0,"gain_first":0,"loss_first":0,"paragraph":{"delta":-5.825499321563609e-05,"ci95":[-0.00017852682317048843,0.0],"wins":0,"losses":1},"article":{"delta":-5.825499321563609e-05,"ci95":[-0.00018211061802085886,0.0],"wins":0,"losses":1}}},"gated_deltanet_all":{"linear":{"changed_lists":62,"changed_first":7,"gain_first":3,"loss_first":4,"paragraph":{"delta":-0.0001483480514388524,"ci95":[-0.0017748465087015415,0.0014714713577643028],"wins":5,"losses":5},"article":{"delta":-0.0001483480514388524,"ci95":[-0.0014347301287146485,0.001157408205560785],"wins":5,"losses":5}},"forward":{"changed_lists":60,"changed_first":0,"gain_first":0,"loss_first":0,"paragraph":{"delta":0.0003300750090036744,"ci95":[-5.9304030866248874e-05,0.0008572617818874905],"wins":3,"losses":1},"article":{"delta":0.0003300750090036744,"ci95":[0.0,0.0007084306713323779],"wins":3,"losses":1}},"bge":{"changed_lists":64,"changed_first":24,"gain_first":17,"loss_first":6,"paragraph":{"delta":0.0035733687192691394,"ci95":[0.0009559548998878027,0.006668898380728452],"wins":17,"losses":7},"article":{"delta":0.0035733687192691394,"ci95":[0.0011184904818464859,0.006000077285724654],"wins":17,"losses":7}},"gap_61":{"changed_lists":64,"changed_first":5,"gain_first":3,"loss_first":2,"paragraph":{"delta":0.0005301930702281156,"ci95":[-0.0008758261711908229,0.0020223398978264895],"wins":5,"losses":3},"article":{"delta":0.0005301930702281156,"ci95":[-0.0008602133138065235,0.0019383777650132674],"wins":5,"losses":3}},"none_all":{"changed_lists":50,"changed_first":0,"gain_first":0,"loss_first":0,"paragraph":{"delta":-5.825499321563609e-05,"ci95":[-0.00017852682317048843,0.0],"wins":0,"losses":1},"article":{"delta":-5.825499321563609e-05,"ci95":[-0.00018211061802085886,0.0],"wins":0,"losses":1}},"matched_all":{"changed_lists":35,"changed_first":0,"gain_first":0,"loss_first":0,"paragraph":{"delta":-5.825499321563609e-05,"ci95":[-0.00017852682317048843,0.0],"wins":0,"losses":1},"article":{"delta":-5.825499321563609e-05,"ci95":[-0.00018211061802085886,0.0],"wins":0,"losses":1}},"document_all":{"changed_lists":53,"changed_first":0,"gain_first":0,"loss_first":0,"paragraph":{"delta":-5.825499321563609e-05,"ci95":[-0.00017852682317048843,0.0],"wins":0,"losses":1},"article":{"delta":-5.825499321563609e-05,"ci95":[-0.00018211061802085886,0.0],"wins":0,"losses":1}}},"document_tail":{"none_tail":{"changed_lists":27,"changed_first":0,"gain_first":0,"loss_first":0,"paragraph":{"delta":0.0,"ci95":[0.0,0.0],"wins":0,"losses":0},"article":{"delta":0.0,"ci95":[0.0,0.0],"wins":0,"losses":0}},"linear":{"changed_lists":42,"changed_first":0,"gain_first":0,"loss_first":0,"paragraph":{"delta":0.00022005000600244963,"ci95":[0.0,0.0005604989657861827],"wins":2,"losses":0},"article":{"delta":0.00022005000600244963,"ci95":[0.0,0.0005727711770411811],"wins":2,"losses":0}}}}},"cuda":{"bench":{"gpu":"Tesla T4","n":30,"rows":[{"dtype":"fp32","batch":1,"length":32,"prepare":{"median":{"torch":142.81919598579407,"v1":116.47199988365173,"v2":95.9496021270752},"ratios":{"torch":[1.5025798790366727,1.4254643055379956,1.5434275451690356],"v1":[1.2053647125338738,1.1675840428945583,1.2537333595042088]},"error":1.1920928955078125e-07,"tol":2e-06,"inner":20},"reader":{"median":{"torch":3417.183995246887,"linear":1545.8320379257202,"mha":2019.192099571228,"v1":3449.1440057754517,"v2":3420.8641052246094},"ratios":{"torch":[0.9885858538520784,0.967821439052932,1.0100485207988252],"v1":[0.9951483280404487,0.9815413434559206,1.0313258223642778]},"error":5.960464477539063e-08,"tol":0.001,"inner":2}},{"dtype":"fp32","batch":1,"length":64,"prepare":{"median":{"torch":144.8199987411499,"v1":122.48560190200806,"v2":101.86160206794739},"ratios":{"torch":[1.442483219117102,1.3988813329392062,1.4727326196846395],"v1":[1.2015603594312214,1.185056986242177,1.2201939942408166]},"error":1.1920928955078125e-07,"tol":2e-06,"inner":20},"reader":{"median":{"torch":3465.7280445098877,"linear":1529.8799872398376,"mha":2018.4240341186523,"v1":3389.504075050354,"v2":3376.240015029907},"ratios":{"torch":[1.0280934505193842,1.0044148662736747,1.0451756572371207],"v1":[0.9902034670713484,0.9731505388691329,1.0261313910563081]},"error":1.1920928955078125e-07,"tol":0.001,"inner":2}},{"dtype":"fp32","batch":1,"length":128,"prepare":{"median":{"torch":144.8584020137787,"v1":120.72240114212036,"v2":99.68879818916321},"ratios":{"torch":[1.4624353655151454,1.423082374586885,1.5051835967160825],"v1":[1.1934110559423252,1.1647195788119606,1.2455913372897631]},"error":1.1920928955078125e-07,"tol":2e-06,"inner":20},"reader":{"median":{"torch":4675.104141235352,"linear":1952.9279470443726,"mha":2026.8559455871582,"v1":4731.600046157837,"v2":4633.431911468506},"ratios":{"torch":[1.004038065898829,0.9780037642581612,1.0268682043978201],"v1":[1.01437664272239,1.005939636279918,1.031703732180969]},"error":1.1920928955078125e-07,"tol":0.001,"inner":2}},{"dtype":"fp32","batch":1,"length":256,"prepare":{"median":{"torch":145.2664017677307,"v1":121.5008020401001,"v2":99.68799948692322},"ratios":{"torch":[1.4803049404630002,1.4383784634477648,1.5150077760070908],"v1":[1.2019326773622796,1.1651541573474398,1.2745794872471023]},"error":1.7881393432617188e-07,"tol":2e-06,"inner":20},"reader":{"median":{"torch":7217.672109603882,"linear":2860.879898071289,"mha":2041.0480499267578,"v1":7212.496042251587,"v2":7217.239856719971},"ratios":{"torch":[1.002816344531778,0.9893310661768868,1.009242418110709],"v1":[0.9984860797333628,0.9853407115941315,1.0127848544510367]},"error":1.1920928955078125e-07,"tol":0.001,"inner":2}},{"dtype":"fp32","batch":5,"length":32,"prepare":{"median":{"torch":146.38800024986267,"v1":118.80720257759094,"v2":102.89440155029297},"ratios":{"torch":[1.444370661530789,1.3816215695697163,1.48384311336398],"v1":[1.1651940696600787,1.1292955509049838,1.2090198606118834]},"error":1.1920928955078125e-07,"tol":2e-06,"inner":20},"reader":{"median":{"torch":4445.472002029419,"linear":2084.720015525818,"mha":2570.096015930176,"v1":4419.24786567688,"v2":4438.040018081665},"ratios":{"torch":[1.0181458461068629,0.9989505001807515,1.046213329030283],"v1":[1.0058794585835273,0.9825157176356545,1.0206759064251831]},"error":8.940696716308594e-08,"tol":0.001,"inner":2}},{"dtype":"fp32","batch":5,"length":64,"prepare":{"median":{"torch":198.94319772720337,"v1":173.8655984401703,"v2":155.16799688339233},"ratios":{"torch":[1.2815082482058748,1.261270877469062,1.3282385299950525],"v1":[1.1344748358211403,1.1147357909736764,1.1425448554515278]},"error":1.1920928955078125e-07,"tol":2e-06,"inner":20},"reader":{"median":{"torch":4483.63184928894,"linear":2091.1279916763306,"mha":2608.7279319763184,"v1":4563.271999359131,"v2":4553.303956985474},"ratios":{"torch":[0.9978879937359045,0.9804786819420571,1.0106396283850054],"v1":[1.01313008368387,0.9949318637949549,1.0203006170914148]},"error":8.940696716308594e-08,"tol":0.001,"inner":2}},{"dtype":"fp32","batch":5,"length":128,"prepare":{"median":{"torch":217.59920120239258,"v1":194.15279626846313,"v2":171.66800498962402},"ratios":{"torch":[1.2381607463758924,1.1896675393655523,1.2827824897821256],"v1":[1.1449884248542914,1.0714101144705488,1.1964582195670475]},"error":1.1920928955078125e-07,"tol":2e-06,"inner":20},"reader":{"median":{"torch":4965.336084365845,"linear":2257.0719718933105,"mha":2013.1760835647583,"v1":5071.712017059326,"v2":4999.983787536621},"ratios":{"torch":[0.9955570582586252,0.9840140189466006,1.0102133672685025],"v1":[1.010495159598054,0.98705019515576,1.028380505814746]},"error":1.1920928955078125e-07,"tol":0.001,"inner":2}},{"dtype":"fp32","batch":5,"length":256,"prepare":{"median":{"torch":143.57200264930725,"v1":119.19360160827637,"v2":100.41680335998535},"ratios":{"torch":[1.4172425057559195,1.359302905229045,1.459626597308213],"v1":[1.1702272688554451,1.139068645275457,1.2243609439590863]},"error":1.1920928955078125e-07,"tol":2e-06,"inner":20},"reader":{"median":{"torch":7819.015979766846,"linear":3603.592038154602,"mha":2055.7360649108887,"v1":7904.536008834839,"v2":7857.352018356323},"ratios":{"torch":[0.9944488070094671,0.9685138561289677,1.0060025907218377],"v1":[1.0036282046937681,0.9690627673826894,1.0201067625810554]},"error":1.1920928955078125e-07,"tol":0.001,"inner":2}},{"dtype":"fp16_amp","batch":1,"length":32,"prepare":{"median":{"torch":211.080002784729,"v1":124.70960021018982,"v2":98.78400266170502},"ratios":{"torch":[2.0729633921887647,2.0366192974806303,2.1452905990674083],"v1":[1.2111289645497954,1.1699742854005013,1.2444095549850838]},"error":0.0001220703125,"tol":0.001,"inner":20},"reader":{"median":{"torch":4206.511974334717,"linear":1946.22403383255,"mha":2474.9680757522583,"v1":4084.416151046753,"v2":4075.439929962158},"ratios":{"torch":[1.0370574857358439,1.0061401026441774,1.0525135584247138],"v1":[1.003124064363674,0.9774964689135204,1.0213306802959399]},"error":6.103515625e-05,"tol":0.02,"inner":2}},{"dtype":"fp16_amp","batch":1,"length":64,"prepare":{"median":{"torch":205.5400013923645,"v1":117.23679900169373,"v2":96.90319895744324},"ratios":{"torch":[2.1076254351609762,2.0564745619344276,2.1837272493702584],"v1":[1.1904485885122311,1.1582494266654235,1.250100333844487]},"error":0.0001220703125,"tol":0.001,"inner":20},"reader":{"median":{"torch":4186.199903488159,"linear":1921.0799932479858,"mha":2511.1520290374756,"v1":4085.8240127563477,"v2":4088.6402130126953},"ratios":{"torch":[1.0242823525687608,1.0097339801147664,1.0352232360355123],"v1":[0.9855077458433468,0.9685408240586664,1.0124714639521875]},"error":0.000244140625,"tol":0.02,"inner":2}},{"dtype":"fp16_amp","batch":1,"length":128,"prepare":{"median":{"torch":204.3944001197815,"v1":119.61039900779724,"v2":99.01039898395538},"ratios":{"torch":[2.056514197713099,1.961663530044599,2.1661684010993043],"v1":[1.2441894190730578,1.2125711992689054,1.2741420308680373]},"error":0.0001220703125,"tol":0.001,"inner":20},"reader":{"median":{"torch":5785.9039306640625,"linear":2438.151955604553,"mha":2531.7519903182983,"v1":5644.631862640381,"v2":5696.160078048706},"ratios":{"torch":[1.0168438027778643,1.0102172966188163,1.0276890227895397],"v1":[0.9941712462425369,0.9740063351995067,1.0431250963828844]},"error":0.000244140625,"tol":0.02,"inner":2}},{"dtype":"fp16_amp","batch":1,"length":256,"prepare":{"median":{"torch":202.60000228881836,"v1":119.34400200843811,"v2":101.32079720497131},"ratios":{"torch":[2.04789553453905,1.9382419944594114,2.1326368182983204],"v1":[1.1882410893157644,1.149333070658773,1.2460066148066553]},"error":0.0001220703125,"tol":0.001,"inner":20},"reader":{"median":{"torch":11007.19165802002,"linear":4268.527984619141,"mha":3213.711977005005,"v1":10838.287830352783,"v2":10717.27991104126},"ratios":{"torch":[1.015485215021931,0.9837781454198579,1.0272862122546491],"v1":[1.0017197379834868,0.981104808093502,1.0197005945340463]},"error":0.000244140625,"tol":0.02,"inner":2}},{"dtype":"fp16_amp","batch":5,"length":32,"prepare":{"median":{"torch":283.03840160369873,"v1":169.3127989768982,"v2":154.2623996734619},"ratios":{"torch":[1.8552043552816526,1.7962342960968587,1.9214070663143312],"v1":[1.1131143368013894,1.1007312483849856,1.1254316206166264]},"error":0.0001220703125,"tol":0.001,"inner":20},"reader":{"median":{"torch":5953.57608795166,"linear":2620.9360361099243,"mha":3211.8959426879883,"v1":5396.696090698242,"v2":5374.46403503418},"ratios":{"torch":[1.0341322089062808,1.0076119588488799,1.0718609929647656],"v1":[1.0012775858783378,0.9537149564383272,1.0352362093412746]},"error":0.000244140625,"tol":0.02,"inner":2}},{"dtype":"fp16_amp","batch":5,"length":64,"prepare":{"median":{"torch":210.2952003479004,"v1":121.64559960365295,"v2":101.92800164222717},"ratios":{"torch":[2.041061489069798,1.9897911013071472,2.082691281418331],"v1":[1.193094281480736,1.1351284561035084,1.2310903101634658]},"error":0.000244140625,"tol":0.001,"inner":20},"reader":{"median":{"torch":4461.159944534302,"linear":2123.4079599380493,"mha":2543.5919761657715,"v1":4352.10394859314,"v2":4382.0481300354},"ratios":{"torch":[0.9999941262210739,0.9792127431913102,1.0349952816944592],"v1":[0.9959759481634312,0.9810926678166133,1.0187668392248643]},"error":0.00048828125,"tol":0.02,"inner":2}},{"dtype":"fp16_amp","batch":5,"length":128,"prepare":{"median":{"torch":212.80720233917236,"v1":118.4607982635498,"v2":105.04559874534607},"ratios":{"torch":[1.9998518884762577,1.9517267230994317,2.1161709953441434],"v1":[1.1649534375433315,1.1103755701685765,1.1829223845132666]},"error":0.000244140625,"tol":0.001,"inner":20},"reader":{"median":{"torch":6306.78391456604,"linear":2872.7999925613403,"mha":2606.160044670105,"v1":6357.0239543914795,"v2":6301.239967346191},"ratios":{"torch":[1.0048617794045906,0.9898771267102859,1.0210217226473326],"v1":[1.0076695510196914,0.982040712044576,1.0232873326278993]},"error":0.000244140625,"tol":0.02,"inner":2}},{"dtype":"fp16_amp","batch":5,"length":256,"prepare":{"median":{"torch":212.49840259552002,"v1":119.91599798202515,"v2":104.34160232543945},"ratios":{"torch":[2.0163896453300167,1.9841854322716483,2.059447513433059],"v1":[1.1879212917108306,1.1458808116993495,1.2045133423449572]},"error":0.000244140625,"tol":0.001,"inner":20},"reader":{"median":{"torch":9735.455989837646,"linear":4057.9280853271484,"mha":2535.896062850952,"v1":9481.45580291748,"v2":9575.8638381958},"ratios":{"torch":[0.9910298607163359,0.9683967097046744,1.010389025254202],"v1":[0.9942157417515749,0.965295279172705,1.0110850505161093]},"error":0.00048828125,"tol":0.02,"inner":2}}],"failed":0},"qa":{"gpu":"Tesla T4","n":30,"rows":[{"dtype":"fp32","batch":1,"length":128,"prepare":{"median":{"torch":145.0879991054535,"v1":124.1599977016449,"v2":101.99599862098694},"ratios":{"torch":[1.4496122672721534,1.4090390269405129,1.4972362276683582],"v1":[1.2183726995673108,1.1986369395624297,1.2589010875350113]},"error":1.7881393432617188e-07,"tol":2e-06,"inner":20},"mixer":{"median":{"torch":2268.1503295898438,"v1":2300.97599029541,"v2":2275.08487701416},"ratios":{"torch":[1.0023044565297288,0.9686049249383838,1.0138607469571128],"v1":[1.0080541980382791,0.9935326503162335,1.0309209712974017]},"error":6.705522537231445e-08,"tol":0.001,"inner":5},"reader":{"median":{"torch":5015.071868896484,"v1":5086.848020553589,"v2":5036.1199378967285},"ratios":{"torch":[0.9914145379270127,0.9758414480469513,1.0222967491903254],"v1":[1.0112591203182988,0.9967756629267017,1.0325895625747845]},"error":2.86102294921875e-06,"tol":0.001,"inner":2}},{"dtype":"fp32","batch":5,"length":128,"prepare":{"median":{"torch":143.15360188484192,"v1":120.2351987361908,"v2":103.72959971427917},"ratios":{"torch":[1.3878772816060985,1.3311959683772074,1.4226842276658274],"v1":[1.17676731573835,1.1181659967273456,1.1807282420651855]},"error":1.7881393432617188e-07,"tol":2e-06,"inner":20},"mixer":{"median":{"torch":2434.000015258789,"v1":2393.9071655273438,"v2":2457.8688621520996},"ratios":{"torch":[0.982631232940421,0.9626965801744202,1.0211494987944616],"v1":[0.9869164382591873,0.970054962895289,0.9971778447629251]},"error":1.1920928955078125e-07,"tol":0.001,"inner":5},"reader":{"median":{"torch":4900.65598487854,"v1":4987.303972244263,"v2":4922.712087631226},"ratios":{"torch":[1.0013264082758753,0.9801071011830937,1.0171082091639407],"v1":[1.0106222540993979,0.9914371159449705,1.0287611921622206]},"error":2.86102294921875e-06,"tol":0.001,"inner":2}},{"dtype":"fp16_amp","batch":1,"length":128,"prepare":{"median":{"torch":216.52079820632935,"v1":127.31360197067261,"v2":106.8064033985138},"ratios":{"torch":[2.030876775338241,1.9601587425608362,2.131765791322346],"v1":[1.2025709240349445,1.1369367197980358,1.2370716384517402]},"error":6.103515625e-05,"tol":0.001,"inner":20},"mixer":{"median":{"torch":2688.000011444092,"v1":2643.1551933288574,"v2":2645.641613006592},"ratios":{"torch":[1.0344725965569403,1.0202685644802587,1.0420895855556973],"v1":[1.0019063480793515,0.995143226064277,1.0189033102152423]},"error":3.0517578125e-05,"tol":0.02,"inner":5},"reader":{"median":{"torch":5685.287952423096,"v1":5659.38401222229,"v2":5571.655988693237},"ratios":{"torch":[1.0129893917646515,0.996483804747002,1.025943133376071],"v1":[1.0035844582891462,0.9886277827345269,1.013742480345154]},"error":0.00390625,"tol":0.02,"inner":2}},{"dtype":"fp16_amp","batch":5,"length":128,"prepare":{"median":{"torch":229.3760061264038,"v1":138.35440278053284,"v2":119.0168023109436},"ratios":{"torch":[1.9453290041316695,1.8424742987565794,1.9802380175565073],"v1":[1.162483142131955,1.1234668580584066,1.2313903954720593]},"error":0.00048828125,"tol":0.001,"inner":20},"mixer":{"median":{"torch":3565.244674682617,"v1":3228.7135124206543,"v2":3033.894443511963},"ratios":{"torch":[1.027308626724515,1.007647416893814,1.047303701751241],"v1":[1.0074948647304902,0.9861243557920669,1.0311654405844968]},"error":0.000244140625,"tol":0.02,"inner":5},"reader":{"median":{"torch":7728.008031845093,"v1":7697.928190231323,"v2":7636.127948760986},"ratios":{"torch":[1.0254573428280196,0.9971093038224325,1.0359093333361384],"v1":[1.0162087269498608,0.9927195323095417,1.0355737951844737]},"error":0.0078125,"tol":0.02,"inner":2}}],"failed":0},"scan":{"gpu":"Tesla T4","n":30,"rows":[{"mode":"eager","batch":1,"length":128,"dtype":"fp32","reader":{"median":{"native":4553.46139272054,"packed":4230.165322621664,"scan":902.1013577779134},"ratios":{"native":[5.009386628076509,4.855369039937511,5.1353122856114535],"packed":[4.706345343682801,4.64284557249256,4.8029743230891455]},"error":3.337860107421875e-06,"relative":1.3158972933524637e-07,"tol":0.001,"inner":3},"mixer":{"median":{"native":2266.261339187622,"packed":2088.330666224162,"scan":357.85067081451416},"ratios":{"native":[6.265034589807335,6.190434059749647,6.4096526773982445],"packed":[5.825882357862676,5.792975480546067,5.866158368750502]},"error":2.086162567138672e-07,"relative":3.8089078202574456e-07,"tol":0.001,"inner":3}},{"mode":"eager","batch":5,"length":128,"dtype":"fp32","reader":{"median":{"native":4946.282704671224,"packed":4641.765276590983,"scan":899.6266523996989},"ratios":{"native":[5.451060244024145,5.3118949762288,5.628597279964482],"packed":[5.159399654632669,4.997125445712978,5.285206096901204]},"error":4.76837158203125e-06,"relative":1.6401972402491083e-07,"tol":0.001,"inner":3},"mixer":{"median":{"native":2283.392031987508,"packed":2159.92530186971,"scan":288.0160013834635},"ratios":{"native":[7.928414618197343,7.787696088684129,8.124947991394755],"packed":[7.475024151968222,7.3154406956486735,7.686535706158881]},"error":3.0174851417541504e-07,"relative":4.142338809742796e-07,"tol":0.001,"inner":3}},{"mode":"graph","batch":1,"length":128,"dtype":"fp32","reader":{"median":{"native":811.743974685669,"packed":773.0453411738077,"scan":430.56531747182214},"ratios":{"native":[1.8773434325462577,1.7519176950900526,1.8869171172832582],"packed":[1.7646319378658535,1.6386899336369192,1.7935798594841714]},"error":3.337860107421875e-06,"relative":1.3158972933524637e-07,"tol":0.001,"inner":3},"mixer":{"median":{"native":283.34400057792664,"packed":278.629332780838,"scan":135.8826657136281},"ratios":{"native":[2.0926693876845195,2.061036741605492,2.1097367839390104],"packed":[1.8926131158349302,1.852180073566951,1.9278563744130397]},"error":2.086162567138672e-07,"relative":3.8089078202574456e-07,"tol":0.001,"inner":3}},{"mode":"graph","batch":5,"length":128,"dtype":"fp32","reader":{"median":{"native":1157.9466660817466,"packed":1106.224020322164,"scan":508.97600253423053},"ratios":{"native":[2.273502033159695,2.271299614482539,2.280138570104181],"packed":[2.173524250916513,2.1694220868479768,2.1766744905719424]},"error":4.76837158203125e-06,"relative":1.6401972402491083e-07,"tol":0.001,"inner":3},"mixer":{"median":{"native":500.4426638285319,"packed":473.3226696650187,"scan":164.1759971777598},"ratios":{"native":[3.0397657325250727,3.016615110512946,3.053896364650817],"packed":[2.878554098199642,2.858355594832497,2.887323877802174]},"error":3.0174851417541504e-07,"relative":4.142338809742796e-07,"tol":0.001,"inner":3}}],"failed":0}},"pipeline":{"retrieval":{"standard":{"seconds":766.2191568749913,"ndcg10":0.9945393559671687,"tokens":137800,"calls":93,"correct":1174},"compressed":{"seconds":469.8271297909887,"ndcg10":0.9935188337162685,"tokens":58271,"calls":61,"correct":1170}},"answers":{"standard":{"seconds":218.87455000000045,"em":0.453125,"f1":0.6640951085646808},"compressed":{"seconds":199.55607008299557,"em":0.46875,"f1":0.6672201085646807},"memory":{"seconds":72.8264497909986,"em":0.015625,"f1":0.06822916666666666}}}}</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+const fmt=(x,k=3)=>x.toFixed(k).replace(".",",").replace("-","−");
+const delta=(x,k=6)=>(x>0?"+":"")+fmt(x,k);
+const integer=n=>Number(n).toLocaleString("ru");
+const ci=(a,k=6)=>"["+fmt(a[0],k)+" … "+fmt(a[1],k)+"]";
+function el(tag,cls="",text=""){
+ const e=document.createElement(tag);e.className=cls;e.textContent=text;return e;
+}
+function stat(label,value){
+ const item=el("div","stat",label);item.append(el("b","",value));return item;
+}
+function tile(label,value,hint=""){
+ const item=el("div","tile",label);item.append(el("b","",value),el("small","",hint));return item;
+}
+function meter(ratio,text,cls=""){
+ const b=el("span","meter "+cls),t=el("span","track"),f=el("i","fill");f.style.width=(100*ratio)+"%";t.append(f);b.append(t,el("b","",text));return b;
+}
+function options(id,values,choice){
+ const menu=$(id);menu.replaceChildren();
+ for(const [key,text] of values)menu.add(new Option(text,key));
+ if(values.some(([key])=>String(key)===String(choice)))menu.value=choice;
+}
+function record(id,cls,label,values,action){
+ const tr=el("tr",cls),head=el("td");
+ if(action){
+  const button=el("button","",label);button.setAttribute("aria-pressed",String(cls==="marked"));
+  head.append(button);tr.dataset.click="true";tr.onclick=action;
+ }else head.textContent=label;
+ tr.append(head);
+ for(const value of values){const td=el("td");td.append(value);tr.append(td)}
+ $(id).append(tr);
+}
+function interval(value,bounds,origin=0,precision=6){
+ const [a,b]=bounds;
+ const r=Math.max(Math.abs(a-origin),Math.abs(b-origin),Math.abs(value-origin),0.000001);
+ const pos=x=>50+(x-origin)*47/r;
+ const container=el("div"),line=el("div","ruler"),bar=el("i"),mark=el("i","mark");
+ bar.style.left=pos(a)+"%";bar.style.width=(pos(b)-pos(a))+"%";mark.style.left=pos(value)+"%";
+ line.append(el("i","center"),bar,mark);
+ const text="95% ДИ "+ci(bounds,precision)+" · центр "+origin;
+ container.append(line,el("div","interval",text));return container;
+}
+const names={e5:"E5 FP32",fp16:"FP16",int8:"INT8",binary:"Знаки",bm25:"BM25",pca64:"PCA64",sparse64:"CSR64 D",sparse64_both:"CSR64 D+Q",ppr:"Граф PPR"};
+const blended=k=>k.startsWith("blend_");
+const name=k=>(blended(k)?"BM25 + ":"")+names[k.replace(/^blend_/,"")];
+function groupKeys(){
+ const group=$("family").value;
+ return Object.keys(D.search).filter(k=>group==="all"||blended(k)===(group==="blend"));
+}
+function graph(keys,key,ref){
+ const svg=$("scatter");svg.replaceChildren();
+ const col=$("axis").value,metric=k=>D.search[k][col]/(col.endsWith("bytes")?1024:1);
+ const max=Math.max(...keys.map(metric))*1.04;
+ const vals=keys.map(k=>D.search[k].ndcg10),low=Math.min(...vals),high=Math.max(...vals),gap=(high-low)*.13;
+ const bottom=low-gap,ceiling=Math.min(1,high+gap);
+ function draw(tag,attrs,text){
+  const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+  if(text!==undefined)node.textContent=text;
+  svg.append(node);return node;
+ }
+ const X=v=>70+v/max*467,Y=v=>215-(v-bottom)/(ceiling-bottom)*187;
+ for(let i=0;i<5;i++){
+  const y=215-i*187/4,x=70+i*467/4;
+  draw("path",{d:"M70 "+y+" H537",stroke:"#dce4df"});
+  draw("text",{x:60,y:y+5,"text-anchor":"end"},fmt(bottom+(ceiling-bottom)*i/4,3));
+  draw("text",{x,y:237,"text-anchor":"middle"},fmt(max*i/4,1));
+ }
+ draw("text",{x:300,y:266,"text-anchor":"middle"},$("axis").selectedOptions[0].textContent);
+ const xy=k=>[X(metric(k)),Y(D.search[k].ndcg10)];
+ const [x,y]=xy(key),[rx,ry]=xy(ref);
+ if(key!==ref)draw("line",{x1:rx,y1:ry,x2:x,y2:y,stroke:"#a06342","stroke-dasharray":"4 4","stroke-width":1.5});
+ for(const k of [...keys.filter(k=>k!==key),key]){
+  const [a,b]=xy(k),chosen=k===key;
+  const point=draw("circle",{cx:a,cy:b,r:chosen?8:6,fill:k===ref&&!chosen?"#aa502b":blended(k)?"#006553":"#466d9c",stroke:"white","stroke-width":1.7,role:"button",tabindex:0,"aria-label":name(k)});
+  const title=document.createElementNS("http://www.w3.org/2000/svg","title");title.textContent=name(k)+" · "+fmt(D.search[k].ndcg10,6);point.append(title);
+  point.onclick=()=>{$("model").value=k;indexPage()};
+  point.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();point.onclick()}};
+ }
+ draw("circle",{cx:x,cy:y,r:11,fill:"none",stroke:"#172e2a","stroke-width":1.3,"pointer-events":"none"});
+ draw("text",{x:x>340?x-15:x+15,y:y<60?y+24:y-13,class:"selected","text-anchor":x>340?"end":"start","pointer-events":"none"},name(key));
+}
+function indexPage(){
+ const key=$("model").value,m=D.search[key],base=D.search[m.ref],d=m.ndcg10_minus_ref;
+ const keys=groupKeys(),maxSize=Math.max(...keys.map(k=>D.search[k].index_bytes));graph(keys,key,m.ref);
+ $("modelName").textContent=name(key);
+ $("modelFacts").replaceChildren(stat("nDCG@10",fmt(m.ndcg10,6)),stat("Верно на первом месте",m.correct+" / 1190"),stat("Индекс",fmt(m.index_bytes/1024,2)+" КиБ"),stat("Медиана запроса",fmt(m.p50_us,2)+" мкс"));
+ $("modelDiff").replaceChildren();
+ if(key!==m.ref){
+  $("modelDiff").append(stat("Δ к "+name(m.ref),delta(d.delta)),interval(d.delta,d.ci95),el("p","band","Эталон поднялся в "+d.wins+" запросах и опустился в "+d.losses+". Изменений первого места — "+m.changed_top1+". Индекс занимает "+fmt(m.index_bytes/base.index_bytes*100,1)+"% от базы."));
+ }else $("modelDiff").append(el("p","band","Это базовый вариант. Выберите другой метод, чтобы увидеть изменения ранга эталона и парный интервал."));
+ const order=$("order").value,sign=["ndcg10","correct"].includes(order)?-1:1;
+ $("indexRows").replaceChildren();
+ for(const k of keys.sort((a,b)=>sign*(D.search[a][order]-D.search[b][order]))){
+  const r=D.search[k];
+  record("indexRows",k===key?"marked":k===m.ref?"control":"",name(k),[fmt(r.ndcg10,6),r.correct,fmt(r.hit10,5),meter(r.index_bytes/maxSize,fmt(r.index_bytes/1024,2)),fmt(r.temporary_peak_bytes/1024,2),fmt(r.p50_us,2),fmt(r.p95_us,2),fmt(r.batch_us_per_query,2)],()=>{$("model").value=k;indexPage()});
+ }
+}
+function syncIndex(){
+ const keys=groupKeys(),plain=$("model").value.replace(/^blend_/,"")||"ppr";
+ options("model",keys.map(k=>[k,name(k)]),keys.includes($("model").value)?$("model").value:$("family").value==="blend"?"blend_"+plain:plain);
+ indexPage();
+}
+$("family").onchange=syncIndex;for(const id of ["model","axis","order"])$(id).onchange=indexPage;
+const routeNames={
+ bge:"Только BGE",forward:"Qwen · все 93",linear:"Linear · единогласие",
+ gdn_challenge:"GDN · возражение",gdn_confidence:"GDN · поправка",gdn_tail:"GDN · места 2–5",gdn_risk:"GDN · риск",gdn_margin:"GDN · отрыв",
+ bge_tail:"BGE · места 2–5",bge_risk:"BGE · риск",
+ document_tail:"GDN · сумма логитов",gated_deltanet_reader:"GDN · отбор",gated_deltanet_tail:"GDN · места 2–5",gated_deltanet_all:"GDN · все 93",
+};
+function method(k){
+ if(routeNames[k])return routeNames[k];
+ if(k.startsWith("mha_"))return routeNames[k.replace("mha_","gdn_")].replace("GDN","MHA");
+ if(k.startsWith("linear_gap_"))return "Linear + отрыв · "+k.slice(11);
+ if(k.startsWith("gap_"))return "Отрыв BGE · "+k.slice(4);
+ const [who,rule]=k.split("_");
+ return ({matched:"MHA с доп. MLP",none:"Без читателя",document:"Классификатор"})[who]+" · "+({reader:"отбор",all:"все 93",tail:"места 2–5"})[rule];
+}
+const policies={
+ gdn_challenge:"Основная гипотеза. К 61 вызову Linear добавляем вопросы, в которых два из трёх GDN согласны между собой и выбрали другой абзац, чем BGE.",
+ gdn_confidence:"Сохраняем те же вызовы Linear. К оценке каждого из пяти кандидатов Qwen добавляем ограниченную поправку от GDN.",
+ gdn_tail:"Сохраняем вызовы и первое место Linear. Позиции 2–5 определяет сумма распределений GDN и BGE.",
+ gdn_risk:"Обходимся без Linear. Для Qwen выбираем 61 вопрос с наименьшей суммарной поддержкой лидера по BGE и GDN.",
+ gdn_margin:"Обращаемся к Qwen, если хотя бы один GDN оценивает отрыв лидера BGE от сильнейшего соперника ниже ln 2.",
+ bge_tail:"Сохраняем лидера Linear с Qwen. Остальные четыре документа идут в порядке BGE, без сигнала GDN.",
+ document_tail:"Лидер остаётся тем же. К логитам BGE прибавляем средний логит трёх классификаторов GDN. По сравнению с одним BGE изменились 27 списков, но ранг эталона не изменился ни разу.",
+ gated_deltanet_reader:"Основная гипотеза. Складываем оценку BGE и уверенность GDN в границах цитаты. Берём 61 вопрос с наибольшей угрозой смены лидера BGE.",
+ gated_deltanet_tail:"Сохраняем вызовы и лидера Linear. Позиции 2–5 определяют BGE и уверенность GDN в цитате.",
+ gated_deltanet_all:"Для всех 93 запросов сохраняем первый выбор Qwen. BGE и уверенность GDN в цитате меняют только места 2–5."
+};
+function routes(){
+ const family=$("series").value,{methods,comparisons}=D[family],key=$("rule").value,ref=$("baseline").value;
+ const m=methods[key],b=methods[ref],diff=comparisons[key][ref],d=diff[$("unit").value];
+ $("hypothesis").textContent=method(key);
+ $("policy").textContent=policies[key];
+ $("routeTiles").replaceChildren(tile("nDCG@10",fmt(m.metrics.ndcg10,6),"база "+fmt(b.metrics.ndcg10,6)),tile("Верно @1",integer(m.correct),"база "+integer(b.correct)),tile("Вызовы",m.calls,"база "+b.calls));
+ $("changes").textContent="Изменённых выдач — "+diff.changed_lists+", смен лидера — "+diff.changed_first+". Исправлено первых мест — "+diff.gain_first+", потеряно — "+diff.loss_first+".";
+ $("routeStats").replaceChildren(stat("К базе «"+method(ref)+"»",delta(d.delta)),interval(d.delta,d.ci95),stat("Эталон выше / ниже",d.wins+" / "+d.losses),stat("Δ входных токенов",(m.input_tokens>b.input_tokens?"+":"")+integer(m.input_tokens-b.input_tokens)),el("p","band",d.ci95[0]<=0&&d.ci95[1]>=0?"Интервал разницы включает ноль.":"Интервал не включает ноль. Это наблюдение на уже изученной dev."));
+ $("interpretation").textContent=family==="docs"?"Дополнительная проверка GDN потребовала двух вызовов сверх Linear и потеряла одно верное первое место. На местах 2–5 порядок BGE опередил сумму вероятностей BGE и GDN. Сумма логитов из соседнего раздела повторила результат BGE.":"Уверенность в цитате не гарантирует выбор источника. При бюджете 61 основной вариант дал на два верных первых места меньше, чем Linear. Перестановка мест 2–5 по BGE без читателя оказалась не хуже по nDCG@10.";
+ $("seriesName").textContent=family==="docs"?"Документные модели":"Сигнал от читателя";
+ $("routeRows").replaceChildren();
+ const ordered=[key,ref,...Object.keys(methods).filter(k=>k!==key&&k!==ref&&($("allRules").checked||k in comparisons[key]||k in comparisons))];
+ for(const k of ordered){
+  const r=methods[k],click=k in comparisons?()=>{$("rule").value=k;syncRef()}:k in comparisons[key]?()=>{$("baseline").value=k;routes()}:null;
+  record("routeRows",k===key?"marked":k===ref?"control":"",method(k),[fmt(r.metrics.ndcg10,6),integer(r.correct),fmt(r.metrics.mrr10,6),meter(r.calls/93,r.calls),integer(r.input_tokens)],click);
+ }
+}
+function syncRef(){
+ const key=$("rule").value,refs=Object.keys(D[$("series").value].comparisons[key]);
+ const defaults={document_tail:"none_tail",gdn_tail:"bge_tail",bge_tail:"gdn_tail",gated_deltanet_tail:"none_tail",gated_deltanet_all:"none_all"};
+ options("baseline",refs.map(k=>[k,method(k)]),defaults[key]||"linear");routes();
+}
+function syncRules(){
+ const keys=Object.keys(D[$("series").value].comparisons);
+ options("rule",keys.map(k=>[k,method(k)]),keys[0]);syncRef();
+}
+$("series").onchange=syncRules;$("rule").onchange=syncRef;
+for(const id of ["baseline","unit","allRules"])$(id).onchange=routes;
+const opNames={prepare:"Подготовка Q/K и β",mixer:"Миксер первого блока",reader:"Весь читатель"};
+const deviceNames={torch:"PyTorch",v1:"Triton v1",v2:"Triton v2",linear:"Linear",mha:"MHA",native:"Исходный",packed:"Упаковка",scan:"Скан"};
+const scenario={bench:"Без обучения",qa:"QA · подготовка",scan:"QA · скан"};
+const shapeName=r=>(r.mode?(r.mode==="eager"?"Eager":"CUDA Graph"):(r.dtype==="fp32"?"FP32":"FP16 AMP"))+" · "+r.batch+" · "+r.length;
+const scanCase=(mode,batch)=>D.cuda.scan.rows.find(r=>r.mode===mode&&r.batch===batch);
+function readerSeries(batch){
+ const rows=[];
+ const qa=D.cuda.qa?.rows.find(r=>r.dtype==="fp32"&&r.batch===batch&&r.length===128);
+ if(qa)rows.push(["Только подготовка","Eager",qa.reader,"torch","v2"]);
+ for(const mode of ["eager","graph"])rows.push(["Скан",mode==="graph"?"CUDA Graph":"Eager",scanCase(mode,batch).reader,"native","scan"]);
+ return rows;
+}
+function scanOverview(batch){
+ $("scanBatch").value=batch;$("comparisonBatch").value=batch;
+ $("scanHighlights").replaceChildren();$("comparisonRows").replaceChildren();
+ for(const [title,mode,point,reference,optimized] of readerSeries(Number(batch))){
+  const [ratio,low,high]=point.ratios[reference];
+  $("scanHighlights").append(tile(title,fmt(ratio,2)+" ×",mode));
+  record("comparisonRows",optimized==="scan"&&mode==="Eager"?"marked":"",title,[mode,fmt(point.median[reference],2),fmt(point.median[optimized],2),fmt(ratio,4)+" ×",ci([low,high],4)]);
+ }
+}
+function gpuPage(){
+ const source=$("gpuSeries").value,series=D.cuda[source],index=Number($("gpuShape").value),scope=$("gpuScope").value,base=$("gpuBase").value;
+ const isScan=source==="scan",names=isScan?["native","packed","scan"]:["torch","v1","v2","linear","mha"];
+ const target=names[2],targetName=deviceNames[target];
+ const current=series.rows[index][scope],times=current.median,limit=Math.max(...Object.values(times));
+ if(D.cuda.scan&&source!=="bench")scanOverview(series.rows[index].batch);
+ $("cudaMeta").textContent=series.gpu+" · "+series.n+" парных измерений · "+(isScan?"FP32 · режим, батч B и длина T":"формат, батч B и длина T")+(series.failed?" · пропущено из-за ошибок "+series.failed:"");
+ $("cudaBars").replaceChildren();
+ for(const k of names)if(k in times){
+  const r=el("div","stat");r.append(el("span","",deviceNames[k]),meter(times[k]/limit,fmt(times[k],2)+" мкс",k===target?"":"alt"));$("cudaBars").append(r);
+ }
+ $("cudaNote").textContent="Повторов внутри замера — "+current.inner+". Время дано на один проход батча. Полосы начинаются от нуля.";
+ const [ratio,low,high]=current.ratios[base];
+ $("cudaRatio").replaceChildren(stat(deviceNames[base]+" / "+targetName,fmt(ratio,4)+" ×"),interval(ratio,[low,high],1,4),
+ stat("Макс. отклонение от "+(isScan?"исходного":"PyTorch"),current.error.toExponential(2)),stat("Допуск",current.tol.toExponential(1)));
+ if(isScan)$("cudaRatio").append(stat("Относительная ошибка L2",current.relative.toExponential(2)));
+ const conclusion=low<=1&&high>=1?"Доверительный интервал включает 1. Ускорение не подтверждено.":targetName+(low>1?" быстрее":" медленнее")+" выбранной базы для этой операции и формы.";
+ $("cudaRatio").append(el("p","band",conclusion));
+ const note={scan:"Специализация FP32 на 128 позициях, четыре головы по 32. Упаковка объединяет шесть проекций в одну, скан дополнительно объединяет вычисления рекуррентного блока. Выбор базы позволяет отделить влияние скана.",
+ qa:"Обученный читатель на готовых признаках E5. Triton v2 меняет только подготовку Q, K и β. Это отдельный опыт.",
+ bench:"Необученные блоки, случайные векторы токенов и лексические признаки. Это тест производительности на формах входа."};
+ $("cudaLimit").textContent=note[source]+" Коэффициент — медиана парных отношений времени. 95% интервалы получены бутстрэпом по замерам. Время E5 и Qwen и качество ответов не измерялись.";
+ const headers=[isScan?"Режим · B · T":"Формат · B · T",...names.slice(0,3).map(k=>deviceNames[k]+", мкс"),"База / "+targetName,"95% ДИ"];
+ $("cudaHead").replaceChildren(...headers.map(v=>el("th","",v)));
+ $("cudaRows").replaceChildren();
+ series.rows.forEach((v,i)=>{
+  const t=v[scope],r=t.ratios[base];
+  record("cudaRows",index===i?"marked":"",shapeName(v),[...names.slice(0,3).map(k=>fmt(t.median[k],2)),fmt(r[0],4)+" ×",ci(r.slice(1),4)],()=>{$("gpuShape").value=i;gpuPage()});
+ });
+}
+function syncGPU(){
+ const key=$("gpuSeries").value,rows=D.cuda[key].rows,scan=key==="scan";
+ const batch=Number($("scanBatch").value)||5;
+ options("gpuShape",rows.map((r,i)=>[i,shapeName(r)]),rows.findIndex(r=>r.dtype==="fp32"&&r.batch===batch&&r.length===128));
+ options("gpuScope",Object.entries(opNames).filter(([k])=>k in rows[0]),"reader");
+ const bases=scan?["native","packed"]:["torch","v1"];
+ options("gpuBase",bases.map(k=>[k,deviceNames[k]]),bases[0]);
+ gpuPage();
+}
+if(Object.keys(D.cuda).length){
+ const tab=document.querySelector('[data-go="cuda"]');tab.hidden=false;
+ if(D.cuda.scan){
+  $("scanDevice").textContent=D.cuda.scan.gpu+" · GDN · FP32";
+  $("scanCard").hidden=false;
+  $("scanCompare").hidden=!D.cuda.qa;
+  $("comparisonBatch").onchange=()=>scanOverview($("comparisonBatch").value);
+  $("scanBatch").onchange=()=>scanOverview($("scanBatch").value);
+  $("scanOpen").onclick=()=>{$("gpuSeries").value="scan";syncGPU();tab.onclick();};
+ }
+ options("gpuSeries",Object.keys(D.cuda).map(k=>[k,scenario[k]]),D.cuda.scan?"scan":"qa");
+ $("gpuSeries").onchange=syncGPU;
+ for(const id of ["gpuScope","gpuBase","gpuShape"])$(id).onchange=gpuPage;
+ syncGPU();
+}
+function pipelinePage(){
+ const kind=$("pathScope").value,rows=D.pipeline[kind],answer=kind==="answers",count=answer?64:1190;
+ const base=rows.standard,model=rows.compressed,diff=model.seconds-base.seconds;
+ const labels={standard:"Полный текст",compressed:"Сжатие GDN",memory:"Qwen без документов"};
+ const limit=Math.max(...Object.values(rows).map(r=>r.seconds));
+ $("pipelineTiles").replaceChildren(tile("Δ времени, с",delta(diff,2),"сжатие − полный текст"),
+  answer?tile("Δ EM",delta(model.em-base.em,4),"доля точных совпадений"):tile("Δ nDCG@10",delta(model.ndcg10-base.ndcg10,6),"первая десятка"),
+  answer?tile("Δ F1",delta(model.f1-base.f1,4),"сходство с эталоном"):tile("Δ токенов",integer(model.tokens-base.tokens),"на выбор абзаца"));
+ const cols=answer?["Вариант","Время, с","EM","F1"]:["Вариант","Время, с","nDCG@10","Верно @1","Вызовы","Токены входа"];
+ $("pipelineHead").replaceChildren(...cols.map(c=>el("th","",c)));
+ $("pipelineRows").replaceChildren();
+ for(const [k,r] of Object.entries(rows)){
+  const fields=answer?[fmt(r.em,4),fmt(r.f1,4)]:[fmt(r.ndcg10,6),integer(r.correct),r.calls,integer(r.tokens)];
+  record("pipelineRows",k==="compressed"?"marked":"",labels[k],[meter(r.seconds/limit,fmt(r.seconds,2)),...fields]);
+ }
+ $("pipelineNote").textContent=answer?"На 64 случайных вопросах поиск запущен заново для каждого из двух вариантов с абзацами. Прирост F1 связан с одним предлогом в ответе из того же источника. Преимущество по точности не установлено. Контроль без документов помогает оценить роль памяти Qwen. Отказы входят в знаменатель. Это малая выборка.":"На 1 190 вопросах измерено время до выдачи десяти абзацев. Общий этап E5 и BGE замерен один раз и учтён в обоих вариантах. Выбор абзаца выполняет Qwen.";
+ $("pipelineUnit").textContent="Секунды на весь набор из "+integer(count)+" вопросов. Время обработки пакета не показывает задержку одиночного запроса.";
+}
+if(D.pipeline){
+ document.querySelector('[data-go="pipeline"]').hidden=false;
+ $("pathScope").onchange=pipelinePage;pipelinePage();
+}
+const tabs=document.querySelectorAll("nav button");
+for(const t of tabs)t.onclick=()=>{for(const other of tabs){$(other.dataset.go).hidden=t!==other;other.setAttribute("aria-pressed",String(t===other))}};
+syncIndex();syncRules();
+</script>
+</body>
+</html>

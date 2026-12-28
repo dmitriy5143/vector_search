@@ -1,4 +1,4 @@
-"""Audit twelve rank files against pinned RusBEIR dev data with Python's standard library.
+"""Audit 23 rank files against pinned RusBEIR dev data with Python's standard library.
 
 No model code, prediction archives, Google metadata or local evaluation
 library are imported. The official files can also be supplied locally.
@@ -45,6 +45,17 @@ RUNS = {
     "gdn_mean": "effdl/gated_deltanet_mean",
     "linear_mean": "effdl/linear_attn_mean",
     "linear_live": "effdl/linear_live",
+    "gdn_tail": "effdl/gdn_tail",
+    "gdn_bge_tail": "effdl/gdn_bge_tail",
+    "gdn_reader": "effdl/gdn_reader",
+    "gdn_document_tail": "effdl/gdn_document_tail",
+    "gdn_risk": "effdl/gdn_risk",
+    "gdn_risk_bge_only": "effdl/gdn_risk_bge_only",
+    "gdn_compact": "effdl/gdn_compact",
+    "gdn_full": "effdl/gdn_full",
+    "gdn_joint": "effdl/gdn_joint",
+    "gdn_pairs": "effdl/gdn_pairs",
+    "bge_pairs": "effdl/bge_pairs",
 }
 
 
@@ -141,6 +152,7 @@ def audit(directory):
         data = gzip.decompress((OUT / (name + ".trec.gz")).read_bytes()).decode()
         table[k] = summary(rank_file(data, refs, docs), questions, refs)
     return {
+        "run_count": len(table),
         "queries": len(questions),
         "distinct_questions": len(set(questions.values())),
         "articles": len(table["primary"]["leave_article_out"]),
@@ -159,9 +171,10 @@ def main():
     parser.add_argument("--write", action="store_true", help="Save the independent audit")
     args = parser.parse_args()
     result = audit(args.directory)
+    print(f"{result['run_count']} complete rankings, {result['queries']} queries each")
     for k, x in result["runs"].items():
         print(
-            f"{k:10s} nDCG@10 {x['ndcg10']:.10f}   Recall@1 {x['recall1']:.10f}   Recall@10 {x['recall10']:.10f}"
+            f"{k:18s} nDCG@10 {x['ndcg10']:.10f}   Recall@1 {x['recall1']:.10f}   Recall@10 {x['recall10']:.10f}"
         )
     print(json.dumps(result["primary_minus"], indent=2))
     if args.write:

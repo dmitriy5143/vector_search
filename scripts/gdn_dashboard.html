@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Поиск и GDN · rus-XQuAD</title>
+<style>
+:root{--ink:#172e2a;--muted:#576961;--line:#dce4df;--soft:#ecf0eb;--green:#006553;--mint:#dff2e8;--rust:#aa502b;--blue:#466d9c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:#f7f8f4;color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;margin:0 auto;width:min(1140px,93%)}
+h1,h2,h3,p{margin:0}
+header,nav,.flex,footer,.group,.stat,.brand,.legend,.meter{display:flex;align-items:center;gap:12px}
+header,.flex,footer,.stat{justify-content:space-between}
+header{min-height:77px;border-bottom:1px solid var(--line);padding:10px 0}
+.brand{font-size:21px;font-weight:690;letter-spacing:-.7px;line-height:1.1}
+.brand svg{height:35px;width:35px;color:var(--green)}
+.brand small{display:block;font-size:12px;font-weight:490;letter-spacing:0;color:var(--muted);margin-top:4px}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select,summary{cursor:pointer}
+button{border:none;background:none;padding:0}
+button:hover{color:var(--green)}
+:focus-visible{outline:2px solid #aa502b;outline-offset:3px}
+nav,.card,select{background:white;border:1px solid var(--line);border-radius:11px}
+nav{padding:4px;gap:3px;font-size:14px}
+nav button{padding:7px 14px;font-weight:550;border-radius:7px}
+nav button[aria-pressed=true]{background:var(--ink);color:white}
+h1,h2{font:normal clamp(31px,3.8vw,47px)/1.14 Georgia,"Times New Roman",serif;letter-spacing:-.04em}
+h2{font-size:26px}
+h3{font-size:16px;letter-spacing:-.02em;font-weight:630}
+h1 em,.green,summary{color:var(--green)}
+.intro{margin:23px 0 16px}
+.intro p{margin-top:6px;color:var(--muted)}
+.card{min-width:0;padding:17px 19px}
+.flex,.group,.legend,footer{flex-wrap:wrap}
+.controls{margin:10px 0 15px}
+select{max-width:100%;padding:8px 10px;border-radius:8px;font-size:14px;font-weight:540}
+label{display:flex;align-items:center;gap:7px;max-width:100%;font-size:13px;color:var(--muted)}
+label select{color:var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(320px,1fr);gap:14px}
+.soft,footer,.legend,details{color:var(--muted);font-size:13px}
+.legend{gap:14px;margin:6px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin-right:5px}
+.dot.alt{background:var(--blue)}.dot.ref{background:var(--rust)}
+#scatter{width:100%;height:auto;display:block;margin:4px 0;overflow:visible}
+#scatter circle[role=button]{cursor:pointer}
+#scatter circle[role=button]:hover{stroke:var(--ink);stroke-width:3}
+#scatter text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:var(--muted)}
+#scatter text.selected{font-size:14px;font-weight:620;fill:var(--ink)}
+.eyebrow{font-size:12px;color:var(--green);font-weight:600;letter-spacing:.04em}
+.stat{font-size:14px;color:var(--muted);gap:5px;margin:7px 0}
+.stat b{color:var(--ink);text-align:right;font-size:15px;font-weight:580}
+.band{border-radius:9px;padding:12px 14px;font-size:14px;background:#edf5ee;margin-top:12px}
+.notice{padding:13px 15px;border-radius:4px 9px 9px 4px;border-left:3px solid #c58449;background:#f7eee1;color:#583c23;font-size:14px;margin:14px 0}
+.split{border-top:1px solid var(--line);padding-top:10px;margin-top:11px}
+.spacer{margin-top:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.tile{border-radius:8px;background:#f3f6f2;padding:12px;line-height:1.35;color:var(--muted);font-size:13px}
+.tile b{display:block;font-size:clamp(19px,2.1vw,26px);font-weight:570;letter-spacing:-.035em;color:var(--green);margin-top:4px}
+.tile small{font-size:12px}
+.ruler{position:relative;height:19px;margin:18px 3px 4px;background:linear-gradient(transparent 46%,var(--line) 46%,var(--line) 54%,transparent 54%)}
+.ruler i{display:block;position:absolute;top:7px;height:5px;background:var(--green);border-radius:4px}
+.ruler i.center{left:50%;height:100%;width:2px;background:#9aa8a0;top:0}
+.ruler i.mark{width:13px;height:13px;top:3px;border-radius:50%;background:var(--ink);margin-left:-6px;border:2px solid white;box-shadow:0 0 0 1px var(--ink)}
+.interval{font-size:12px;text-align:center;color:var(--muted)}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:14px;margin-top:8px}
+th,td{font-weight:400;padding:9px 8px;border-bottom:1px solid #e8ede8}
+th{font-size:12px;color:var(--muted);font-weight:550}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:none}
+tr.marked{background:var(--mint);color:var(--green)}
+tr.control{background:#f9efe3;color:#86492b}
+tr.marked td:first-child,tr.control td:first-child{font-weight:620}
+tr[data-click]{cursor:pointer}
+tr[data-click]:hover{background:#eff6f2}
+.meter{justify-content:flex-end;gap:8px}
+.track{display:block;background:#e6ebe7;border-radius:4px;width:clamp(50px,8vw,90px);height:7px;overflow:hidden}
+.fill{display:block;background:var(--green);border-radius:inherit;height:100%}
+.meter b{font-weight:inherit;min-width:56px}
+.control .fill{background:var(--rust)}
+.alt .fill{background:var(--blue)}
+details{margin-top:14px}
+details p{margin:6px 0}
+summary{font-weight:550}
+footer{margin:23px 0;padding-top:16px;border-top:1px solid var(--line)}
+#cudaBars .meter{flex:1}
+#cudaBars .track{flex:1;height:10px}
+#cudaBars .meter b{min-width:93px}
+#cudaBars .stat{margin:17px 0}
+#cudaBars .stat span:first-child{min-width:89px}
+#scanCard{display:grid;grid-template-columns:1.28fr 2fr auto;align-items:center;gap:14px;padding:13px 18px;margin:12px 0 16px}
+#scanCard .tiles{margin:0}
+#scanCard .tile{padding:9px 10px}
+#scanCard .tile:nth-child(2){background:var(--mint)}
+#scanCard .tile b{font-size:21px}
+#scanOpen{background:var(--ink);border-radius:8px;color:white;font-size:13px;padding:9px 12px}
+#scanOpen:hover{background:var(--green)}
+#scanCard label{justify-content:space-between}
+#scanCard select{padding:4px 8px}
+@media(max-width:900px){
+ #scanCard{grid-template-columns:1fr 2fr}
+ #scanCard .group{grid-column:1/-1;justify-content:space-between}
+ .card{padding:14px}
+ .cols{grid-template-columns:minmax(0,1fr)}
+ #scatter{max-width:640px;margin:auto}
+ header{flex-wrap:wrap}
+ nav button{padding:6px 11px}
+ .controls{gap:9px}
+}
+@media(max-width:650px){
+ #scanCard{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}
+ #scanCard .tile{padding:7px}
+ #scanCard .tile b{font-size:18px}
+ body{font-size:14px;width:94%}
+ header{gap:10px}
+ nav{width:100%;font-size:13px;display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}
+ nav button{padding:7px 3px}
+ .intro{margin:15px 0 12px}
+ .card{padding:12px}
+ .group,.controls{gap:7px}
+ .controls label,.controls .group{justify-content:space-between;width:100%}
+ select{font-size:13px;padding:7px}
+ .controls select{max-width:72%}
+ .legend,.soft{font-size:12px}
+ .tiles{gap:5px}
+ .tile{padding:8px;font-size:11px}
+ .tile b{font-size:17px}
+ .tile small{font-size:11px}
+ td,th{padding:7px 5px}
+ table{font-size:13px}
+ td:first-child,th:first-child{position:sticky;left:0;background:#fff;box-shadow:1px 0 var(--line)}
+ td:first-child button,td:first-child{max-width:119px;white-space:normal;line-height:1.2}
+ tr.marked td:first-child{background:var(--mint)}
+ tr.control td:first-child{background:#f9efe3}
+ table .track{display:none}
+ .stat{font-size:13px}.stat b{font-size:14px}
+ .cols{gap:10px}
+ #scatter text{font-size:16px}
+ #scatter text.selected{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M7 9 25 6 14 27 7 9M7 9l21 14"/><g fill="#f7f8f4"><circle cx="7" cy="9" r="4"/><circle cx="25" cy="6" r="4"/><circle cx="14" cy="27" r="4"/><circle cx="28" cy="23" r="4" fill="currentColor"/></g></svg>
+<div>rus-XQuAD<small>1 190 вопросов · 240 абзацев</small></div>
+</div>
+<nav aria-label="Разделы">
+<button data-go="index" aria-pressed="true">Индекс</button>
+<button data-go="routing" aria-pressed="false">GDN и Qwen</button>
+<button data-go="cuda" aria-pressed="false" hidden>CUDA</button>
+<button data-go="pipeline" aria-pressed="false" hidden>Весь путь</button>
+</nav>
+</header>
+<main>
+<section id="index">
+<div class="intro"><h1>Цена <em>первой десятки</em></h1>
+<p>Что происходит с качеством поиска, когда мы сжимаем индекс или добавляем граф соседних абзацев?</p></div>
+<div id="scanCard" class="card" hidden>
+<div><div class="eyebrow" id="scanDevice"></div><h3>Ускорение всего читателя</h3><div class="soft">128 позиций · без E5 и Qwen</div></div>
+<div class="tiles" id="scanHighlights"></div>
+<div class="group"><label>Батч<select id="scanBatch"><option value="1">1</option><option value="5" selected>5</option></select></label><button id="scanOpen">Сравнить на GPU →</button></div>
+</div>
+<div class="flex controls">
+<label>Поиск <select id="family"><option value="blend">BM25 + E5</option><option value="plain">Отдельные методы</option><option value="all">Все 17 методов</option></select></label>
+<label>Ось X <select id="axis"><option value="index_bytes">Размер индекса, КиБ</option><option value="p50_us">Медиана, мкс</option><option value="p95_us">95-й процентиль, мкс</option><option value="temporary_peak_bytes">Временный пик, КиБ</option><option value="batch_us_per_query">Пакет, мкс на запрос</option></select></label>
+<label>Метод <select id="model"></select></label>
+</div>
+<div class="cols">
+<div class="card">
+<div class="flex"><h3>nDCG@10 ↑</h3><span class="soft">Левее и выше — выгоднее</span></div>
+<svg id="scatter" viewBox="0 0 570 274" role="group" aria-label="Сопоставление качества и затрат"></svg>
+<div class="legend"><span><i class="dot"></i>Гибрид</span><span><i class="dot alt"></i>Отдельный метод</span><span><i class="dot ref"></i>База сравнения</span></div>
+<div class="soft">Выберите точку или строку. Диапазон по вертикали меняется с группой методов.</div>
+</div>
+<div class="card" aria-live="polite">
+<div class="eyebrow">ВЫБРАННЫЙ МЕТОД</div>
+<h2 id="modelName"></h2>
+<div id="modelFacts"></div>
+<div class="split" id="modelDiff"></div>
+</div>
+</div>
+<div class="notice"><b>Граф не дал убедительного выигрыша.</b> В гибриде nDCG@10 вырос на 0,000300, но доверительный интервал включает ноль. INT8 сохранил все первые места гибрида и сократил индекс примерно вдвое. Распаковка в FP32 замедлила поиск и потребовала рабочей памяти.</div>
+<div class="card">
+<div class="flex"><h3>Результаты до повторного ранжирования</h3><label>Сортировка <select id="order"><option value="ndcg10">nDCG@10 ↓</option><option value="index_bytes">Размер ↑</option><option value="p50_us">Время ↑</option><option value="correct">Верно @1 ↓</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Метод</th><th>nDCG@10</th><th>Верно @1</th><th>Recall@10</th><th>Индекс, КиБ</th><th>Пик¹, КиБ</th><th>p50, мкс</th><th>p95, мкс</th><th>Пакет²</th></tr></thead><tbody id="indexRows"></tbody></table></div>
+<details><summary>Как устроен опыт и что входит в стоимость</summary>
+<p>Полный поиск на CPU Apple M5 Pro по векторам E5 small и счётчикам слов. Гибрид складывает нормированные оценки BM25 и E5 с весами 0,6 и 0,4. Для графа восемь ближайших соседей каждого абзаца связаны направленными рёбрами. Делаем 24 шага Personalized PageRank с вероятностью возврата 0,5.</p>
+<p>PCA обучена только на документах. CSR сохраняет 64 координаты с наибольшим модулем у документов (D) либо также у запросов (D+Q). Бинарный вариант сравнивает знаки по Хэммингу. Здесь сжаты численные индексы. Ввод фрагментов в декодер по методу REFRAG не проверялся.</p>
+<p>¹ Пик временных выделений tracemalloc по 64 запросам, без постоянного индекса. В размер индекса включены численные массивы, служебные массивы CSR, граф и проекция PCA там, где они нужны. Тексты, словарь и веса моделей исключены.</p>
+<p>² Микросекунды на один запрос в пакетах до 128. Для одиночных запросов сделано по три прохода, 3 570 замеров на метод. Время энкодера и токенизации исключено. Парные 95% интервалы получены бутстрэпом по абзацам, 2 000 повторов.</p>
+</details>
+</div>
+</section>
+<section id="routing" hidden>
+<div class="intro"><h1>Когда звать <em>Qwen</em></h1>
+<p>У 93 вопросов BGE неуверенно выбирает первый абзац. Сравниваем правила на всех 1 190 вопросах dev.</p></div>
+<div class="flex controls">
+<label>Сигнал <select id="series"><option value="docs">Классификатор</option><option value="reading">Цитата и сумма логитов</option></select></label>
+<label>Проверяем <select id="rule"></select></label>
+<label>База <select id="baseline"></select></label>
+</div>
+<div class="cols">
+<div class="card">
+<h2 id="hypothesis"></h2>
+<div class="tiles" id="routeTiles"></div>
+<p id="policy"></p>
+<div id="changes" class="band"></div>
+</div>
+<div class="card">
+<div class="flex"><h3>Δ nDCG@10</h3><label>Группы <select id="unit"><option value="article">48 статей</option><option value="paragraph">240 абзацев</option></select></label></div>
+<div id="routeStats" aria-live="polite"></div>
+</div>
+</div>
+<div class="notice" id="interpretation"></div>
+<div class="card">
+<div class="flex"><h3 id="seriesName"></h3><label><input id="allRules" type="checkbox"> Показать все правила</label></div>
+<div class="legend"><span><i class="dot"></i>Проверяемое правило</span><span><i class="dot ref"></i>База сравнения</span></div>
+<div class="scroll"><table><thead><tr><th>Правило</th><th>nDCG@10</th><th>Верно @1</th><th>MRR@10</th><th>Вызовы</th><th>Токены входа</th></tr></thead><tbody id="routeRows"></tbody></table></div>
+<details><summary>Что означают правила и интервалы</summary>
+<p>Linear пропускает запрос к Qwen, только если все три классификатора Linear Attention согласны с лидером BGE. Вызов Qwen меняет порядок пяти кандидатов, используя сохранённые оценки цифр при прямой подаче. Число вызовов и токенов не учитывает цену дополнительных моделей.</p>
+<p>В обоих опытах оценивается место размеченного абзаца. Уверенность в цитате служит сигналом для поиска. EM и F1 ответов здесь не измерялись. Первое место в правилах tail сохранено по конструкции. Для каждого бюджета есть сравнение с отбором по наименьшему отрыву BGE.</p>
+<p>Показаны только рассчитанные пары. Интервалы получены парным бутстрэпом по статьям или абзацам, 2 000 повторов. Результаты исследовательские, выборка dev уже изучалась. Множественные сравнения не учтены.</p>
+</details>
+</div>
+</section>
+<section id="cuda" hidden>
+<div class="intro"><h1>Что ускоряет <em>Triton</em></h1><p id="cudaMeta"></p></div>
+<div class="flex controls">
+<label>Опыт <select id="gpuSeries"></select></label><label>Форма <select id="gpuShape"></select></label>
+<label>Операция <select id="gpuScope"></select></label><label>База <select id="gpuBase"><option value="torch">PyTorch</option><option value="v1">Triton v1</option></select></label>
+</div>
+<div class="cols">
+<div class="card"><h2>Медиана времени, мкс</h2><div id="cudaBars"></div><p class="soft" id="cudaNote"></p></div>
+<div class="card"><h3>Ускорение относительно базы</h3><div id="cudaRatio"></div></div>
+</div>
+<p id="cudaLimit" class="notice"></p>
+<div class="card"><h3>Все формы для выбранной операции</h3><div class="scroll"><table><thead><tr id="cudaHead"></tr></thead><tbody id="cudaRows"></tbody></table></div></div>
+<div id="scanCompare" class="card spacer" hidden>
+<div class="flex"><h2>Подготовка или весь цикл GDN?</h2><label>Батч<select id="comparisonBatch"><option value="1">1</option><option value="5" selected>5</option></select></label></div>
+<p class="soft spacer">Обученный читатель целиком · одни и те же веса и входы E5 · FP32 · 128 позиций. В каждой строке показано ускорение относительно своей исходной реализации в том же прогоне.</p>
+<div class="scroll"><table><thead><tr><th>Что изменили</th><th>Режим</th><th>База, мкс</th><th>Итог, мкс</th><th>Ускорение</th><th>95% ДИ</th></tr></thead><tbody id="comparisonRows"></tbody></table></div>
+<p class="band">Ускорение только подготовки Q и K и вычисления β не дало убедительного выигрыша во времени всего читателя. Скан объединяет свёртку, нормировку и рекуррентное обновление состояния. CUDA Graph уменьшает накладные расходы и у исходной модели. Коэффициенты из разных прогонов нельзя перемножать.</p>
+</div>
+</section>
+<section id="pipeline" hidden>
+<div class="intro"><h1>От вопроса <em>до ответа</em></h1>
+<p>Полные и сокращённые подсказки для локальной Qwen3.6-27B. Два разных объёма работы.</p></div>
+<div class="card">
+<div class="flex controls"><h2>Сквозное время</h2>
+<label>Замер <select id="pathScope"><option value="retrieval">До выдачи · 1 190</option><option value="answers">До ответа · 64</option></select></label></div>
+<div class="tiles" id="pipelineTiles"></div>
+<p id="pipelineNote"></p>
+<div class="scroll"><table><thead><tr id="pipelineHead"></tr></thead><tbody id="pipelineRows"></tbody></table></div>
+<p class="soft spacer" id="pipelineUnit"></p>
+</div>
+<div class="notice">Для выбора документа два из пяти абзацев оставляем целиком. В остальных берём до 40 слов вокруг позиции с высоким вкладом по GDN. Это сокращение текста подсказки. Оно отличается от сжатия индекса на первом экране.</div>
+</section>
+</main>
+<footer><span>Проверка поиска · rus-XQuAD dev</span><span>Автономный отчёт · без сетевых запросов</span></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+const fmt=(x,k=3)=>x.toFixed(k).replace(".",",").replace("-","−");
+const delta=(x,k=6)=>(x>0?"+":"")+fmt(x,k);
+const integer=n=>Number(n).toLocaleString("ru");
+const ci=(a,k=6)=>"["+fmt(a[0],k)+" … "+fmt(a[1],k)+"]";
+function el(tag,cls="",text=""){
+ const e=document.createElement(tag);e.className=cls;e.textContent=text;return e;
+}
+function stat(label,value){
+ const item=el("div","stat",label);item.append(el("b","",value));return item;
+}
+function tile(label,value,hint=""){
+ const item=el("div","tile",label);item.append(el("b","",value),el("small","",hint));return item;
+}
+function meter(ratio,text,cls=""){
+ const b=el("span","meter "+cls),t=el("span","track"),f=el("i","fill");f.style.width=(100*ratio)+"%";t.append(f);b.append(t,el("b","",text));return b;
+}
+function options(id,values,choice){
+ const menu=$(id);menu.replaceChildren();
+ for(const [key,text] of values)menu.add(new Option(text,key));
+ if(values.some(([key])=>String(key)===String(choice)))menu.value=choice;
+}
+function record(id,cls,label,values,action){
+ const tr=el("tr",cls),head=el("td");
+ if(action){
+  const button=el("button","",label);button.setAttribute("aria-pressed",String(cls==="marked"));
+  head.append(button);tr.dataset.click="true";tr.onclick=action;
+ }else head.textContent=label;
+ tr.append(head);
+ for(const value of values){const td=el("td");td.append(value);tr.append(td)}
+ $(id).append(tr);
+}
+function interval(value,bounds,origin=0,precision=6){
+ const [a,b]=bounds;
+ const r=Math.max(Math.abs(a-origin),Math.abs(b-origin),Math.abs(value-origin),0.000001);
+ const pos=x=>50+(x-origin)*47/r;
+ const container=el("div"),line=el("div","ruler"),bar=el("i"),mark=el("i","mark");
+ bar.style.left=pos(a)+"%";bar.style.width=(pos(b)-pos(a))+"%";mark.style.left=pos(value)+"%";
+ line.append(el("i","center"),bar,mark);
+ const text="95% ДИ "+ci(bounds,precision)+" · центр "+origin;
+ container.append(line,el("div","interval",text));return container;
+}
+const names={e5:"E5 FP32",fp16:"FP16",int8:"INT8",binary:"Знаки",bm25:"BM25",pca64:"PCA64",sparse64:"CSR64 D",sparse64_both:"CSR64 D+Q",ppr:"Граф PPR"};
+const blended=k=>k.startsWith("blend_");
+const name=k=>(blended(k)?"BM25 + ":"")+names[k.replace(/^blend_/,"")];
+function groupKeys(){
+ const group=$("family").value;
+ return Object.keys(D.search).filter(k=>group==="all"||blended(k)===(group==="blend"));
+}
+function graph(keys,key,ref){
+ const svg=$("scatter");svg.replaceChildren();
+ const col=$("axis").value,metric=k=>D.search[k][col]/(col.endsWith("bytes")?1024:1);
+ const max=Math.max(...keys.map(metric))*1.04;
+ const vals=keys.map(k=>D.search[k].ndcg10),low=Math.min(...vals),high=Math.max(...vals),gap=(high-low)*.13;
+ const bottom=low-gap,ceiling=Math.min(1,high+gap);
+ function draw(tag,attrs,text){
+  const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+  if(text!==undefined)node.textContent=text;
+  svg.append(node);return node;
+ }
+ const X=v=>70+v/max*467,Y=v=>215-(v-bottom)/(ceiling-bottom)*187;
+ for(let i=0;i<5;i++){
+  const y=215-i*187/4,x=70+i*467/4;
+  draw("path",{d:"M70 "+y+" H537",stroke:"#dce4df"});
+  draw("text",{x:60,y:y+5,"text-anchor":"end"},fmt(bottom+(ceiling-bottom)*i/4,3));
+  draw("text",{x,y:237,"text-anchor":"middle"},fmt(max*i/4,1));
+ }
+ draw("text",{x:300,y:266,"text-anchor":"middle"},$("axis").selectedOptions[0].textContent);
+ const xy=k=>[X(metric(k)),Y(D.search[k].ndcg10)];
+ const [x,y]=xy(key),[rx,ry]=xy(ref);
+ if(key!==ref)draw("line",{x1:rx,y1:ry,x2:x,y2:y,stroke:"#a06342","stroke-dasharray":"4 4","stroke-width":1.5});
+ for(const k of [...keys.filter(k=>k!==key),key]){
+  const [a,b]=xy(k),chosen=k===key;
+  const point=draw("circle",{cx:a,cy:b,r:chosen?8:6,fill:k===ref&&!chosen?"#aa502b":blended(k)?"#006553":"#466d9c",stroke:"white","stroke-width":1.7,role:"button",tabindex:0,"aria-label":name(k)});
+  const title=document.createElementNS("http://www.w3.org/2000/svg","title");title.textContent=name(k)+" · "+fmt(D.search[k].ndcg10,6);point.append(title);
+  point.onclick=()=>{$("model").value=k;indexPage()};
+  point.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();point.onclick()}};
+ }
+ draw("circle",{cx:x,cy:y,r:11,fill:"none",stroke:"#172e2a","stroke-width":1.3,"pointer-events":"none"});
+ draw("text",{x:x>340?x-15:x+15,y:y<60?y+24:y-13,class:"selected","text-anchor":x>340?"end":"start","pointer-events":"none"},name(key));
+}
+function indexPage(){
+ const key=$("model").value,m=D.search[key],base=D.search[m.ref],d=m.ndcg10_minus_ref;
+ const keys=groupKeys(),maxSize=Math.max(...keys.map(k=>D.search[k].index_bytes));graph(keys,key,m.ref);
+ $("modelName").textContent=name(key);
+ $("modelFacts").replaceChildren(stat("nDCG@10",fmt(m.ndcg10,6)),stat("Верно на первом месте",m.correct+" / 1190"),stat("Индекс",fmt(m.index_bytes/1024,2)+" КиБ"),stat("Медиана запроса",fmt(m.p50_us,2)+" мкс"));
+ $("modelDiff").replaceChildren();
+ if(key!==m.ref){
+  $("modelDiff").append(stat("Δ к "+name(m.ref),delta(d.delta)),interval(d.delta,d.ci95),el("p","band","Эталон поднялся в "+d.wins+" запросах и опустился в "+d.losses+". Изменений первого места — "+m.changed_top1+". Индекс занимает "+fmt(m.index_bytes/base.index_bytes*100,1)+"% от базы."));
+ }else $("modelDiff").append(el("p","band","Это базовый вариант. Выберите другой метод, чтобы увидеть изменения ранга эталона и парный интервал."));
+ const order=$("order").value,sign=["ndcg10","correct"].includes(order)?-1:1;
+ $("indexRows").replaceChildren();
+ for(const k of keys.sort((a,b)=>sign*(D.search[a][order]-D.search[b][order]))){
+  const r=D.search[k];
+  record("indexRows",k===key?"marked":k===m.ref?"control":"",name(k),[fmt(r.ndcg10,6),r.correct,fmt(r.hit10,5),meter(r.index_bytes/maxSize,fmt(r.index_bytes/1024,2)),fmt(r.temporary_peak_bytes/1024,2),fmt(r.p50_us,2),fmt(r.p95_us,2),fmt(r.batch_us_per_query,2)],()=>{$("model").value=k;indexPage()});
+ }
+}
+function syncIndex(){
+ const keys=groupKeys(),plain=$("model").value.replace(/^blend_/,"")||"ppr";
+ options("model",keys.map(k=>[k,name(k)]),keys.includes($("model").value)?$("model").value:$("family").value==="blend"?"blend_"+plain:plain);
+ indexPage();
+}
+$("family").onchange=syncIndex;for(const id of ["model","axis","order"])$(id).onchange=indexPage;
+const routeNames={
+ bge:"Только BGE",forward:"Qwen · все 93",linear:"Linear · единогласие",
+ gdn_challenge:"GDN · возражение",gdn_confidence:"GDN · поправка",gdn_tail:"GDN · места 2–5",gdn_risk:"GDN · риск",gdn_margin:"GDN · отрыв",
+ bge_tail:"BGE · места 2–5",bge_risk:"BGE · риск",
+ document_tail:"GDN · сумма логитов",gated_deltanet_reader:"GDN · отбор",gated_deltanet_tail:"GDN · места 2–5",gated_deltanet_all:"GDN · все 93",
+};
+function method(k){
+ if(routeNames[k])return routeNames[k];
+ if(k.startsWith("mha_"))return routeNames[k.replace("mha_","gdn_")].replace("GDN","MHA");
+ if(k.startsWith("linear_gap_"))return "Linear + отрыв · "+k.slice(11);
+ if(k.startsWith("gap_"))return "Отрыв BGE · "+k.slice(4);
+ const [who,rule]=k.split("_");
+ return ({matched:"MHA с доп. MLP",none:"Без читателя",document:"Классификатор"})[who]+" · "+({reader:"отбор",all:"все 93",tail:"места 2–5"})[rule];
+}
+const policies={
+ gdn_challenge:"Основная гипотеза. К 61 вызову Linear добавляем вопросы, в которых два из трёх GDN согласны между собой и выбрали другой абзац, чем BGE.",
+ gdn_confidence:"Сохраняем те же вызовы Linear. К оценке каждого из пяти кандидатов Qwen добавляем ограниченную поправку от GDN.",
+ gdn_tail:"Сохраняем вызовы и первое место Linear. Позиции 2–5 определяет сумма распределений GDN и BGE.",
+ gdn_risk:"Обходимся без Linear. Для Qwen выбираем 61 вопрос с наименьшей суммарной поддержкой лидера по BGE и GDN.",
+ gdn_margin:"Обращаемся к Qwen, если хотя бы один GDN оценивает отрыв лидера BGE от сильнейшего соперника ниже ln 2.",
+ bge_tail:"Сохраняем лидера Linear с Qwen. Остальные четыре документа идут в порядке BGE, без сигнала GDN.",
+ document_tail:"Лидер остаётся тем же. К логитам BGE прибавляем средний логит трёх классификаторов GDN. По сравнению с одним BGE изменились 27 списков, но ранг эталона не изменился ни разу.",
+ gated_deltanet_reader:"Основная гипотеза. Складываем оценку BGE и уверенность GDN в границах цитаты. Берём 61 вопрос с наибольшей угрозой смены лидера BGE.",
+ gated_deltanet_tail:"Сохраняем вызовы и лидера Linear. Позиции 2–5 определяют BGE и уверенность GDN в цитате.",
+ gated_deltanet_all:"Для всех 93 запросов сохраняем первый выбор Qwen. BGE и уверенность GDN в цитате меняют только места 2–5."
+};
+function routes(){
+ const family=$("series").value,{methods,comparisons}=D[family],key=$("rule").value,ref=$("baseline").value;
+ const m=methods[key],b=methods[ref],diff=comparisons[key][ref],d=diff[$("unit").value];
+ $("hypothesis").textContent=method(key);
+ $("policy").textContent=policies[key];
+ $("routeTiles").replaceChildren(tile("nDCG@10",fmt(m.metrics.ndcg10,6),"база "+fmt(b.metrics.ndcg10,6)),tile("Верно @1",integer(m.correct),"база "+integer(b.correct)),tile("Вызовы",m.calls,"база "+b.calls));
+ $("changes").textContent="Изменённых выдач — "+diff.changed_lists+", смен лидера — "+diff.changed_first+". Исправлено первых мест — "+diff.gain_first+", потеряно — "+diff.loss_first+".";
+ $("routeStats").replaceChildren(stat("К базе «"+method(ref)+"»",delta(d.delta)),interval(d.delta,d.ci95),stat("Эталон выше / ниже",d.wins+" / "+d.losses),stat("Δ входных токенов",(m.input_tokens>b.input_tokens?"+":"")+integer(m.input_tokens-b.input_tokens)),el("p","band",d.ci95[0]<=0&&d.ci95[1]>=0?"Интервал разницы включает ноль.":"Интервал не включает ноль. Это наблюдение на уже изученной dev."));
+ $("interpretation").textContent=family==="docs"?"Дополнительная проверка GDN потребовала двух вызовов сверх Linear и потеряла одно верное первое место. На местах 2–5 порядок BGE опередил сумму вероятностей BGE и GDN. Сумма логитов из соседнего раздела повторила результат BGE.":"Уверенность в цитате не гарантирует выбор источника. При бюджете 61 основной вариант дал на два верных первых места меньше, чем Linear. Перестановка мест 2–5 по BGE без читателя оказалась не хуже по nDCG@10.";
+ $("seriesName").textContent=family==="docs"?"Документные модели":"Сигнал от читателя";
+ $("routeRows").replaceChildren();
+ const ordered=[key,ref,...Object.keys(methods).filter(k=>k!==key&&k!==ref&&($("allRules").checked||k in comparisons[key]||k in comparisons))];
+ for(const k of ordered){
+  const r=methods[k],click=k in comparisons?()=>{$("rule").value=k;syncRef()}:k in comparisons[key]?()=>{$("baseline").value=k;routes()}:null;
+  record("routeRows",k===key?"marked":k===ref?"control":"",method(k),[fmt(r.metrics.ndcg10,6),integer(r.correct),fmt(r.metrics.mrr10,6),meter(r.calls/93,r.calls),integer(r.input_tokens)],click);
+ }
+}
+function syncRef(){
+ const key=$("rule").value,refs=Object.keys(D[$("series").value].comparisons[key]);
+ const defaults={document_tail:"none_tail",gdn_tail:"bge_tail",bge_tail:"gdn_tail",gated_deltanet_tail:"none_tail",gated_deltanet_all:"none_all"};
+ options("baseline",refs.map(k=>[k,method(k)]),defaults[key]||"linear");routes();
+}
+function syncRules(){
+ const keys=Object.keys(D[$("series").value].comparisons);
+ options("rule",keys.map(k=>[k,method(k)]),keys[0]);syncRef();
+}
+$("series").onchange=syncRules;$("rule").onchange=syncRef;
+for(const id of ["baseline","unit","allRules"])$(id).onchange=routes;
+const opNames={prepare:"Подготовка Q/K и β",mixer:"Миксер первого блока",reader:"Весь читатель"};
+const deviceNames={torch:"PyTorch",v1:"Triton v1",v2:"Triton v2",linear:"Linear",mha:"MHA",native:"Исходный",packed:"Упаковка",scan:"Скан"};
+const scenario={bench:"Без обучения",qa:"QA · подготовка",scan:"QA · скан"};
+const shapeName=r=>(r.mode?(r.mode==="eager"?"Eager":"CUDA Graph"):(r.dtype==="fp32"?"FP32":"FP16 AMP"))+" · "+r.batch+" · "+r.length;
+const scanCase=(mode,batch)=>D.cuda.scan.rows.find(r=>r.mode===mode&&r.batch===batch);
+function readerSeries(batch){
+ const rows=[];
+ const qa=D.cuda.qa?.rows.find(r=>r.dtype==="fp32"&&r.batch===batch&&r.length===128);
+ if(qa)rows.push(["Только подготовка","Eager",qa.reader,"torch","v2"]);
+ for(const mode of ["eager","graph"])rows.push(["Скан",mode==="graph"?"CUDA Graph":"Eager",scanCase(mode,batch).reader,"native","scan"]);
+ return rows;
+}
+function scanOverview(batch){
+ $("scanBatch").value=batch;$("comparisonBatch").value=batch;
+ $("scanHighlights").replaceChildren();$("comparisonRows").replaceChildren();
+ for(const [title,mode,point,reference,optimized] of readerSeries(Number(batch))){
+  const [ratio,low,high]=point.ratios[reference];
+  $("scanHighlights").append(tile(title,fmt(ratio,2)+" ×",mode));
+  record("comparisonRows",optimized==="scan"&&mode==="Eager"?"marked":"",title,[mode,fmt(point.median[reference],2),fmt(point.median[optimized],2),fmt(ratio,4)+" ×",ci([low,high],4)]);
+ }
+}
+function gpuPage(){
+ const source=$("gpuSeries").value,series=D.cuda[source],index=Number($("gpuShape").value),scope=$("gpuScope").value,base=$("gpuBase").value;
+ const isScan=source==="scan",names=isScan?["native","packed","scan"]:["torch","v1","v2","linear","mha"];
+ const target=names[2],targetName=deviceNames[target];
+ const current=series.rows[index][scope],times=current.median,limit=Math.max(...Object.values(times));
+ if(D.cuda.scan&&source!=="bench")scanOverview(series.rows[index].batch);
+ $("cudaMeta").textContent=series.gpu+" · "+series.n+" парных измерений · "+(isScan?"FP32 · режим, батч B и длина T":"формат, батч B и длина T")+(series.failed?" · пропущено из-за ошибок "+series.failed:"");
+ $("cudaBars").replaceChildren();
+ for(const k of names)if(k in times){
+  const r=el("div","stat");r.append(el("span","",deviceNames[k]),meter(times[k]/limit,fmt(times[k],2)+" мкс",k===target?"":"alt"));$("cudaBars").append(r);
+ }
+ $("cudaNote").textContent="Повторов внутри замера — "+current.inner+". Время дано на один проход батча. Полосы начинаются от нуля.";
+ const [ratio,low,high]=current.ratios[base];
+ $("cudaRatio").replaceChildren(stat(deviceNames[base]+" / "+targetName,fmt(ratio,4)+" ×"),interval(ratio,[low,high],1,4),
+ stat("Макс. отклонение от "+(isScan?"исходного":"PyTorch"),current.error.toExponential(2)),stat("Допуск",current.tol.toExponential(1)));
+ if(isScan)$("cudaRatio").append(stat("Относительная ошибка L2",current.relative.toExponential(2)));
+ const conclusion=low<=1&&high>=1?"Доверительный интервал включает 1. Ускорение не подтверждено.":targetName+(low>1?" быстрее":" медленнее")+" выбранной базы для этой операции и формы.";
+ $("cudaRatio").append(el("p","band",conclusion));
+ const note={scan:"Специализация FP32 на 128 позициях, четыре головы по 32. Упаковка объединяет шесть проекций в одну, скан дополнительно объединяет вычисления рекуррентного блока. Выбор базы позволяет отделить влияние скана.",
+ qa:"Обученный читатель на готовых признаках E5. Triton v2 меняет только подготовку Q, K и β. Это отдельный опыт.",
+ bench:"Необученные блоки, случайные векторы токенов и лексические признаки. Это тест производительности на формах входа."};
+ $("cudaLimit").textContent=note[source]+" Коэффициент — медиана парных отношений времени. 95% интервалы получены бутстрэпом по замерам. Время E5 и Qwen и качество ответов не измерялись.";
+ const headers=[isScan?"Режим · B · T":"Формат · B · T",...names.slice(0,3).map(k=>deviceNames[k]+", мкс"),"База / "+targetName,"95% ДИ"];
+ $("cudaHead").replaceChildren(...headers.map(v=>el("th","",v)));
+ $("cudaRows").replaceChildren();
+ series.rows.forEach((v,i)=>{
+  const t=v[scope],r=t.ratios[base];
+  record("cudaRows",index===i?"marked":"",shapeName(v),[...names.slice(0,3).map(k=>fmt(t.median[k],2)),fmt(r[0],4)+" ×",ci(r.slice(1),4)],()=>{$("gpuShape").value=i;gpuPage()});
+ });
+}
+function syncGPU(){
+ const key=$("gpuSeries").value,rows=D.cuda[key].rows,scan=key==="scan";
+ const batch=Number($("scanBatch").value)||5;
+ options("gpuShape",rows.map((r,i)=>[i,shapeName(r)]),rows.findIndex(r=>r.dtype==="fp32"&&r.batch===batch&&r.length===128));
+ options("gpuScope",Object.entries(opNames).filter(([k])=>k in rows[0]),"reader");
+ const bases=scan?["native","packed"]:["torch","v1"];
+ options("gpuBase",bases.map(k=>[k,deviceNames[k]]),bases[0]);
+ gpuPage();
+}
+if(Object.keys(D.cuda).length){
+ const tab=document.querySelector('[data-go="cuda"]');tab.hidden=false;
+ if(D.cuda.scan){
+  $("scanDevice").textContent=D.cuda.scan.gpu+" · GDN · FP32";
+  $("scanCard").hidden=false;
+  $("scanCompare").hidden=!D.cuda.qa;
+  $("comparisonBatch").onchange=()=>scanOverview($("comparisonBatch").value);
+  $("scanBatch").onchange=()=>scanOverview($("scanBatch").value);
+  $("scanOpen").onclick=()=>{$("gpuSeries").value="scan";syncGPU();tab.onclick();};
+ }
+ options("gpuSeries",Object.keys(D.cuda).map(k=>[k,scenario[k]]),D.cuda.scan?"scan":"qa");
+ $("gpuSeries").onchange=syncGPU;
+ for(const id of ["gpuScope","gpuBase","gpuShape"])$(id).onchange=gpuPage;
+ syncGPU();
+}
+function pipelinePage(){
+ const kind=$("pathScope").value,rows=D.pipeline[kind],answer=kind==="answers",count=answer?64:1190;
+ const base=rows.standard,model=rows.compressed,diff=model.seconds-base.seconds;
+ const labels={standard:"Полный текст",compressed:"Сжатие GDN",memory:"Qwen без документов"};
+ const limit=Math.max(...Object.values(rows).map(r=>r.seconds));
+ $("pipelineTiles").replaceChildren(tile("Δ времени, с",delta(diff,2),"сжатие − полный текст"),
+  answer?tile("Δ EM",delta(model.em-base.em,4),"доля точных совпадений"):tile("Δ nDCG@10",delta(model.ndcg10-base.ndcg10,6),"первая десятка"),
+  answer?tile("Δ F1",delta(model.f1-base.f1,4),"сходство с эталоном"):tile("Δ токенов",integer(model.tokens-base.tokens),"на выбор абзаца"));
+ const cols=answer?["Вариант","Время, с","EM","F1"]:["Вариант","Время, с","nDCG@10","Верно @1","Вызовы","Токены входа"];
+ $("pipelineHead").replaceChildren(...cols.map(c=>el("th","",c)));
+ $("pipelineRows").replaceChildren();
+ for(const [k,r] of Object.entries(rows)){
+  const fields=answer?[fmt(r.em,4),fmt(r.f1,4)]:[fmt(r.ndcg10,6),integer(r.correct),r.calls,integer(r.tokens)];
+  record("pipelineRows",k==="compressed"?"marked":"",labels[k],[meter(r.seconds/limit,fmt(r.seconds,2)),...fields]);
+ }
+ $("pipelineNote").textContent=answer?"На 64 случайных вопросах поиск запущен заново для каждого из двух вариантов с абзацами. Прирост F1 связан с одним предлогом в ответе из того же источника. Преимущество по точности не установлено. Контроль без документов помогает оценить роль памяти Qwen. Отказы входят в знаменатель. Это малая выборка.":"На 1 190 вопросах измерено время до выдачи десяти абзацев. Общий этап E5 и BGE замерен один раз и учтён в обоих вариантах. Выбор абзаца выполняет Qwen.";
+ $("pipelineUnit").textContent="Секунды на весь набор из "+integer(count)+" вопросов. Время обработки пакета не показывает задержку одиночного запроса.";
+}
+if(D.pipeline){
+ document.querySelector('[data-go="pipeline"]').hidden=false;
+ $("pathScope").onchange=pipelinePage;pipelinePage();
+}
+const tabs=document.querySelectorAll("nav button");
+for(const t of tabs)t.onclick=()=>{for(const other of tabs){$(other.dataset.go).hidden=t!==other;other.setAttribute("aria-pressed",String(t===other))}};
+syncIndex();syncRules();
+</script>
+</body>
+</html>

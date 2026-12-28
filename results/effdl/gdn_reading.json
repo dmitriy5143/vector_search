@@ -1,0 +1,947 @@
+{
+  "questions": 1190,
+  "paragraphs": 240,
+  "articles": 48,
+  "methods": {
+    "bge": {
+      "calls": 0,
+      "input_tokens": 0,
+      "correct": 1163,
+      "metrics": {
+        "hit1": 0.9773109243697479,
+        "hit5": 1.0,
+        "hit10": 1.0,
+        "mrr10": 0.9882352941176471,
+        "ndcg10": 0.9912960622569034
+      }
+    },
+    "forward": {
+      "calls": 93,
+      "input_tokens": 137800,
+      "correct": 1174,
+      "metrics": {
+        "hit1": 0.9865546218487395,
+        "hit5": 1.0,
+        "hit10": 1.0,
+        "mrr10": 0.9926470588235294,
+        "ndcg10": 0.9945393559671687
+      }
+    },
+    "linear": {
+      "calls": 61,
+      "input_tokens": 91174,
+      "correct": 1175,
+      "metrics": {
+        "hit1": 0.9873949579831933,
+        "hit5": 1.0,
+        "hit10": 1.0,
+        "mrr10": 0.9932773109243698,
+        "ndcg10": 0.9950177790276113
+      }
+    },
+    "gap_61": {
+      "calls": 61,
+      "input_tokens": 89762,
+      "correct": 1173,
+      "metrics": {
+        "hit1": 0.9857142857142858,
+        "hit5": 1.0,
+        "hit10": 1.0,
+        "mrr10": 0.9923669467787114,
+        "ndcg10": 0.9943392379059444
+      }
+    },
+    "gated_deltanet_reader": {
+      "calls": 61,
+      "input_tokens": 88266,
+      "correct": 1173,
+      "metrics": {
+        "hit1": 0.9857142857142858,
+        "hit5": 1.0,
+        "hit10": 1.0,
+        "mrr10": 0.9923669467787114,
+        "ndcg10": 0.9943392379059444
+      }
+    },
+    "gated_deltanet_tail": {
+      "calls": 61,
+      "input_tokens": 91174,
+      "correct": 1175,
+      "metrics": {
+        "hit1": 0.9873949579831933,
+        "hit5": 1.0,
+        "hit10": 1.0,
+        "mrr10": 0.9934873949579832,
+        "ndcg10": 0.9951795740403981
+      }
+    },
+    "gated_deltanet_all": {
+      "calls": 93,
+      "input_tokens": 137800,
+      "correct": 1174,
+      "metrics": {
+        "hit1": 0.9865546218487395,
+        "hit5": 1.0,
+        "hit10": 1.0,
+        "mrr10": 0.9930672268907563,
+        "ndcg10": 0.9948694309761723
+      }
+    },
+    "matched_reader": {
+      "calls": 61,
+      "input_tokens": 90127,
+      "correct": 1172,
+      "metrics": {
+        "hit1": 0.984873949579832,
+        "hit5": 1.0,
+        "hit10": 1.0,
+        "mrr10": 0.9918067226890757,
+        "ndcg10": 0.9939190698387175
+      }
+    },
+    "matched_tail": {
+      "calls": 61,
+      "input_tokens": 91174,
+      "correct": 1175,
+      "metrics": {
+        "hit1": 0.9873949579831933,
+        "hit5": 1.0,
+        "hit10": 1.0,
+        "mrr10": 0.9935574229691876,
+        "ndcg10": 0.9952378290336138
+      }
+    },
+    "matched_all": {
+      "calls": 93,
+      "input_tokens": 137800,
+      "correct": 1174,
+      "metrics": {
+        "hit1": 0.9865546218487395,
+        "hit5": 1.0,
+        "hit10": 1.0,
+        "mrr10": 0.9931372549019607,
+        "ndcg10": 0.9949276859693882
+      }
+    },
+    "document_reader": {
+      "calls": 61,
+      "input_tokens": 89945,
+      "correct": 1172,
+      "metrics": {
+        "hit1": 0.984873949579832,
+        "hit5": 1.0,
+        "hit10": 1.0,
+        "mrr10": 0.9919467787114845,
+        "ndcg10": 0.9940290948417185
+      }
+    },
+    "document_tail": {
+      "calls": 61,
+      "input_tokens": 91174,
+      "correct": 1175,
+      "metrics": {
+        "hit1": 0.9873949579831933,
+        "hit5": 1.0,
+        "hit10": 1.0,
+        "mrr10": 0.9935574229691876,
+        "ndcg10": 0.9952378290336138
+      }
+    },
+    "document_all": {
+      "calls": 93,
+      "input_tokens": 137800,
+      "correct": 1174,
+      "metrics": {
+        "hit1": 0.9865546218487395,
+        "hit5": 1.0,
+        "hit10": 1.0,
+        "mrr10": 0.9931372549019607,
+        "ndcg10": 0.9949276859693882
+      }
+    },
+    "none_reader": {
+      "calls": 61,
+      "input_tokens": 89762,
+      "correct": 1173,
+      "metrics": {
+        "hit1": 0.9857142857142858,
+        "hit5": 1.0,
+        "hit10": 1.0,
+        "mrr10": 0.9923669467787114,
+        "ndcg10": 0.9943392379059444
+      }
+    },
+    "none_tail": {
+      "calls": 61,
+      "input_tokens": 91174,
+      "correct": 1175,
+      "metrics": {
+        "hit1": 0.9873949579831933,
+        "hit5": 1.0,
+        "hit10": 1.0,
+        "mrr10": 0.9935574229691876,
+        "ndcg10": 0.9952378290336138
+      }
+    },
+    "none_all": {
+      "calls": 93,
+      "input_tokens": 137800,
+      "correct": 1174,
+      "metrics": {
+        "hit1": 0.9865546218487395,
+        "hit5": 1.0,
+        "hit10": 1.0,
+        "mrr10": 0.9931372549019607,
+        "ndcg10": 0.9949276859693882
+      }
+    }
+  },
+  "comparisons": {
+    "gated_deltanet_reader": {
+      "linear": {
+        "changed_lists": 12,
+        "changed_first": 6,
+        "gain_first": 2,
+        "loss_first": 4,
+        "changed_gold_rank": [
+          "56f86e91aef2371900626068",
+          "5728e07e3acd2414000e00ea",
+          "5728eb1a3acd2414000e01c7",
+          "5728eef92ca10214002daab0",
+          "5727aec03acd2414000de991",
+          "5727cc15ff5b5019007d9576"
+        ],
+        "paragraph": {
+          "delta": -0.0006785411216669679,
+          "ci95": [
+            -0.0024383302082672384,
+            0.0010841848398953082
+          ],
+          "wins": 2,
+          "losses": 4
+        },
+        "article": {
+          "delta": -0.0006785411216669679,
+          "ci95": [
+            -0.0019711390684882387,
+            0.0002295303366575265
+          ],
+          "wins": 2,
+          "losses": 4
+        }
+      },
+      "forward": {
+        "changed_lists": 13,
+        "changed_first": 7,
+        "gain_first": 3,
+        "loss_first": 4,
+        "changed_gold_rank": [
+          "56f86e91aef2371900626068",
+          "57264b3edd62a815002e80ac",
+          "5728e07e3acd2414000e00ea",
+          "57273f27dd62a815002e9a0d",
+          "5727aec03acd2414000de991",
+          "57281ab63acd2414000df494",
+          "572a1046af94a219006aa78e"
+        ],
+        "paragraph": {
+          "delta": -0.00020011806122444112,
+          "ci95": [
+            -0.001907546018312271,
+            0.001546826480433196
+          ],
+          "wins": 3,
+          "losses": 4
+        },
+        "article": {
+          "delta": -0.00020011806122444112,
+          "ci95": [
+            -0.0018940884761819378,
+            0.0015646040321255202
+          ],
+          "wins": 3,
+          "losses": 4
+        }
+      },
+      "bge": {
+        "changed_lists": 31,
+        "changed_first": 17,
+        "gain_first": 13,
+        "loss_first": 3,
+        "changed_gold_rank": [
+          "56beca913aeaaa14008c946f",
+          "57097d63ed30961900e84200",
+          "57111713a58dae1900cd6c00",
+          "572a020f6aef05140015519a",
+          "5725c91e38643c19005acced",
+          "5726449f1125e71900ae1928",
+          "57264b3edd62a815002e80aa",
+          "572663a9f1498d1400e8ddf6",
+          "5728eb1a3acd2414000e01c7",
+          "5728eef92ca10214002daab0",
+          "5727cc15ff5b5019007d9576",
+          "5727de862ca10214002d9863",
+          "5727cb4b2ca10214002d9678",
+          "572957ad1d046914007792dc",
+          "5729a26d6aef05140015505d",
+          "572fffb404bcaa1900d76fef"
+        ],
+        "paragraph": {
+          "delta": 0.0030431756490410236,
+          "ci95": [
+            0.00043773440913398733,
+            0.00590719836968219
+          ],
+          "wins": 13,
+          "losses": 3
+        },
+        "article": {
+          "delta": 0.0030431756490410236,
+          "ci95": [
+            0.0008078177595881696,
+            0.005230204326356187
+          ],
+          "wins": 13,
+          "losses": 3
+        }
+      },
+      "gap_61": {
+        "changed_lists": 7,
+        "changed_first": 4,
+        "gain_first": 2,
+        "loss_first": 2,
+        "changed_gold_rank": [
+          "57111713a58dae1900cd6c00",
+          "5728e07e3acd2414000e00ea",
+          "57281ab63acd2414000df494",
+          "572a1046af94a219006aa78e"
+        ],
+        "paragraph": {
+          "delta": 0.0,
+          "ci95": [
+            -0.0012555019153972875,
+            0.001236520136465544
+          ],
+          "wins": 2,
+          "losses": 2
+        },
+        "article": {
+          "delta": 0.0,
+          "ci95": [
+            -0.0012180536185760478,
+            0.0012344781998691338
+          ],
+          "wins": 2,
+          "losses": 2
+        }
+      },
+      "none_reader": {
+        "changed_lists": 7,
+        "changed_first": 4,
+        "gain_first": 2,
+        "loss_first": 2,
+        "changed_gold_rank": [
+          "57111713a58dae1900cd6c00",
+          "5728e07e3acd2414000e00ea",
+          "57281ab63acd2414000df494",
+          "572a1046af94a219006aa78e"
+        ],
+        "paragraph": {
+          "delta": 0.0,
+          "ci95": [
+            -0.0012555019153972875,
+            0.001236520136465544
+          ],
+          "wins": 2,
+          "losses": 2
+        },
+        "article": {
+          "delta": 0.0,
+          "ci95": [
+            -0.0012180536185760478,
+            0.0012344781998691338
+          ],
+          "wins": 2,
+          "losses": 2
+        }
+      },
+      "matched_reader": {
+        "changed_lists": 10,
+        "changed_first": 6,
+        "gain_first": 3,
+        "loss_first": 2,
+        "changed_gold_rank": [
+          "56beca913aeaaa14008c946f",
+          "5728e07e3acd2414000e00ea",
+          "5728eef92ca10214002daab0",
+          "57273f27dd62a815002e9a0d",
+          "5727aec03acd2414000de991"
+        ],
+        "paragraph": {
+          "delta": 0.0004201680672268908,
+          "ci95": [
+            -0.0011659151041013922,
+            0.0019759897198531537
+          ],
+          "wins": 3,
+          "losses": 2
+        },
+        "article": {
+          "delta": 0.0004201680672268908,
+          "ci95": [
+            -0.0006638253079396,
+            0.0016709822031697656
+          ],
+          "wins": 3,
+          "losses": 2
+        }
+      },
+      "document_reader": {
+        "changed_lists": 9,
+        "changed_first": 5,
+        "gain_first": 3,
+        "loss_first": 2,
+        "changed_gold_rank": [
+          "56beca913aeaaa14008c946f",
+          "56f86e91aef2371900626068",
+          "57111713a58dae1900cd6c00",
+          "57264b3edd62a815002e80ac",
+          "5728e07e3acd2414000e00ea"
+        ],
+        "paragraph": {
+          "delta": 0.00031014306422566594,
+          "ci95": [
+            -0.0009487870426696443,
+            0.0017902272686036334
+          ],
+          "wins": 3,
+          "losses": 2
+        },
+        "article": {
+          "delta": 0.00031014306422566594,
+          "ci95": [
+            -0.0010006504388923542,
+            0.0015895871891741847
+          ],
+          "wins": 3,
+          "losses": 2
+        }
+      }
+    },
+    "gated_deltanet_tail": {
+      "linear": {
+        "changed_lists": 59,
+        "changed_first": 0,
+        "gain_first": 0,
+        "loss_first": 0,
+        "changed_gold_rank": [
+          "5728e715ff5b5019007da914",
+          "5727aec03acd2414000de991",
+          "572957ad1d046914007792dc"
+        ],
+        "paragraph": {
+          "delta": 0.00016179501278681355,
+          "ci95": [
+            -0.00011660797632734558,
+            0.000506896994921237
+          ],
+          "wins": 2,
+          "losses": 1
+        },
+        "article": {
+          "delta": 0.00016179501278681355,
+          "ci95": [
+            -0.0001153603044633316,
+            0.0005591875833332313
+          ],
+          "wins": 2,
+          "losses": 1
+        }
+      },
+      "forward": {
+        "changed_lists": 63,
+        "changed_first": 7,
+        "gain_first": 4,
+        "loss_first": 3,
+        "changed_gold_rank": [
+          "57264b3edd62a815002e80ac",
+          "5728e715ff5b5019007da914",
+          "5728eb1a3acd2414000e01c7",
+          "5728eef92ca10214002daab0",
+          "57273f27dd62a815002e9a0d",
+          "5727aec03acd2414000de991",
+          "5727cc15ff5b5019007d9576",
+          "57281ab63acd2414000df494",
+          "572a1046af94a219006aa78e",
+          "572957ad1d046914007792dc"
+        ],
+        "paragraph": {
+          "delta": 0.0006402180732293404,
+          "ci95": [
+            -0.0011447773662347695,
+            0.0025125133665482692
+          ],
+          "wins": 6,
+          "losses": 4
+        },
+        "article": {
+          "delta": 0.0006402180732293404,
+          "ci95": [
+            -0.0007534492734021095,
+            0.002204780633984173
+          ],
+          "wins": 6,
+          "losses": 4
+        }
+      },
+      "bge": {
+        "changed_lists": 61,
+        "changed_first": 17,
+        "gain_first": 14,
+        "loss_first": 2,
+        "changed_gold_rank": [
+          "56beca913aeaaa14008c946f",
+          "56f86e91aef2371900626068",
+          "57097d63ed30961900e84200",
+          "57111713a58dae1900cd6c00",
+          "572a020f6aef05140015519a",
+          "5725c91e38643c19005acced",
+          "5726449f1125e71900ae1928",
+          "57264b3edd62a815002e80aa",
+          "572663a9f1498d1400e8ddf6",
+          "5728e07e3acd2414000e00ea",
+          "5728e715ff5b5019007da914",
+          "5727aec03acd2414000de991",
+          "5727de862ca10214002d9863",
+          "5727cb4b2ca10214002d9678",
+          "572957ad1d046914007792dc",
+          "5729a26d6aef05140015505d",
+          "572fffb404bcaa1900d76fef"
+        ],
+        "paragraph": {
+          "delta": 0.003883511783494805,
+          "ci95": [
+            0.001442559369226746,
+            0.006649292961925566
+          ],
+          "wins": 14,
+          "losses": 3
+        },
+        "article": {
+          "delta": 0.003883511783494805,
+          "ci95": [
+            0.0016758789016772702,
+            0.006028848879771442
+          ],
+          "wins": 14,
+          "losses": 3
+        }
+      },
+      "gap_61": {
+        "changed_lists": 66,
+        "changed_first": 8,
+        "gain_first": 5,
+        "loss_first": 3,
+        "changed_gold_rank": [
+          "56f86e91aef2371900626068",
+          "57111713a58dae1900cd6c00",
+          "5728e715ff5b5019007da914",
+          "5728eb1a3acd2414000e01c7",
+          "5728eef92ca10214002daab0",
+          "5727aec03acd2414000de991",
+          "5727cc15ff5b5019007d9576",
+          "57281ab63acd2414000df494",
+          "572a1046af94a219006aa78e",
+          "572957ad1d046914007792dc"
+        ],
+        "paragraph": {
+          "delta": 0.0008403361344537816,
+          "ci95": [
+            -0.0010311479178626603,
+            0.0027484102937445003
+          ],
+          "wins": 6,
+          "losses": 4
+        },
+        "article": {
+          "delta": 0.0008403361344537816,
+          "ci95": [
+            -0.0002819798296500637,
+            0.0021442374736248765
+          ],
+          "wins": 6,
+          "losses": 4
+        }
+      },
+      "none_tail": {
+        "changed_lists": 50,
+        "changed_first": 0,
+        "gain_first": 0,
+        "loss_first": 0,
+        "changed_gold_rank": [
+          "5728e715ff5b5019007da914"
+        ],
+        "paragraph": {
+          "delta": -5.825499321563609e-05,
+          "ci95": [
+            -0.00017852682317048843,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1
+        },
+        "article": {
+          "delta": -5.825499321563609e-05,
+          "ci95": [
+            -0.00018211061802085886,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1
+        }
+      },
+      "matched_tail": {
+        "changed_lists": 35,
+        "changed_first": 0,
+        "gain_first": 0,
+        "loss_first": 0,
+        "changed_gold_rank": [
+          "5728e715ff5b5019007da914"
+        ],
+        "paragraph": {
+          "delta": -5.825499321563609e-05,
+          "ci95": [
+            -0.00017852682317048843,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1
+        },
+        "article": {
+          "delta": -5.825499321563609e-05,
+          "ci95": [
+            -0.00018211061802085886,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1
+        }
+      },
+      "document_tail": {
+        "changed_lists": 53,
+        "changed_first": 0,
+        "gain_first": 0,
+        "loss_first": 0,
+        "changed_gold_rank": [
+          "5728e715ff5b5019007da914"
+        ],
+        "paragraph": {
+          "delta": -5.825499321563609e-05,
+          "ci95": [
+            -0.00017852682317048843,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1
+        },
+        "article": {
+          "delta": -5.825499321563609e-05,
+          "ci95": [
+            -0.00018211061802085886,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1
+        }
+      }
+    },
+    "gated_deltanet_all": {
+      "linear": {
+        "changed_lists": 62,
+        "changed_first": 7,
+        "gain_first": 3,
+        "loss_first": 4,
+        "changed_gold_rank": [
+          "57264b3edd62a815002e80ac",
+          "5728e715ff5b5019007da914",
+          "5728eb1a3acd2414000e01c7",
+          "5728eef92ca10214002daab0",
+          "57273f27dd62a815002e9a0d",
+          "5727aec03acd2414000de991",
+          "5727cc15ff5b5019007d9576",
+          "57281ab63acd2414000df494",
+          "572a1046af94a219006aa78e",
+          "572957ad1d046914007792dc"
+        ],
+        "paragraph": {
+          "delta": -0.0001483480514388524,
+          "ci95": [
+            -0.0017748465087015415,
+            0.0014714713577643028
+          ],
+          "wins": 5,
+          "losses": 5
+        },
+        "article": {
+          "delta": -0.0001483480514388524,
+          "ci95": [
+            -0.0014347301287146485,
+            0.001157408205560785
+          ],
+          "wins": 5,
+          "losses": 5
+        }
+      },
+      "forward": {
+        "changed_lists": 60,
+        "changed_first": 0,
+        "gain_first": 0,
+        "loss_first": 0,
+        "changed_gold_rank": [
+          "5728e715ff5b5019007da914",
+          "5728eb1a3acd2414000e01c7",
+          "5727aec03acd2414000de991",
+          "572957ad1d046914007792dc"
+        ],
+        "paragraph": {
+          "delta": 0.0003300750090036744,
+          "ci95": [
+            -5.9304030866248874e-05,
+            0.0008572617818874905
+          ],
+          "wins": 3,
+          "losses": 1
+        },
+        "article": {
+          "delta": 0.0003300750090036744,
+          "ci95": [
+            0.0,
+            0.0007084306713323779
+          ],
+          "wins": 3,
+          "losses": 1
+        }
+      },
+      "bge": {
+        "changed_lists": 64,
+        "changed_first": 24,
+        "gain_first": 17,
+        "loss_first": 6,
+        "changed_gold_rank": [
+          "56beca913aeaaa14008c946f",
+          "56f86e91aef2371900626068",
+          "57097d63ed30961900e84200",
+          "57111713a58dae1900cd6c00",
+          "572a020f6aef05140015519a",
+          "5725c91e38643c19005acced",
+          "5726449f1125e71900ae1928",
+          "57264b3edd62a815002e80aa",
+          "57264b3edd62a815002e80ac",
+          "572663a9f1498d1400e8ddf6",
+          "5728e07e3acd2414000e00ea",
+          "5728e715ff5b5019007da914",
+          "5728eb1a3acd2414000e01c7",
+          "5728eef92ca10214002daab0",
+          "57273f27dd62a815002e9a0d",
+          "5727aec03acd2414000de991",
+          "5727cc15ff5b5019007d9576",
+          "5727de862ca10214002d9863",
+          "5727cb4b2ca10214002d9678",
+          "57281ab63acd2414000df494",
+          "572a1046af94a219006aa78e",
+          "572957ad1d046914007792dc",
+          "5729a26d6aef05140015505d",
+          "572fffb404bcaa1900d76fef"
+        ],
+        "paragraph": {
+          "delta": 0.0035733687192691394,
+          "ci95": [
+            0.0009559548998878027,
+            0.006668898380728452
+          ],
+          "wins": 17,
+          "losses": 7
+        },
+        "article": {
+          "delta": 0.0035733687192691394,
+          "ci95": [
+            0.0011184904818464859,
+            0.006000077285724654
+          ],
+          "wins": 17,
+          "losses": 7
+        }
+      },
+      "gap_61": {
+        "changed_lists": 64,
+        "changed_first": 5,
+        "gain_first": 3,
+        "loss_first": 2,
+        "changed_gold_rank": [
+          "56f86e91aef2371900626068",
+          "57111713a58dae1900cd6c00",
+          "57264b3edd62a815002e80ac",
+          "5728e715ff5b5019007da914",
+          "5728eb1a3acd2414000e01c7",
+          "57273f27dd62a815002e9a0d",
+          "5727aec03acd2414000de991",
+          "572957ad1d046914007792dc"
+        ],
+        "paragraph": {
+          "delta": 0.0005301930702281156,
+          "ci95": [
+            -0.0008758261711908229,
+            0.0020223398978264895
+          ],
+          "wins": 5,
+          "losses": 3
+        },
+        "article": {
+          "delta": 0.0005301930702281156,
+          "ci95": [
+            -0.0008602133138065235,
+            0.0019383777650132674
+          ],
+          "wins": 5,
+          "losses": 3
+        }
+      },
+      "none_all": {
+        "changed_lists": 50,
+        "changed_first": 0,
+        "gain_first": 0,
+        "loss_first": 0,
+        "changed_gold_rank": [
+          "5728e715ff5b5019007da914"
+        ],
+        "paragraph": {
+          "delta": -5.825499321563609e-05,
+          "ci95": [
+            -0.00017852682317048843,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1
+        },
+        "article": {
+          "delta": -5.825499321563609e-05,
+          "ci95": [
+            -0.00018211061802085886,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1
+        }
+      },
+      "matched_all": {
+        "changed_lists": 35,
+        "changed_first": 0,
+        "gain_first": 0,
+        "loss_first": 0,
+        "changed_gold_rank": [
+          "5728e715ff5b5019007da914"
+        ],
+        "paragraph": {
+          "delta": -5.825499321563609e-05,
+          "ci95": [
+            -0.00017852682317048843,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1
+        },
+        "article": {
+          "delta": -5.825499321563609e-05,
+          "ci95": [
+            -0.00018211061802085886,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1
+        }
+      },
+      "document_all": {
+        "changed_lists": 53,
+        "changed_first": 0,
+        "gain_first": 0,
+        "loss_first": 0,
+        "changed_gold_rank": [
+          "5728e715ff5b5019007da914"
+        ],
+        "paragraph": {
+          "delta": -5.825499321563609e-05,
+          "ci95": [
+            -0.00017852682317048843,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1
+        },
+        "article": {
+          "delta": -5.825499321563609e-05,
+          "ci95": [
+            -0.00018211061802085886,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1
+        }
+      }
+    },
+    "document_tail": {
+      "none_tail": {
+        "changed_lists": 27,
+        "changed_first": 0,
+        "gain_first": 0,
+        "loss_first": 0,
+        "changed_gold_rank": [],
+        "paragraph": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "article": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "linear": {
+        "changed_lists": 42,
+        "changed_first": 0,
+        "gain_first": 0,
+        "loss_first": 0,
+        "changed_gold_rank": [
+          "5727aec03acd2414000de991",
+          "572957ad1d046914007792dc"
+        ],
+        "paragraph": {
+          "delta": 0.00022005000600244963,
+          "ci95": [
+            0.0,
+            0.0005604989657861827
+          ],
+          "wins": 2,
+          "losses": 0
+        },
+        "article": {
+          "delta": 0.00022005000600244963,
+          "ci95": [
+            0.0,
+            0.0005727711770411811
+          ],
+          "wins": 2,
+          "losses": 0
+        }
+      }
+    }
+  }
+}

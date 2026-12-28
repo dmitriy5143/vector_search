@@ -1,11 +1,13 @@
 """Cross-check TREC-only audit and its article-level robustness tests."""
 
+import hashlib
 import json
 from pathlib import Path
 
 import pytest
 
 from scripts import audit_xquad as audit
+from scripts import xquad_bundle as bundle
 
 
 def test_audit_identifies_misses_and_damaged_runs():
@@ -41,24 +43,63 @@ def test_official_trec_audit_matches_numpy():
         return json.loads(Path("results", f"xquad_{name}.json").read_text())
 
     reference = read("challenge")
-    reference["methods"].update({k + "_full": v for k, v in read("length")["methods"].items()})
-    info = json.loads(Path("results/effdl/route_controls.json").read_text())
-    reference["methods"].update(
-        gdn_mean=info["controls"]["gated_deltanet_mean"]["metrics"],
-        linear_mean=info["controls"]["linear_attn_mean"]["metrics"],
-        linear_live=info["live"],
-    )
+    methods = bundle.reference_methods()
     stored = read("audit")
+    assert stored["run_count"] == len(audit.RUNS) == len(set(audit.RUNS.values())) == 23
+    assert stored["runs"].keys() == audit.RUNS.keys() == methods.keys() == bundle.LABELS.keys()
     assert stored["queries"] == reference["n"] == 1190
     assert stored["articles"] == reference["articles"] == 48
     assert stored["distinct_questions"] == 1186
     for method, v in stored["runs"].items():
-        local = reference["methods"][method]
+        local = methods[method]
         for k, r in (("ndcg10", "ndcg10"), ("recall1", "hit1"), ("recall10", "hit10")):
             assert v[k] == pytest.approx(local[r], abs=1e-12)
         assert len(v["leave_article_out"]) == 48
         if method != "primary":
             assert stored["primary_minus"][method] == audit.compare(stored["runs"]["primary"], v)
+
+
+def test_gdn_bundle_contains_all_rankings_and_verifiable_checksums():
+    files = bundle.contents()
+    assert "23 полные выдачи" in files["README.md"].decode()
+    assert "docs/gdn_pair_protocol.md" in files
+    methods = json.loads(files["results/effdl/gdn_pairs.json"])["methods"]
+    assert methods["start"]["calls"] == 61
+    assert methods["gdn"]["calls"] == methods["bge"]["calls"] == 93
+    reading = json.loads(files["results/effdl/gdn_reading.json"])
+    comparison = reading["comparisons"]["document_tail"]["none_tail"]
+    assert comparison["changed_lists"] == 27 and not comparison["changed_gold_rank"]
+    assert {k for k in files if k.endswith(".trec.gz")} == {
+        f"results/{stem}.trec.gz" for stem in audit.RUNS.values()
+    }
+    manifest = files.pop("SHA256SUMS").decode().splitlines()
+    assert manifest == [
+        f"{hashlib.sha256(data).hexdigest()}  {name}" for name, data in sorted(files.items())
+    ]
+
+
+def test_pair_plans_start_from_the_same_risk_ranking():
+    import numpy as np
+
+    from src.effdl.gdn_pairs import plan
+
+    _, initial, _, pairs, both, _, qids = plan()
+    with np.load("results/effdl/gdn_risk_orders.npz") as saved:
+        np.testing.assert_array_equal(qids, saved["qid"])
+        np.testing.assert_array_equal(initial, saved["bge_only"])
+    assert set(pairs) == {"gdn", "bge"}
+    for selected in pairs.values():
+        assert selected.shape == (16, 3) and len(set(selected[:, 0])) == 16
+        np.testing.assert_array_equal(initial[selected[:, 0], 0], selected[:, 1])
+        assert np.all(selected[:, 1] != selected[:, 2])
+    assert 16 <= len(both) <= 32
+
+
+def test_local_pinned_inputs_reproduce_all_audit_fields():
+    directory = Path(".cache/rus-xquad")
+    if not all((directory / f).exists() for f in audit.FILES):
+        pytest.skip("Optional pinned rus-XQuAD files are absent")
+    assert audit.audit(directory) == json.loads(Path("results/xquad_audit.json").read_text())
 
 
 def test_all_public_cutoffs_include_misses():
