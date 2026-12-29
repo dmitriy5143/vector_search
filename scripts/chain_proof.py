@@ -87,6 +87,10 @@ def download(path=CACHE):
 def theories(blob, split):
     """Inflate only one pinned member at a time."""
     member = blob[: DEV - START] if split == "train" else blob[DEV - START :]
+    return decode(member, split)
+
+
+def decode(member, split):
     n, extra = struct.unpack_from("<HH", member, 26)
     prefix = f"proofwriter-dataset-V2020.12.3/OWA/depth-5/meta-{split}.jsonl"
     if member[30 : 30 + n] != prefix.encode():

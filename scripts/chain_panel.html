@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Когда помогает память GDN-2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#172e32;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,94%);margin:38px auto 62px}h1,h2,p{margin:0}h1{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.04em;margin:12px 0 16px;max-width:900px}h2{font-size:23px;line-height:1.23;letter-spacing:-.02em;margin-bottom:9px}
+small,.small{color:#4d6265;font-size:14px}.kicker{font-size:12px;letter-spacing:.13em;font-weight:720;text-transform:uppercase;color:#136356}
+header p{max-width:865px;font-size:17px}section{border:1px solid #d6ded8;border-radius:16px;background:white;padding:clamp(14px,2.4vw,27px);min-width:0}nav,.flex{display:flex;gap:7px;flex-wrap:wrap}
+nav{margin:28px 0 13px}button,select{font:inherit;font-weight:550;font-size:14px;color:#1f4947;background:#fff;border:1px solid #cbd6d0;border-radius:8px;padding:10px 13px;cursor:pointer;min-width:0;max-width:100%}button[aria-pressed=true]{color:white;background:#143c3c;border-color:#143c3c}
+button:hover,select:hover{border-color:#128376}label{display:flex;min-width:0;flex-direction:column;gap:4px;font-size:13px;font-weight:620;color:#36605b}
+#info{margin:0 0 16px;max-width:920px}.pair{display:grid;grid-template-columns:1.12fr 1fr;gap:14px}
+.num{font-size:clamp(32px,5vw,48px);font-weight:680;line-height:1.25;letter-spacing:-.045em}#fraction{font-size:16px;margin-left:12px}
+#chart{margin:15px 0 3px}.rank{display:grid;align-items:center;grid-template-columns:1fr auto;gap:0 9px;margin:9px 0;font-size:14px;line-height:1.27}.rank b{font-weight:540}.rank.em{font-weight:700;color:#006051}.rank.em b{font-weight:700}
+.meter{height:6px;border-radius:4px;background:#edf0ee;margin-top:5px;grid-column:span 2}.meter i{height:100%;display:block;background:#9fb3bb;border-radius:4px}.em i{background:#007868}.space{margin-top:14px}#result{color:#005d50}.accent{color:#006051;font-weight:620}.rust{color:#a84925;font-weight:620}
+#steps{display:grid;gap:7px;margin:17px 0}.st{display:grid;grid-template-columns:18px 1fr 1fr 44px;align-items:center;gap:3px;font-size:13px}.st span:last-child{text-align:right;font-weight:650}.st i{display:flex;background:#f5f5f2;align-items:center;border-radius:4px;height:24px;min-width:0}.st b{height:100%;background:#c96c44;border-radius:3px}.st i:nth-child(2){justify-content:end}.st i:nth-child(3) b{background:#128779}
+.note{background:#edf5ef;border-radius:10px;padding:14px;margin:18px 0}.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:14px;width:100%;white-space:nowrap}td,th{padding:10px 13px;text-align:right;border-bottom:1px solid #e6ebe7}td:first-child,th:first-child{text-align:left;padding-left:0}th{font-weight:600;color:#476264}tr:last-child td{border-bottom:0}
+#selects{margin-bottom:18px;gap:10px}#selects label{flex:1 1 155px}details{margin-top:16px;font-size:14px;color:#3c5555}summary{cursor:pointer;color:#153a37;font-weight:630}details p{margin:6px 0}
+@media(max-width:840px){.pair{grid-template-columns:1fr}main{margin-top:21px}nav button{flex-grow:1}.st{gap:4px}}
+@media print{body{background:white}main{width:100%;margin:0}.pair{grid-template-columns:1fr 1fr}section{break-inside:avoid}button[aria-pressed=false]{display:none}}
+</style></head>
+<body><main>
+<header><div class="kicker">ODS NLP &nbsp; / &nbsp; Отбор источников &nbsp; / &nbsp; 03</div>
+<h1>Когда помогает память GDN-2</h1>
+<p>На тесте ProofWriter матрица помогает раньше собрать посылки. У модели с полным вниманием почти тот же результат. На длинных путях CLUTRR накопленное состояние чаще мешает.</p></header>
+<nav id="tasks" aria-label="Выбор набора данных"></nav><p id="info" class="small"></p>
+<div class="pair">
+<section>
+<h2>Качество выбора</h2>
+<div class="flex" id="selects">
+<label>Метрика<select id="metric"><option value="tight_rate">Без лишних позиций</option><option value="rate">Все опоры в бюджете</option><option value="recall">Средняя полнота</option></select></label>
+<label>Срез<select id="slice"></select></label></div>
+<div class="kicker">GDN-2 с графом и контрастом</div>
+<div id="result" aria-live="polite"><span id="score" class="num"></span><span id="fraction"></span></div>
+<p class="small" id="definition"></p>
+<div id="chart"></div>
+<details><summary>Чем отличаются модели</summary>
+<p>Все модели видят признаки кандидатов и максимумы связей с ранее выбранными. Варианты с графом дополнительно учатся взвешивать сообщения по направленным рёбрам и модулировать признаки.</p>
+<p>Графовые MLP и внимание обучены с тем же контрастом. Полное внимание хранит ключи и значения выбранных документов. У GDN-2 состояние состоит из двух матриц 16 × 16. Вариант «граф только в оценке» переобучен без модуляции записи.</p>
+</details></section>
+<section>
+<h2>Что меняется на каждом шаге</h2>
+<p class="small">Все вопросы выбранного набора. Перед каждым решением обе версии получают одинаковую историю полной модели. Срез и метрика слева здесь не применяются.</p>
+<label class="space">Сравнить полную модель с вариантом<select id="mode">
+<option value="zero">Без матричной памяти</option><option value="last">Только последняя запись</option><option value="plain_gates">Без модуляции записи</option></select></label>
+<div class="flex space" style="justify-content:space-between;font-size:13px"><span class="rust">← Потери</span><span class="accent">Выигрыши →</span><span>Итог</span></div>
+<div id="steps"></div><p class="small">Номер слева — шаг выбора. Справа указана разность между числом выигранных и проигранных решений. Наведите на полосу, чтобы увидеть оба числа.</p>
+<div class="note" id="impact"></div>
+<p class="small" id="sets"></p>
+<details><summary>Как читать этот контроль</summary><p>Выигрыш означает, что полная модель выбрала нужный факт, а контроль пропустил. Для потери верно обратное. Каждый шаг рассматривается отдельно. Один вопрос может повлиять на несколько строк. Для проверки итогового набора обе модели проходят собственные траектории.</p></details>
+</section>
+</div>
+<section class="space"><h2>Проверка различий</h2><p id="protocol" class="small"></p><div class="scroll"><table>
+<thead><tr><th>Соперник</th><th>Выигрыши</th><th>Потери</th><th>Δ, п. п.</th><th>95% интервал</th><th>p Холма</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p class="small">Разность считается от полной GDN-2 с графом и контрастом. Интервалы получены бутстрэпом по группам, 2 000 повторов. Они не учитывают повторное обучение. Знак «—» означает отсутствие запланированного теста. Все оценки относятся к отбору источников.</p>
+</section>
+</main>
+<script>
+const {reports,prefix}=/*DATA*/;
+const el=id=>document.getElementById(id);
+const tasks={proof_test:'ProofWriter · тест',proof:'ProofWriter · dev',external:'CLUTRR',musique:'MuSiQue',multiq:'MultiQ'};
+const names={graph_contrast:'GDN-2 · граф и контраст',graph_mlp:'MLP · граф и контраст',graph_attention:'Внимание · граф и контраст',score_only:'GDN-2 · граф только в оценке',graph:'GDN-2 · граф',contrast:'GDN-2 · контраст',gdn2:'GDN-2',gdn:'GDN',attention:'Полное внимание',mlp:'Пошаговый MLP',zero:'Обнуление матрицы',last:'Только последняя запись',plain_gates:'Без модуляции записи'};
+const groups={all:'Все вопросы',correct:'Исходно верные',fixable:'251 ошибка поиска',missing:'Неполный пул',fresh_support:'Новые опоры',three_plus:'От трёх опор'};
+const pct=v=>(100*v).toFixed(2).replace('.',',');
+const signed=x=>(x>0?'+':'')+x;
+const main='graph_contrast';
+let task='proof_test';
+function compare(){
+ const rep=reports[task],field=el('metric').value,sub=rep.slices[el('slice').value]||rep,v=sub.scores[main];
+ el('score').textContent=pct(v[field])+'%';
+ el('fraction').textContent=field==='recall'?sub.n+' вопросов':(field==='rate'?v.all:v.tight_all)+' из '+sub.n;
+ el('definition').textContent=({tight_rate:'Все k опор попали в первые k позиций. Число k известно только при оценке.',rate:'Все обязательные опоры вошли в первые '+rep.steps+' позиций.',recall:'Средняя доля найденных опор в первых '+rep.steps+' позициях.'})[field];
+ const rows=Object.keys(names).filter(k=>sub.scores[k]);
+ if(sub.scores.initial)rows.push('initial');
+ el('chart').innerHTML=rows.sort((a,b)=>sub.scores[b][field]-sub.scores[a][field]).map(k=>{
+ const val=sub.scores[k][field],label=names[k]||(task==='external'?'Поиск в ширину':'Прежняя выдача');
+ return '<div class="rank '+(k===main?'em':'')+'"><b>'+label+'</b><span>'+pct(val)+'%</span><div class="meter"><i style="width:'+val*100+'%"></i></div></div>'}).join('');
+}
+function steps(){
+ const mode=el('mode').value,block=prefix[task][mode],top=Math.max(1,...block.helps,...block.hurts);
+ el('steps').innerHTML=block.helps.map((w,i)=>{
+ const l=block.hurts[i],delta=w-l;
+ return '<div class="st" title="Шаг '+(i+1)+' · выигрышей '+w+' · потерь '+l+'"><span>'+(i+1)+'</span><i><b style="width:'+100*l/top+'%"></b></i><i><b style="width:'+100*w/top+'%"></b></i><span class="'+(delta<0?'rust':'accent')+'">'+signed(delta)+'</span></div>'}).join('');
+ const pair=reports[task].paired[mode];
+ el('impact').innerHTML='<b>Когда каждая модель выбирает сама</b><br>Полная модель выиграла в '+pair.wins+' и проиграла в '+pair.losses+' случаях. Итог по полным наборам опор за '+reports[task].steps+' шагов равен <b>'+signed(pair.wins-pair.losses)+'</b>.';
+ el('sets').textContent='Состав выдачи изменился у '+pair.changed_sets+' из '+reports[task].n+' вопросов. Во всех трёх контролях сохраняются сообщения графа.';
+}
+function change(key){
+ task=key;
+ const rep=reports[key],held=key==='proof_test';
+ for(const b of el('tasks').children)b.setAttribute('aria-pressed',String(b.value===key));
+ el('info').textContent=rep.n+' вопросов · '+rep.groups+' групп · '+rep.steps+' шагов. '+({proof_test:'Замороженные веса. 6–8 посылок, глубина вывода 4–5.',proof:'Отдельная выборка для анализа до проверки на тесте. 6–8 посылок.',external:'Пути из 5–10 связей, обучение на 2–4. Боковые ветви добавлены искусственно. Поиск в ширину точен по построению.',multiq:'По две опоры среди 50 кандидатов. У 91 вопроса одной опоры нет в пуле.',musique:'От двух до четырёх опор среди предложенных абзацев. Группы объединяют вопросы с общими опорами.'})[key];
+ el('slice').innerHTML=['all',...Object.keys(rep.slices)].map(k=>'<option value="'+k+'">'+(groups[k]||(k.startsWith('depth_')?'Глубина ':'Опор ')+k.split('_')[1])+'</option>').join('');
+ el('metric').value=held?'tight_rate':'rate';
+ const paired=held?rep.strict_comparisons:rep.paired;
+ const tested=Object.keys(paired).filter(k=>'p_holm' in paired[k]);
+ el('protocol').textContent='Все вопросы. '+(held?'Строгий префикс из k позиций, три сравнения на тесте.':tested.length?'Фиксированный бюджет, шесть сравнений на двух наборах.':'Фиксированный бюджет, описательные интервалы для ранее изученных данных.');
+ el('stats').innerHTML=(tested.length?tested:['graph_mlp','graph_attention','gdn2','zero']).map(k=>{
+ const a=paired[k];
+ return '<tr><td>'+names[k]+'</td><td>'+a.wins+'</td><td>'+a.losses+'</td><td>'+(a.delta>0?'+':'')+pct(a.delta)+'</td><td>['+a.ci95.map(pct).join(' … ')+']</td><td>'+('p_holm' in a?a.p_holm.toFixed(4).replace('.',','):'—')+'</td></tr>'}).join('');
+ compare();steps()
+}
+for(const [k,v] of Object.entries(tasks)){const b=document.createElement('button');b.value=k;b.textContent=v;b.onclick=()=>change(k);el('tasks').appendChild(b)}
+for(const k of ['metric','slice'])el(k).onchange=compare;
+el('mode').onchange=steps;
+change(task);
+</script>
+</body></html>
