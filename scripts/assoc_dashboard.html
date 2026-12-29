@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Ассоциативная память · Выбор источников</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#4e6467;--green:#066750;--mint:#dcefe6;--rust:#9c452c;--line:#dce4df}
+body{margin:0;background:#f6f7f3;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,94%);margin:0 auto;padding:30px 0}
+h1,h2,h3,p{margin:0}h1{font:500 clamp(32px,4.2vw,55px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:19px 0 14px}h2{font-size:21px;letter-spacing:-.025em;line-height:1.28;margin-bottom:6px}h3{font-size:16px}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:720;color:var(--green)}
+.flex,.head,.controls,.pager{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.head{justify-content:space-between}
+.small,small,footer,header{font-size:13px;color:var(--muted)}
+.controls{align-items:flex-end;margin:21px 0 12px}
+label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px;font-weight:600;max-width:100%;min-width:0}
+button,input,select{font:inherit;font-weight:500;font-size:14px;cursor:pointer;background:#fff;border:1px solid #cbd7d1;border-radius:8px;color:var(--ink);padding:10px 13px;max-width:100%;min-width:0}
+select{padding-right:25px}input{width:128px;cursor:text}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d5a659;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled),select:hover{border-color:var(--green)}
+#stage{background:var(--mint);color:var(--green);font-size:13px;font-weight:620;padding:6px 11px;border-radius:6px;margin-left:auto}
+.grid{display:grid;grid-template-columns:1.85fr 1fr;gap:16px;margin-top:16px}
+section,aside{background:white;border:1px solid var(--line);border-radius:16px;padding:21px;min-width:0}
+aside{background:#123d39;color:white;border:0;display:flex;flex-direction:column;gap:13px}aside .kicker{color:#a7dfca}
+.big{font:500 50px/1 Georgia,serif;letter-spacing:-.03em}
+#fraction{font-size:17px;font-weight:540;margin-left:12px;color:#cde4d8}
+#balance{font-size:15px;margin-top:auto;border-top:1px solid #ffffff36;padding-top:12px}
+.summary{display:grid;gap:8px;font-size:14px}
+.summary div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.summary b{white-space:nowrap} .good{color:#a8e8ce}.bad{color:#ffb899}
+.summary i{height:5px;border-radius:5px;background:#ffffff20;display:block;margin-top:-3px}
+.summary i span{display:block;height:100%;border-radius:5px}
+#outside{color:#c5e1d7;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:9px 0 12px}
+th,td{text-align:right;padding:10px 7px;border-bottom:1px solid #e8ede8}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:550;vertical-align:bottom}
+td:first-child{font-weight:560}
+tbody tr:last-child td{border-bottom:0}
+tr.active{background:#e5f4ed;color:var(--green)}tr.active td{font-weight:700}
+td button{color:inherit;background:none;border:0;border-bottom:1px dotted currentColor;border-radius:0;font:inherit;padding:0;text-align:left}
+td.num{white-space:nowrap}
+.bar{display:block;height:4px;background:#dfe9e5;border-radius:5px;margin-top:5px}
+.bar span{display:block;height:100%;background:#79a69c;border-radius:5px}
+.active .bar span{background:var(--green)}
+.diff{display:grid;grid-template-columns:1fr 1.6fr;gap:24px;padding:18px 22px;background:#deefe7;border-radius:14px;margin-top:16px;font-size:15px;align-items:center}
+#difference{font-size:25px;font-weight:620;letter-spacing:-.025em}#ci{font-size:13px;color:#294c45}
+#detailGrid{grid-template-columns:1.15fr 1fr}
+#detailGrid .small{margin-top:7px}
+#ledger{margin:16px 0}
+#ledger .controls{margin-top:12px}
+#ledger td{font-size:13px}
+#ledger .id{display:inline-block;padding:2px 6px;border-radius:5px;margin:1px 2px 1px 0;background:#f1f3f0;color:var(--muted)}
+#ledger .match{background:var(--mint);color:#075b45;font-weight:720}
+#ledger table td:nth-child(3),#ledger table td:nth-child(4),#ledger table th:nth-child(3),#ledger table th:nth-child(4){text-align:left}
+.yes{color:var(--green)}.no{color:var(--rust)}
+footer{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:980px){.grid,#detailGrid{grid-template-columns:1fr}#stage{margin-left:0}}
+@media(max-width:800px){#ledger th,#ledger thead{display:none}#ledger tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}#ledger td{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:right;border:0;padding:4px 0}#ledger td:before{content:attr(data-label);font-weight:580;color:var(--muted);font-size:12px}}
+@media(max-width:620px){main{padding-top:16px}section,aside,.diff{padding:14px}.diff{grid-template-columns:1fr;gap:8px}.controls{gap:9px}table{font-size:13px}td,th{padding:9px 4px}th{font-size:11px}h2{font-size:19px}#rank .aux{display:none}#rank button{font-size:13px}#detailGrid td,#detailGrid th{padding:9px 3px}input,select{padding:8px;font-size:13px}#series{max-width:82vw}.big{font-size:43px}#ledger .id{padding:2px 4px}}
+@media(max-width:370px){#rank .extra{display:none}#rank th:first-child{width:39%}table{font-size:12px}#detailGrid th{overflow-wrap:anywhere}#detailGrid td:first-child{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<main>
+<header class="head"><strong class="kicker">ODS NLP · Ассоциативная память</strong><span>Пять документов на вопрос</span></header>
+<h1>Помогает ли память собрать все источники?</h1>
+<p>В основном сравнении на двух наборах преимущество GDN-2 над GDN не подтвердилось.</p>
+<div class="controls">
+<label>Набор данных<select id="dataset"><option value="multiq">MultiQ · RU</option><option value="musique">MuSiQue-Ans · EN</option></select></label>
+<label>Обучение<select id="series"></select></label>
+<label>Модель для разбора<select id="model"></select></label>
+<span id="stage"></span>
+</div>
+<p class="small" id="protocol"></p>
+<div class="grid">
+<section><h2 id="metric"></h2><p class="small" id="cohort"></p>
+<table id="rank"><thead><tr><th>Отбор</th><th>Успехи</th><th>Доля</th><th class="extra">Δ, шт.</th><th class="aux">Recall@5</th></tr></thead><tbody id="results"></tbody></table>
+<p class="small" id="rankNote"></p></section>
+<aside aria-live="polite">
+<div class="kicker" id="selected"></div>
+<div><span class="big" id="number"></span><span id="fraction"></span></div>
+<div class="summary" id="movement"></div>
+<p id="balance"></p><p id="outside"></p>
+</aside>
+</div>
+<div class="diff"><div><div class="kicker">GDN-2 минус GDN</div><div id="difference"></div><p id="ci"></p></div><div id="inference"></div></div>
+<div class="grid" id="detailGrid">
+<section><h2>Что даёт история выбора</h2>
+<p class="small" id="historyDesign"></p>
+<table><thead><tr><th>Архитектура</th><th>Вся<br>история</th><th>Только<br>последний</th><th>Без<br>памяти</th></tr></thead><tbody id="history"></tbody></table>
+<p class="small" id="historyNote"></p>
+</section>
+<section><h2>Три инициализации</h2>
+<p class="small">В ячейках указано число вопросов со всеми опорами в пятёрке. Ансамбль усредняет оценки до каждого выбора.</p>
+<table><thead><tr><th>Модель</th><th>42</th><th>43</th><th>44</th><th>Вместе</th></tr></thead><tbody id="seeds"></tbody></table>
+<p class="small">Все три запуска входят в ансамбль. Отдельные результаты показывают разброс.</p></section>
+</div>
+<section id="ledger">
+<div class="head"><h2>Разбор 251 исходной ошибки</h2><strong id="auditCount" class="kicker"></strong></div>
+<p class="small">Для этих вопросов обе опоры были среди 50 кандидатов, но не попали вместе в исходную пятёрку. Зелёным отмечены идентификаторы эталонных документов. Нумерация строк с нуля.</p>
+<div class="controls">
+<label>Результат модели<select id="filter"><option value="all">Все случаи</option><option value="fixed">Исправлено</option><option value="missed">Остались ошибки</option></select></label>
+<label>Замена похожим текстом в исходной выдаче<select id="near"><option value="all">Любая</option><option value="1">Есть</option><option value="0">Нет</option></select></label>
+<label>Номер строки<input id="query" type="search" inputmode="numeric" placeholder="Например, 4" autocomplete="off"></label>
+</div>
+<table><thead><tr><th>Строка</th><th>Обе опоры</th><th>Исходная пятёрка</th><th id="newTitle">Новая пятёрка</th><th>Результат</th></tr></thead><tbody id="audit"></tbody></table>
+<div class="head"><p class="small">Сходство с пропущенным текстом не доказывает наличие нужного факта.</p><div class="pager"><button id="prev">Назад</button><span id="page" class="small"></span><button id="next">Далее</button></div></div>
+</section>
+<footer>Исследовательская оценка на открытых выборках. Здесь измеряется поиск документов. Генерация Qwen и скорость GPU оцениваются отдельно. Панель работает без сети.</footer>
+</main>
+<script>
+const data=__ASSOC_DATA__;
+const $=id=>document.getElementById(id);
+const models={independent:"Независимый MLP",mlp:"MLP со связями",attention:"Полное внимание",gdn:"GDN",gdn2:"GDN-2"};
+const labels={primary:"Подготовленная история",online:"Собственные решения",semantic:"Свои решения и семантика",no_links:"Без динамических связей"};
+const short={independent:"MLP",mlp:"MLP + граф",attention:"Внимание",gdn:"GDN",gdn2:"GDN-2"};
+const num=v=>v.toLocaleString("ru-RU"), fixed=(v,d=2)=>v.toFixed(d).replace(".",","), percent=v=>fixed(v*100)+"%", signed=(v,d=0)=>(v>0?"+":v<0?"−":"")+fixed(Math.abs(v),d);
+const options=values=>Object.entries(values).map(([v,label])=>'<option value="'+v+'">'+label+'</option>').join("");
+const current=()=>data[$("series").value][$("dataset").value];
+let page=0;
+function series(){
+ const previous=$("series").value;
+ $("series").innerHTML=options(Object.fromEntries(Object.entries(labels).filter(([k])=>data[k][$("dataset").value])));
+ $("series").value=data[previous]?.[$("dataset").value]?previous:"primary";
+ draw();
+}
+function draw(){
+ const task=$("dataset").value, ru=task==="multiq", key=$("model").value, mode=$("series").value, d=current(), s=d.scores;
+ const base=s.initial.all5, chosen=s[key], reference=ru?"Прежний GDN":"Исходная смесь",noLinks=mode==="no_links", metric=ru?"Both@5":"All@5";
+ models.mlp=noLinks?"Пошаговый MLP":"MLP со связями";
+ short.mlp=noLinks?"MLP + шаг":"MLP + граф";
+ $("model").innerHTML=options(models);$("model").value=key;
+ $("historyDesign").textContent=noLinks?"Те же обученные веса. Связи с уже выбранными документами отключены во всех трёх столбцах. Запрет повторного выбора сохранён.":"Те же обученные веса. При отключении состояния сохраняются связи между документами и запрет повторного выбора.";
+ $("stage").textContent=mode==="primary"?"Основное сравнение":"Дополнительный опыт";
+ $("protocol").textContent={primary:"При обучении эталонные документы перемежаются отвлекающими. На проверке модель сама принимает решения.",online:"При обучении и проверке модель выбирает по собственной истории. Проверка выполняется без подсказок.",semantic:"К собственным решениям при обучении добавлены семантические и морфологические признаки. Состав кандидатов сохранён.",no_links:"В обучении на своих решениях и на проверке занулены динамические связи с уже выбранными документами. Все прочие признаки сохранены."}[mode];
+ $("metric").textContent=(ru?"Обе опоры":"Все опоры")+" в первой пятёрке · "+metric;
+ $("cohort").textContent=num(d.n)+" вопросов · "+(ru?"50 кандидатов · 462 группы · 5 разбиений":"17–20 заданных кандидатов · 5 000 обучающих вопросов");
+ $("results").innerHTML=Object.entries({initial:reference,...models}).map(([m,title])=>{
+  const z=s[m],value=percent(z.all5_rate);
+  return '<tr class="'+(key===m?"active":"")+'"><td>'+(m==="initial"?title:'<button data-model="'+m+'">'+title+'</button>')+'</td><td>'+num(z.all5)+'</td><td class="num">'+value+'<span class="bar"><span style="width:'+100*z.all5_rate+'%"></span></span></td><td class="extra">'+(m==="initial"?"—":signed(z.all5-base))+'</td><td class="aux num">'+percent(z.recall5)+'</td></tr>';
+ }).join("");
+ $("rankNote").textContent="Успех требует всех опор. Recall@5 усредняет по вопросам долю найденных опор. Изменение показано относительно "+(ru?"прежнего GDN.":"смеси графа и лексической обратной связи.");
+ $("selected").textContent=models[key]+" · ансамбль";
+ $("number").textContent=String(chosen.all5);
+ $("fraction").textContent="из "+num(d.n)+" · "+percent(chosen.all5_rate);
+ const pair=[["Исправлено",chosen.recovered,d.fixable,"#a8e8ce","good"],["Потеряно",chosen.lost,base,"#ffb899","bad"]];
+ $("movement").innerHTML=pair.map(([label,val,n,color,style])=>'<div><span>'+label+'</span><b class="'+style+'">'+num(val)+' из '+num(n)+'</b></div><i><span style="background:'+color+';width:'+val/n*100+'%"></span></i>').join("");
+ $("balance").textContent=num(base)+" + "+num(chosen.recovered)+" − "+num(chosen.lost)+" = "+num(chosen.all5)+". Изменение за вычетом потерь составило "+signed(chosen.all5-base)+".";
+ $("outside").textContent=ru?"Среди 251 исходной ошибки осталось "+(d.fixable-chosen.recovered)+". Вместе с новыми потерями — "+chosen.remaining_in_pool+". Ещё в 91 случае одна опора отсутствует в полусотне при любом способе отбора.":"В "+num(chosen.remaining_in_pool)+" случаях цепочка неполна. У всех вопросов нужные опоры присутствуют среди кандидатов.";
+ const stat=d.paired["gdn2 - gdn"];
+ $("difference").textContent=signed(100*stat.delta,2)+" п. п.";
+ $("ci").textContent="95% ДИ от "+signed(100*stat.ci95[0],2)+" до "+signed(100*stat.ci95[1],2)+" п. п.";
+ $("inference").textContent="GDN-2 выиграл у GDN в "+stat.wins+" случаях и уступил в "+stat.losses+". "+(mode==="primary"?"После поправки Холма p = "+fixed(stat.p_holm,3)+". ":"Этот опыт проведён после основного сравнения. ")+"Интервал получен парным бутстрэпом по "+(ru?"группам связанных вопросов.":"вопросам.");
+ $("history").innerHTML=["attention","gdn","gdn2"].map(m=>'<tr class="'+(m===key?"active":"")+'"><td>'+short[m]+'</td>'+["","_last","_zero"].map(suffix=>'<td>'+num(s[m+suffix].all5)+'</td>').join("")+'</tr>').join("");
+ $("historyNote").textContent=ru?"Показано число успехов. До выбора второго документа у модели есть только одна запись. Оценивать забывание лучше на более длинных цепочках.":"На двух опорах у выбранной модели "+d.slices.two.all5[key]+" из "+num(d.slices.two.n)+" успехов, на трёх и четырёх — "+d.slices.three_plus.all5[key]+" из "+num(d.slices.three_plus.n)+".";
+ if(noLinks||mode==="online"){
+   const withLinks=data.online[task].scores[key].all5,without=data.no_links[task].scores[key].all5;
+   $("historyNote").textContent+=" У модели «"+models[key]+"» со связями "+num(withLinks)+" успехов, без связей "+num(without)+". Оба варианта обучены заново на собственных решениях.";
+ }
+ $("seeds").innerHTML=Object.entries(short).map(([m,label])=>'<tr class="'+(m===key?"active":"")+'"><td>'+label+'</td>'+[...s[m].individual,s[m].all5].map(v=>'<td>'+num(v)+'</td>').join("")+'</tr>').join("");
+ $("ledger").hidden=!ru;
+ page=0; audit();
+}
+function audit(){
+ if($("dataset").value!=="multiq")return;
+ const model=$("model").value, q=$("query").value.trim(), f=$("filter").value, near=$("near").value, limit=8;
+ const solved=r=>r.gold.every(id=>r[model].includes(id));
+ const items=current().audit.filter(r=>(!q||String(r.row_0)===q)&&(near==="all"||Number(near)===r.near_substitute)&&(f==="all"||solved(r)===(f==="fixed")));
+ const pages=Math.max(1,Math.ceil(items.length/limit));page=Math.min(Math.max(0,page),pages-1);
+ $("newTitle").textContent=models[model];
+ $("auditCount").textContent=items.length+" из "+current().fixable;
+ $("audit").innerHTML=items.slice(page*limit,(page+1)*limit).map(r=>{
+  const ids=list=>'<span>'+list.map(id=>'<span class="id '+(r.gold.includes(id)?"match":"")+'">'+id+'</span>').join("")+'</span>';
+  return '<tr><td data-label="Строка">'+r.row_0+'</td><td data-label="Обе опоры">'+ids(r.gold)+'</td><td data-label="Исходная пятёрка">'+ids(r.initial)+'</td><td data-label="'+short[model]+'">'+ids(r[model])+'</td><td data-label="Результат">'+(solved(r)?'<span class="yes">Исправлено</span>':'<span class="no">Пропуск</span>')+'</td></tr>';
+ }).join("")||'<tr><td colspan="5">Нет совпадений. Измените фильтр или номер строки.</td></tr>';
+ $("page").textContent=(items.length?page+1:0)+" / "+(items.length?pages:0);
+ $("prev").disabled=page===0;$("next").disabled=page>=pages-1;
+}
+$("model").innerHTML=options(models);$("model").value="gdn2";
+$("dataset").onchange=series;$("series").onchange=draw;$("model").onchange=draw;
+$("results").onclick=e=>{if(e.target.dataset.model){$("model").value=e.target.dataset.model;draw()}};
+$("prev").onclick=()=>{page--;audit()};$("next").onclick=()=>{page++;audit()};
+$("filter").onchange=$("near").onchange=$("query").oninput=()=>{page=0;audit()};
+series();
+</script>
+</body></html>
