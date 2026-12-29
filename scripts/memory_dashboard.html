@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Gated DeltaNet · Где теряются источники</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#4e6467;--teal:#086654;--foam:#d9eee5;--paper:#f6f7f3;--line:#d8dfd9;--orange:#993e26}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1150px,93%);margin:0 auto;padding:32px 0}
+header,nav,.controls,.head,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.head,footer{justify-content:space-between}
+header,footer{color:var(--muted);font-size:13px}
+.kicker{letter-spacing:.13em;text-transform:uppercase;font-size:11px;font-weight:750;color:var(--teal)}
+h1,h2,p{margin:0}h1{font:500 clamp(34px,4.4vw,60px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:19px 0 22px}
+button,select{font:inherit;font-size:14px;cursor:pointer;background:white;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 13px}
+button:focus-visible,select:focus-visible{outline:3px solid #e8a749;outline-offset:3px}
+nav{gap:7px;margin-bottom:20px}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button:hover{border-color:var(--teal)}
+.head{margin-bottom:16px}h2{font-size:clamp(20px,2.1vw,25px);letter-spacing:-.02em}h2+p{font-size:14px;color:var(--muted);margin:3px 0}
+.controls{gap:8px}label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:16px}
+.panel,aside{border-radius:16px;padding:22px;min-width:0}.panel{background:white;border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(155px,1.15fr) minmax(100px,1fr) 78px 67px;align-items:center;font-size:14px;gap:10px;min-height:44px;border-bottom:1px solid #edf0ed}
+.row:last-child{border:0}.row>span:nth-child(n+3){text-align:right}
+.track{height:9px;background:#e6eeea;border-radius:4px;position:relative}
+.bar{background:#89a7a5;display:block;height:100%;border-radius:4px}
+.hot .bar{background:var(--teal)}.hot{color:var(--teal);font-weight:680}
+.row:first-child{color:var(--muted);font-size:12px;min-height:29px;padding-bottom:8px}.row:first-child span:nth-child(2){text-align:center}
+aside{background:#133d39;color:#fff;display:flex;flex-direction:column;gap:12px}aside .kicker{color:#9edcc7}
+.big{font:500 clamp(34px,3.8vw,52px)/1.08 Georgia,serif;letter-spacing:-.02em}
+#breakdown{padding:10px 0 15px;border-bottom:1px solid #ffffff36;font-size:14px}
+.legend{display:flex;flex-direction:column;gap:7px}
+.legend div{display:flex;justify-content:space-between;gap:7px;align-items:baseline}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px}
+.stack{display:flex;overflow:hidden;border-radius:5px;height:14px;margin-bottom:15px}
+#note{font-size:14px;color:#cde2da}
+.next{background:var(--foam);padding:17px 22px;border-radius:13px;display:grid;grid-template-columns:130px 1fr;gap:8px;margin:16px 0;font-size:15px}
+footer{border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:930px){.grid{grid-template-columns:1fr}aside{gap:10px}}
+@media(max-width:615px){main{padding-top:18px;width:94%}.panel,aside,.next{padding:15px}.row{grid-template-columns:1fr 61px 59px;gap:5px;font-size:13px;padding:8px 0}.row>span:nth-child(2){grid-column:1/-1;grid-row:2}.row:first-child>span:nth-child(2){display:none}.row:first-child{padding:2px 0 6px}.next{grid-template-columns:1fr}button,select{padding:9px;font-size:13px}select{max-width:84vw}}
+</style>
+</head>
+<body>
+<main>
+<header><strong class="kicker">ODS NLP · Gated DeltaNet</strong><span>Четыре набора данных · Шесть проверок</span></header>
+<h1>Где теряются источники?</h1>
+<nav id="tabs" aria-label="Эксперимент"></nav>
+<section class="head"><div><h2 id="title"></h2><p id="subtitle"></p></div><div class="controls" id="controls"></div></section>
+<div class="grid" aria-live="polite">
+<section class="panel" id="chart" aria-label="Сравнение моделей"></section>
+<aside><div class="kicker" id="tag"></div><div class="big" id="number"></div><p id="lead"></p><div id="breakdown"></div><p id="note"></p></aside>
+</div>
+<section class="next"><strong>Что проверить</strong><p id="next"></p></section>
+<footer><span>Результаты на dev и validation. Сравнения не измеряют качество генерации Qwen.</span><span>Данные встроены · Работает без сети</span></footer>
+</main>
+<script>
+const data=__MEMORY_DATA__;
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString("ru-RU"), pct=x=>(x*100).toFixed(2).replace(".",",")+"%";
+const views={
+ second:["Второй поиск · MultiQ",["Срез",["all","Все вопросы"],["other","Без близких дубликатов"],["near","С близкими дубликатами"]]],
+ multi:["Оценка пар",["Срез",["all","Все вопросы"],["other","Без близких дубликатов"],["near","С близкими дубликатами"]],["Глубина",["5","Первые пять"],["2","Первые два"]]],
+ sber:["До и после BGE",["Что измеряем",["recall5","После BGE · Recall@5"],["hit1","После BGE · Hit@1"],["hits6","До BGE · Recall@6"]]],
+ reader:["Память при чтении",["Набор",["XQuAD.ru","XQuAD.ru"],["SberQuAD","SberQuAD"]]],
+ bridge:["Цепочки · MuSiQue",["Число опор",["all","Все вопросы"],["two","Две"],["three_plus","Три или четыре"]]],
+ gate:["Потолок XQuAD",["Вызовы Qwen",["93","93"],["166","166"]]]
+};
+let current;
+function show(k){
+ current=k;
+ [...$("tabs").children].forEach(t=>t.setAttribute("aria-pressed",t.dataset.tab===k));
+ $("controls").innerHTML=views[k].slice(1).map(([label,...opts],idx)=>'<label>'+label+'<select id="f'+idx+'">'+opts.map(([value,title])=>'<option value="'+value+'">'+title+'</option>').join("")+'</select></label>').join("");
+ draw();
+}
+function rows(items,n){
+ $("chart").innerHTML='<div class="row"><span>Вариант</span><span>Шкала 0–100%</span><span>'+(n?'Успехи':'')+'</span><span>'+(n?'Доля':'F1')+'</span></div>'+items.map(([name,value,active])=>{
+ const fraction=n?value/n:value;
+ return '<div class="row '+(active?'hot':'')+'"><span>'+name+'</span><span class="track"><span class="bar" style="width:'+(fraction*100)+'%"></span></span><span>'+(n?fmt(value):"")+'</span><span>'+pct(fraction)+'</span></div>';
+ }).join("");
+}
+function story(title,sub,tag,number,lead,breakdown,note,next){
+ for(const [id,value] of Object.entries({title,subtitle:sub,tag,number,lead,note,next}))$(id).textContent=value;
+ if(typeof breakdown==="string"){$("breakdown").textContent=breakdown;return}
+ const colors=["#7ed7b6","#ffd590","#ec8b71"],total=breakdown.reduce((a,b)=>a+b[1],0);
+ $("breakdown").innerHTML='<div class="stack">'+breakdown.map(([,v],i)=>'<span style="background:'+colors[i]+';width:'+100*v/total+'%"></span>').join("")+'</div><div class="legend">'+breakdown.map(([name,v],i)=>'<div><span><i style="background:'+colors[i]+'"></i>'+name+'</span><b>'+fmt(v)+'</b></div>').join("")+'</div>';
+}
+function draw(){
+ const choice=$("f0").value;
+ if(current==="second"){
+  const {n,both_at_50:p,both_at_5:c}=data.second[choice],v=c.gated_deltanet_edge;
+  rows([["MLP · исходный поиск",c.mlp_old],["Внимание · исходный",c.full_attn_old],["GDN · исходный",c.gated_deltanet_old],["GDN · новый список",c.gated_deltanet_pool],["Выбор по весу связи",c.anchor_and_links],["MLP со связью",c.mlp_edge],["Внимание со связью",c.full_attn_edge],["GDN со связью",v,true]],n);
+  story("MultiQ · Найдены оба источника в пятёрке",fmt(n)+" вопросов · 25 исходных мест и 25 мест для второго поиска","GDN с весом связи",pct(v/n),"До отбора обе опоры были в "+fmt(p.old)+" списках из 50 документов. Второй поиск увеличил их число до "+fmt(p.directed)+".",[["Обе опоры в пятёрке",v],["Были в 50, потеряны при отборе",p.directed-v],["В 50 нет второй опоры",n-p.directed]],"По всем вопросам GDN опередил MLP со связью на два случая. Убедительного различия между ними нет. Оценка по пяти блокам MultiQ, вне официального рейтинга MERA.","Проверить переход по именам на корпусе без энциклопедических заголовков. Сохранить число документов и сравнить точность ответа Qwen с цитатами из обеих опор.");
+ }else if(current==="multi"){
+  const k=$("f1").value,{n,both_available:b,counts:c}=data.multi[k][choice], v=c.gated_deltanet;
+  rows([["MLP",c.mlp_node],["Полное внимание",c.full_attn_node],["GDN",c.gated_deltanet_node],["MLP с оценкой пар",c.mlp],["Внимание с оценкой пар",c.full_attn],["GDN с оценкой пар",v,true],["GDN с подменой связей",c.shuffled]],n);
+  story("Обе опоры в первых "+k+" документах",fmt(n)+" вопросов · 50 кандидатов · Групповая кросс-валидация","GDN с оценкой пар",pct(v/n),"Доля вопросов, для которых найдены оба исходных текста.",[["Обе опоры найдены",v],["Были в 50, потеряны при отборе",b-v],["В 50 нет второй опоры",n-b]],"Разбиение по 462 группам. На всей выборке выигрыш от оценки пар по Both@5 составляет 0,95 п. п. Интервал от −0,72 до +2,41 включает ноль.","Сопоставить результаты с вкладкой «Второй поиск». В этом опыте все 50 документов отобраны исходным методом, модель может менять только их порядок.");
+ }else if(current==="sber"){
+  const n=data.sberN;
+  const val=k=>choice==="hits6"?data.sber[k].hits6:data.sber[k][choice].hits;
+  const names={hybrid:"BM25 + E5",mlp:"MLP",full_attn:"Полное внимание",gated_deltanet:"GDN",mlp_graph:"MLP с графом",full_attn_graph:"Внимание с графом",gated_deltanet_graph:"GDN с графом"};
+  rows(Object.entries(names).map(([k,label])=>[label,val(k),k==="gated_deltanet_graph"]),n);
+  const a=val("gated_deltanet_graph"),b=val("hybrid"),leader=choice==="hit1";
+  story("SberQuAD · "+({hit1:"Первое место",recall5:"Попадание в пятёрку",hits6:"Отбор шести из пятидесяти"})[choice],fmt(n)+" вопросов на фиксированном маршруте · Одинаковый бюджет","GDN с графом против BM25 + E5","+"+(a-b),"Дополнительные попадания на том же наборе вопросов.",leader?"16 исправлений и 3 потери. В 14 исправлениях новый отбор вернул в шестёрку ранее пропущенный источник.":"22 исправления и 4 потери. Каждый вариант отбирает шесть документов на вопрос.","После поправки Холма у Recall@5 после BGE p = 0,0298, у Hit@1 p = 0,1625. Самостоятельный эффект графа требует подтверждения.","Повторить на новом наборе вопросов. При фиксированном числе вызовов BGE измерить качество цитаты и время до ответа Qwen.");
+ }else if(current==="reader"){
+  const d=data.reader[choice],s=d.scores;
+  const names={original:"Исходный GDN",reset1:"Сброс каждое слово",reset8:"Сброс через 8 слов",reset32:"Сброс через 32 слова",no_decay:"Без затухания",beta_lexical:"Запись по словам",beta_graph:"Запись по графу",beta_shuffled:"Случайные веса записи",output_lexical:"Выход по словам",output_graph:"Выход по графу",output_shuffled:"Случайные веса выхода"};
+  rows(Object.entries(names).map(([k,label])=>[label,s[k],k==="beta_graph"||k==="original"]),0);
+  story("Выделение ответа · "+choice,fmt(d.n)+" вопросов · Правильный абзац задан · 128 слов","При сбросе на каждом слове","−"+((s.original-s.reset1)*100).toFixed(2).replace(".",",")+" п. п.","Падение F1 при обнулении рекуррентной памяти. E5 и короткие свёртки сохранены.",[["Точный ответ доступен",d.visible],["Потерян из-за окна",d.full-d.visible],["Ограничение декодера",d.n-d.full]],"Оценка на уже обученной модели. Полезность состояния видна на обоих наборах. Выигрыш графа над простым совпадением слов не установлен.","Проверить несколько перекрывающихся окон. Выбирать их по вопросу до кодирования E5 и измерять затраты на весь ответ.");
+ }else if(current==="bridge"){
+  const {n,counts:c}=data.bridge[choice];
+  const names={bm25:"BM25",e5:"E5",hybrid:"BM25 + E5",shuffled:"Перемешанный граф",bridge:"Граф заголовков",feedback:"Слова первого абзаца",mix:"Смесь поровну"};
+  rows(Object.entries(names).map(([k,label])=>[label,c[k],k==="mix"]),n);
+  story("MuSiQue · Все опоры в пятёрке",fmt(n)+" вопросов · Заданные кандидаты · Английский язык","Смесь графа и обратной связи",pct(c.mix/n),"Доля полных цепочек среди первых пяти абзацев.","На двух опорах смесь даёт 54,82%, на трёх и четырёх — 18,95%.","На всех 2 217 отложенных вопросах смесь опережает обратную связь на 0,45 п. п. Интервал от −0,81 до +1,71 включает ноль. GDN в этом опыте отсутствует.","На каждом шаге выбирать документ, добавляющий недостающее звено. Сравнить с одним расширением запроса при том же лимите чтения.");
+ }else{
+  const d=data.gate[choice],o=d.oracle_hits;
+  rows([["Без GDN",d.control_hits],["С GDN",d.actual_hits,true],["Предел правила",o.current_gate],["Предел трёх лидеров",o.bge_or_qwen_or_pool],["Выбор из пяти на маршруте",o.routed_top5],["Выбор из пяти везде",o.global_top5]],d.queries);
+  story("XQuAD.ru · Право изменить лидера","1 190 вопросов · Попадание на первое место","Разрешённые решения",d.gate_correct+" из "+d.gate_open,"Столько спорных случаев верификатор решил верно.","Осталось ошибок — "+(d.queries-d.actual_hits)+". Замена верификатора при этом правиле исправит максимум "+(o.current_gate-d.actual_hits)+".","Последние четыре строки используют знание правильного ответа. Они показывают теоретический предел. BGE и Qwen зафиксированы.","Разрешить ранжирование всей пятёрки. Проверить отдельный маршрут вопросов, на которых BGE и Qwen уверены в одном ошибочном ответе.");
+ }
+}
+for(const [id,[label]] of Object.entries(views)){const b=document.createElement("button");b.textContent=label;b.dataset.tab=id;b.onclick=()=>show(id);$("tabs").append(b)}
+$("controls").onchange=draw;
+show("second");
+</script>
+</body></html>

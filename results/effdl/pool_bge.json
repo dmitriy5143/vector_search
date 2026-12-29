@@ -1,0 +1,502 @@
+{
+  "n": 1295,
+  "groups": 1177,
+  "device": "mps",
+  "precision": "float16",
+  "pairs_per_method": 7770,
+  "distinct_pairs": 10692,
+  "sources": {
+    "local": 8495,
+    "rusbeir_extra": 15,
+    "new": 2182
+  },
+  "overlap_exact": 4720,
+  "audit_repeats": 48,
+  "audit_max_absolute_error": 0.0,
+  "audit_mismatches": 0,
+  "methods": {
+    "hybrid": {
+      "hits6": 1225,
+      "leader_ties": 0,
+      "changed_leaders": 0,
+      "hit1": {
+        "hits": 1116,
+        "rate": 0.8617760617760618
+      },
+      "recall5": {
+        "hits": 1224,
+        "rate": 0.9451737451737452
+      }
+    },
+    "mlp": {
+      "hits6": 1240,
+      "leader_ties": 1,
+      "changed_leaders": 32,
+      "hit1": {
+        "hits": 1124,
+        "rate": 0.8679536679536679
+      },
+      "recall5": {
+        "hits": 1239,
+        "rate": 0.9567567567567568
+      }
+    },
+    "full_attn": {
+      "hits6": 1239,
+      "leader_ties": 1,
+      "changed_leaders": 29,
+      "hit1": {
+        "hits": 1124,
+        "rate": 0.8679536679536679
+      },
+      "recall5": {
+        "hits": 1238,
+        "rate": 0.955984555984556
+      }
+    },
+    "gated_deltanet": {
+      "hits6": 1240,
+      "leader_ties": 1,
+      "changed_leaders": 27,
+      "hit1": {
+        "hits": 1123,
+        "rate": 0.8671814671814672
+      },
+      "recall5": {
+        "hits": 1239,
+        "rate": 0.9567567567567568
+      }
+    },
+    "mlp_graph": {
+      "hits6": 1240,
+      "leader_ties": 1,
+      "changed_leaders": 32,
+      "hit1": {
+        "hits": 1121,
+        "rate": 0.8656370656370657
+      },
+      "recall5": {
+        "hits": 1239,
+        "rate": 0.9567567567567568
+      }
+    },
+    "full_attn_graph": {
+      "hits6": 1240,
+      "leader_ties": 1,
+      "changed_leaders": 29,
+      "hit1": {
+        "hits": 1125,
+        "rate": 0.8687258687258688
+      },
+      "recall5": {
+        "hits": 1239,
+        "rate": 0.9567567567567568
+      }
+    },
+    "gated_deltanet_graph": {
+      "hits6": 1243,
+      "leader_ties": 1,
+      "changed_leaders": 28,
+      "hit1": {
+        "hits": 1129,
+        "rate": 0.8718146718146718
+      },
+      "recall5": {
+        "hits": 1242,
+        "rate": 0.9590733590733591
+      }
+    }
+  },
+  "paired": {
+    "mlp - hybrid": {
+      "hit1": {
+        "delta": 0.006177606177606178,
+        "ci95": [
+          -0.000779423226812159,
+          0.014581734458940905
+        ],
+        "wins": 16,
+        "losses": 8,
+        "net": 8,
+        "p": 0.18647480010986328,
+        "wins_from_new_gold": 15,
+        "losses_from_dropped_gold": 4,
+        "p_holm": 1.0
+      },
+      "recall5": {
+        "delta": 0.011583011583011582,
+        "ci95": [
+          0.003860929381762715,
+          0.020642596674224183
+        ],
+        "wins": 21,
+        "losses": 6,
+        "net": 15,
+        "p": 0.009988665580749512,
+        "wins_from_new_gold": 21,
+        "losses_from_dropped_gold": 6,
+        "p_holm": 0.21975064277648926
+      }
+    },
+    "full_attn - hybrid": {
+      "hit1": {
+        "delta": 0.006177606177606178,
+        "ci95": [
+          -0.0015349194167306216,
+          0.013899613899613899
+        ],
+        "wins": 15,
+        "losses": 7,
+        "net": 8,
+        "p": 0.1701812744140625,
+        "wins_from_new_gold": 15,
+        "losses_from_dropped_gold": 4,
+        "p_holm": 1.0
+      },
+      "recall5": {
+        "delta": 0.010810810810810811,
+        "ci95": [
+          0.0030911901081916537,
+          0.01929049585299585
+        ],
+        "wins": 20,
+        "losses": 6,
+        "net": 14,
+        "p": 0.015321731567382812,
+        "wins_from_new_gold": 20,
+        "losses_from_dropped_gold": 6,
+        "p_holm": 0.30643463134765625
+      }
+    },
+    "gated_deltanet - hybrid": {
+      "hit1": {
+        "delta": 0.005405405405405406,
+        "ci95": [
+          -0.001549186676994578,
+          0.012423085288928628
+        ],
+        "wins": 13,
+        "losses": 6,
+        "net": 7,
+        "p": 0.212890625,
+        "wins_from_new_gold": 12,
+        "losses_from_dropped_gold": 3,
+        "p_holm": 1.0
+      },
+      "recall5": {
+        "delta": 0.011583011583011582,
+        "ci95": [
+          0.0038401720948820694,
+          0.019953952417498082
+        ],
+        "wins": 20,
+        "losses": 5,
+        "net": 15,
+        "p": 0.007400989532470703,
+        "wins_from_new_gold": 20,
+        "losses_from_dropped_gold": 5,
+        "p_holm": 0.17762374877929688
+      }
+    },
+    "mlp_graph - hybrid": {
+      "hit1": {
+        "delta": 0.003861003861003861,
+        "ci95": [
+          -0.0031156304389159464,
+          0.012279827253727131
+        ],
+        "wins": 14,
+        "losses": 9,
+        "net": 5,
+        "p": 0.44553375244140625,
+        "wins_from_new_gold": 14,
+        "losses_from_dropped_gold": 4,
+        "p_holm": 1.0
+      },
+      "recall5": {
+        "delta": 0.011583011583011582,
+        "ci95": [
+          0.003849114703618168,
+          0.020249615751633507
+        ],
+        "wins": 21,
+        "losses": 6,
+        "net": 15,
+        "p": 0.009988665580749512,
+        "wins_from_new_gold": 21,
+        "losses_from_dropped_gold": 6,
+        "p_holm": 0.21975064277648926
+      }
+    },
+    "full_attn_graph - hybrid": {
+      "hit1": {
+        "delta": 0.0069498069498069494,
+        "ci95": [
+          0.0,
+          0.014637904468412942
+        ],
+        "wins": 14,
+        "losses": 5,
+        "net": 9,
+        "p": 0.09326171875,
+        "wins_from_new_gold": 14,
+        "losses_from_dropped_gold": 2,
+        "p_holm": 1.0
+      },
+      "recall5": {
+        "delta": 0.011583011583011582,
+        "ci95": [
+          0.0038724445282559477,
+          0.020249221183800622
+        ],
+        "wins": 20,
+        "losses": 5,
+        "net": 15,
+        "p": 0.007400989532470703,
+        "wins_from_new_gold": 20,
+        "losses_from_dropped_gold": 5,
+        "p_holm": 0.17762374877929688
+      }
+    },
+    "gated_deltanet_graph - hybrid": {
+      "hit1": {
+        "delta": 0.010038610038610039,
+        "ci95": [
+          0.0038400250719494325,
+          0.0171342902513822
+        ],
+        "wins": 16,
+        "losses": 3,
+        "net": 13,
+        "p": 0.006500244140625,
+        "wins_from_new_gold": 14,
+        "losses_from_dropped_gold": 2,
+        "p_holm": 0.162506103515625
+      },
+      "recall5": {
+        "delta": 0.013899613899613899,
+        "ci95": [
+          0.006158583525789068,
+          0.02285062221818511
+        ],
+        "wins": 22,
+        "losses": 4,
+        "net": 18,
+        "p": 0.001146554946899414,
+        "wins_from_new_gold": 22,
+        "losses_from_dropped_gold": 4,
+        "p_holm": 0.029810428619384766
+      }
+    },
+    "mlp_graph - mlp": {
+      "hit1": {
+        "delta": -0.0023166023166023165,
+        "ci95": [
+          -0.005477522922277657,
+          0.0007776049766718507
+        ],
+        "wins": 1,
+        "losses": 4,
+        "net": -3,
+        "p": 0.375,
+        "wins_from_new_gold": 1,
+        "losses_from_dropped_gold": 2,
+        "p_holm": 1.0
+      },
+      "recall5": {
+        "delta": 0.0,
+        "ci95": [
+          -0.0030841591674282496,
+          0.003108003108003108
+        ],
+        "wins": 2,
+        "losses": 2,
+        "net": 0,
+        "p": 1.0,
+        "wins_from_new_gold": 2,
+        "losses_from_dropped_gold": 2,
+        "p_holm": 1.0
+      }
+    },
+    "full_attn_graph - full_attn": {
+      "hit1": {
+        "delta": 0.0007722007722007722,
+        "ci95": [
+          -0.0023310476459776617,
+          0.004618937644341801
+        ],
+        "wins": 3,
+        "losses": 2,
+        "net": 1,
+        "p": 1.0,
+        "wins_from_new_gold": 3,
+        "losses_from_dropped_gold": 2,
+        "p_holm": 1.0
+      },
+      "recall5": {
+        "delta": 0.0007722007722007722,
+        "ci95": [
+          -0.0030959752321981426,
+          0.004658475582388626
+        ],
+        "wins": 4,
+        "losses": 3,
+        "net": 1,
+        "p": 1.0,
+        "wins_from_new_gold": 4,
+        "losses_from_dropped_gold": 3,
+        "p_holm": 1.0
+      }
+    },
+    "gated_deltanet_graph - gated_deltanet": {
+      "hit1": {
+        "delta": 0.004633204633204633,
+        "ci95": [
+          0.0,
+          0.009976976208749041
+        ],
+        "wins": 7,
+        "losses": 1,
+        "net": 6,
+        "p": 0.109375,
+        "wins_from_new_gold": 4,
+        "losses_from_dropped_gold": 1,
+        "p_holm": 1.0
+      },
+      "recall5": {
+        "delta": 0.0023166023166023165,
+        "ci95": [
+          -0.0015420200462606013,
+          0.006865513806138042
+        ],
+        "wins": 5,
+        "losses": 2,
+        "net": 3,
+        "p": 0.453125,
+        "wins_from_new_gold": 5,
+        "losses_from_dropped_gold": 2,
+        "p_holm": 1.0
+      }
+    },
+    "gated_deltanet - mlp": {
+      "hit1": {
+        "delta": -0.0007722007722007722,
+        "ci95": [
+          -0.005456068983211394,
+          0.0038820629853238546
+        ],
+        "wins": 5,
+        "losses": 6,
+        "net": -1,
+        "p": 1.0,
+        "wins_from_new_gold": 3,
+        "losses_from_dropped_gold": 5,
+        "p_holm": 1.0
+      },
+      "recall5": {
+        "delta": 0.0,
+        "ci95": [
+          -0.0046766305570383375,
+          0.0046766305570383375
+        ],
+        "wins": 5,
+        "losses": 5,
+        "net": 0,
+        "p": 1.0,
+        "wins_from_new_gold": 5,
+        "losses_from_dropped_gold": 5,
+        "p_holm": 1.0
+      }
+    },
+    "gated_deltanet - full_attn": {
+      "hit1": {
+        "delta": -0.0007722007722007722,
+        "ci95": [
+          -0.004658385093167702,
+          0.0030959752321981426
+        ],
+        "wins": 3,
+        "losses": 4,
+        "net": -1,
+        "p": 1.0,
+        "wins_from_new_gold": 2,
+        "losses_from_dropped_gold": 4,
+        "p_holm": 1.0
+      },
+      "recall5": {
+        "delta": 0.0007722007722007722,
+        "ci95": [
+          -0.003852080123266564,
+          0.00539291217257319
+        ],
+        "wins": 5,
+        "losses": 4,
+        "net": 1,
+        "p": 1.0,
+        "wins_from_new_gold": 5,
+        "losses_from_dropped_gold": 4,
+        "p_holm": 1.0
+      }
+    },
+    "gated_deltanet_graph - mlp_graph": {
+      "hit1": {
+        "delta": 0.006177606177606178,
+        "ci95": [
+          0.001554001554001554,
+          0.011442523010230072
+        ],
+        "wins": 8,
+        "losses": 0,
+        "net": 8,
+        "p": 0.015625,
+        "wins_from_new_gold": 2,
+        "losses_from_dropped_gold": 0,
+        "p_holm": 0.30643463134765625
+      },
+      "recall5": {
+        "delta": 0.0023166023166023165,
+        "ci95": [
+          0.0,
+          0.005397070161912105
+        ],
+        "wins": 3,
+        "losses": 0,
+        "net": 3,
+        "p": 0.25,
+        "wins_from_new_gold": 3,
+        "losses_from_dropped_gold": 0,
+        "p_holm": 1.0
+      }
+    },
+    "gated_deltanet_graph - full_attn_graph": {
+      "hit1": {
+        "delta": 0.003088803088803089,
+        "ci95": [
+          0.0,
+          0.006993142937932984
+        ],
+        "wins": 4,
+        "losses": 0,
+        "net": 4,
+        "p": 0.25,
+        "wins_from_new_gold": 0,
+        "losses_from_dropped_gold": 0,
+        "p_holm": 1.0
+      },
+      "recall5": {
+        "delta": 0.0023166023166023165,
+        "ci95": [
+          -0.0007733952049497294,
+          0.006168557221406288
+        ],
+        "wins": 4,
+        "losses": 1,
+        "net": 3,
+        "p": 0.375,
+        "wins_from_new_gold": 4,
+        "losses_from_dropped_gold": 1,
+        "p_holm": 1.0
+      }
+    }
+  }
+}

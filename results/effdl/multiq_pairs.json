@@ -1,0 +1,271 @@
+{
+  "device": "mps",
+  "results": {
+    "held_docs_in_train_candidates": 1781,
+    "unique_gold": 1825,
+    "both_at_2": {
+      "diagnostic": {
+        "near": {
+          "n": 514,
+          "both_available": 259,
+          "counts": {
+            "mlp_node": 32,
+            "full_attn_node": 34,
+            "gated_deltanet_node": 33,
+            "mlp": 28,
+            "full_attn": 31,
+            "gated_deltanet": 32,
+            "shuffled": 33
+          }
+        },
+        "other": {
+          "n": 542,
+          "both_available": 490,
+          "counts": {
+            "mlp_node": 348,
+            "full_attn_node": 348,
+            "gated_deltanet_node": 346,
+            "mlp": 343,
+            "full_attn": 346,
+            "gated_deltanet": 343,
+            "shuffled": 342
+          }
+        }
+      },
+      "counts": {
+        "mlp_node": 380,
+        "full_attn_node": 382,
+        "gated_deltanet_node": 379,
+        "mlp": 371,
+        "full_attn": 377,
+        "gated_deltanet": 375,
+        "shuffled": 375
+      },
+      "gdn_minus": {
+        "mlp_node": {
+          "delta": -0.004734848484848485,
+          "ci95": [
+            -0.021095040611233483,
+            0.011121769930501514
+          ],
+          "wins": 35,
+          "losses": 40
+        },
+        "full_attn_node": {
+          "delta": -0.006628787878787879,
+          "ci95": [
+            -0.022494945379926367,
+            0.007470975477535632
+          ],
+          "wins": 26,
+          "losses": 33
+        },
+        "gated_deltanet_node": {
+          "delta": -0.003787878787878788,
+          "ci95": [
+            -0.01756408352141471,
+            0.008442805025155197
+          ],
+          "wins": 24,
+          "losses": 28
+        },
+        "mlp": {
+          "delta": 0.003787878787878788,
+          "ci95": [
+            -0.010696624690932091,
+            0.01973718404639457
+          ],
+          "wins": 35,
+          "losses": 31
+        },
+        "full_attn": {
+          "delta": -0.001893939393939394,
+          "ci95": [
+            -0.015352032329608462,
+            0.013594927876503122
+          ],
+          "wins": 26,
+          "losses": 28
+        },
+        "shuffled": {
+          "delta": 0.0,
+          "ci95": [
+            -0.012757031089245965,
+            0.012746163682864443
+          ],
+          "wins": 29,
+          "losses": 29
+        }
+      },
+      "seeds": {
+        "mlp_node": [
+          373,
+          374,
+          378
+        ],
+        "full_attn_node": [
+          374,
+          367,
+          373
+        ],
+        "gated_deltanet_node": [
+          376,
+          365,
+          367
+        ],
+        "mlp": [
+          384,
+          369,
+          375
+        ],
+        "full_attn": [
+          369,
+          371,
+          373
+        ],
+        "gated_deltanet": [
+          374,
+          372,
+          364
+        ],
+        "shuffled": [
+          364,
+          365,
+          364
+        ]
+      }
+    },
+    "both_at_5": {
+      "diagnostic": {
+        "near": {
+          "n": 514,
+          "both_available": 259,
+          "counts": {
+            "mlp_node": 114,
+            "full_attn_node": 119,
+            "gated_deltanet_node": 113,
+            "mlp": 117,
+            "full_attn": 110,
+            "gated_deltanet": 114,
+            "shuffled": 109
+          }
+        },
+        "other": {
+          "n": 542,
+          "both_available": 490,
+          "counts": {
+            "mlp_node": 439,
+            "full_attn_node": 443,
+            "gated_deltanet_node": 437,
+            "mlp": 443,
+            "full_attn": 448,
+            "gated_deltanet": 446,
+            "shuffled": 445
+          }
+        }
+      },
+      "counts": {
+        "mlp_node": 553,
+        "full_attn_node": 562,
+        "gated_deltanet_node": 550,
+        "mlp": 560,
+        "full_attn": 558,
+        "gated_deltanet": 560,
+        "shuffled": 554
+      },
+      "gdn_minus": {
+        "mlp_node": {
+          "delta": 0.006628787878787879,
+          "ci95": [
+            -0.006257832981911363,
+            0.0199214788102167
+          ],
+          "wins": 35,
+          "losses": 28
+        },
+        "full_attn_node": {
+          "delta": -0.001893939393939394,
+          "ci95": [
+            -0.014833251738807483,
+            0.009444109490595818
+          ],
+          "wins": 27,
+          "losses": 29
+        },
+        "gated_deltanet_node": {
+          "delta": 0.00946969696969697,
+          "ci95": [
+            -0.007194429641472008,
+            0.02414497964736829
+          ],
+          "wins": 36,
+          "losses": 26
+        },
+        "mlp": {
+          "delta": 0.0,
+          "ci95": [
+            -0.010262017120280948,
+            0.013684486802741416
+          ],
+          "wins": 28,
+          "losses": 28
+        },
+        "full_attn": {
+          "delta": 0.001893939393939394,
+          "ci95": [
+            -0.011660697957939652,
+            0.014981366947659083
+          ],
+          "wins": 32,
+          "losses": 30
+        },
+        "shuffled": {
+          "delta": 0.005681818181818182,
+          "ci95": [
+            -0.008141637579376762,
+            0.019577860524026908
+          ],
+          "wins": 33,
+          "losses": 27
+        }
+      },
+      "seeds": {
+        "mlp_node": [
+          554,
+          552,
+          552
+        ],
+        "full_attn_node": [
+          556,
+          562,
+          553
+        ],
+        "gated_deltanet_node": [
+          552,
+          554,
+          535
+        ],
+        "mlp": [
+          559,
+          555,
+          561
+        ],
+        "full_attn": [
+          549,
+          562,
+          552
+        ],
+        "gated_deltanet": [
+          556,
+          545,
+          537
+        ],
+        "shuffled": [
+          543,
+          550,
+          545
+        ]
+      }
+    }
+  }
+}
