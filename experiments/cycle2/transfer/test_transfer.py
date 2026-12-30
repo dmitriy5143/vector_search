@@ -56,3 +56,32 @@ def test_integrity():
     stage["ids"][3, 0] = stage["ids"][3, 1]
     with pytest.raises(ValueError):
         validate_inputs(stage, sample, 1)
+
+
+def test_position_and_ideal_ranking_controls():
+    from .diagnostics import best, diagnostics
+
+    stage = {
+        "dids": np.array(list("abcdefghijklmn")),
+        "ids": np.tile(np.arange(13), (5, 1)),
+        "logits": np.ones((5, 13)),
+    }
+    refs = [{d: 1} for d in "nmecb"]
+    refs[-1] = {"a": 1, "d": 1}
+    wide = stage["ids"][:, :10]
+    final = wide.copy()
+    final[[1, 4], :2] = final[[1, 4], :2][:, ::-1]
+    final[3, [0, 2]] = final[3, [2, 0]]
+    saved = {"rows": np.array([1, 3, 4]), "raw": np.zeros((3, 2, 5))}
+    out = diagnostics(stage, saved, refs, {"wide": wide, "primary": final})
+    table = out["wide_first"]
+    assert {m["n"] for m in table.values()} == {1}
+    assert table["reachable"]["repairs"] == table["correct"]["losses"] == 1
+    assert out["changed_first_same_hit"] == 1
+    assert out["shown_position"]["reverse"]["ties"] == 3
+    assert out["ndcg10_upper_bound"]["evaluated"] == pytest.approx(0.8)
+    assert best(refs[-1], list("abcd"), 3) == list("abcd")
+    assert best(refs[-1], list("abcd"), 4) == list("adbc")
+    final[1, 0] = 6
+    with pytest.raises(ValueError):
+        diagnostics(stage, saved, refs, {"wide": wide, "primary": final})
