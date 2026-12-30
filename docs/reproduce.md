@@ -1,32 +1,61 @@
 # Как воспроизвести результаты
 
-Новая серия вынесена в [сквозные измерения и проверку 35 выдач](pipeline.md). Для GPU есть [ноутбук с результатами](../output/gdn_colab.ipynb) и [описание запусков](colab_gpu.md). Проверка новых правил выбора первого документа вынесена в [анализ ошибок](leader.md). На машине без CUDA можно заново вычислить статистики и проверить корректность архивов. Короткий отчёт собирается командой `python report/build.py`. Исходник прошлой версии сохранён отдельно в `report/detailed.py`.
+[Отчёт ODS](../output/pdf/SberQuAD_RAG.pdf) · [GDN-2 и длинные цепочки](chain_reproduce.md) · [Время E5 и Qwen на Mac](final_pipeline.md) · [GPU и Triton](final_gpu.md) · [Ноутбук Colab с результатами](../output/ODS_RAG_GPU.ipynb)
 
-Команды выполняются из корня репозитория в Python 3.11. Зафиксированные версии проверены на Apple M5 Pro, 48 ГиБ, macOS 27, Python 3.11.16. Для Linux установите подходящую сборку PyTorch. Поддерживаются CUDA, Metal и CPU. У E5 и BGE применяем FP16 на GPU и FP32 на CPU. Для Harrier и Yuanbao используем BF16 на GPU. RuBERT работает в FP32. Результаты близких оценок могут меняться из-за точности, разбиения на пакеты и версии ядра. Не смешивайте кэши разных запусков с изменённой конфигурацией.
+## Установка в чистой копии
 
-## Быстрая проверка без скачивания моделей
+Распакуйте архив или клонируйте репозиторий. Все команды выполняйте из его корня в Python 3.11. Для проверки сохранённых результатов достаточно CPU и пакетов из `requirements-research.txt`. Для [демо SberQuAD](demo.md) нужны те же пакеты и локальные данные. [Сервис для своих документов](service.md) имеет отдельный набор зависимостей.
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
+# Только для Linux x86_64 без CUDA, чтобы избежать установки библиотек NVIDIA
+if [ "$(uname -sm)" = "Linux x86_64" ]; then
+  python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.16.0
+fi
 python -m pip install -r requirements-research.txt
-python -m src.experiment.verify
-python -m src.effdl.verify
-python -m src.effdl.transfer --verify
-python -m src.experiment.comparison --verify
-python -m src.experiment.xquad --verify
-python -m src.experiment.xquad_controls --verify
-python -m src.experiment.xquad_budget --verify
-python -m scripts.effdl_evidence --check
-python -m src.effdl.xquad_route --verify
-python -m src.effdl.route_controls --verify
-python -m src.effdl.native_bench --verify
-python -m pytest -q
+python -m pip check
+```
+
+Для обучения на CUDA пропустите установку CPU-сборки.
+
+В исходных экспериментах на Mac использовались Apple M5 Pro, 48 ГиБ, macOS 27 и Python 3.11.16. У E5 и BGE применяем FP16 на GPU и FP32 на CPU. Для Harrier и Yuanbao используем BF16 на GPU. RuBERT работает в FP32. Близкие оценки зависят от точности, разбиения на пакеты и версии ядра. Для каждой конфигурации используйте отдельную копию проекта с собственным каталогом `.cache`.
+
+## Быстрая проверка без скачивания моделей
+
+Первая команда требует только стандартной библиотеки Python 3.11. Для второй нужны установленные пакеты. Обе работают без исходных текстов, предварительного кэша, Qwen, Docker и CUDA. Измерить задержку на своей машине можно по инструкциям для [Mac](final_pipeline.md) и [GPU](final_gpu.md).
+
+```bash
+python -m scripts.verify_release
+python -m pytest -q -rs
+```
+
+Первая команда проверяет контрольные суммы, локальные ссылки, результаты в ноутбуке и согласованность основных чисел по rus-XQuAD и ProofWriter. Ключ `-rs` показывает, каким тестам нужны дополнительные данные, CUDA, исходный код сторонних библиотек или пакеты сервиса.
+
+## Пересчёт по сохранённым прогнозам
+
+В [CI для Ubuntu и macOS](../.github/workflows/reproduce.yml) устанавливаются оба набора зависимостей одной командой `python -m pip install -r requirements-research.txt -r requirements.txt`. Сервис проверяется на встроенном Qdrant. Чтобы повторить все проверки экспериментов из CI локально, в исследовательском окружении запустите
+
+```bash
+python -m scripts.verify_release --full
+```
+
+Флаг `--list` выводит команды по отдельности. Для выборочной проверки результатов GDN-2, сквозного замера на T4 и парного эксперимента на Mac достаточно следующих команд.
+
+```bash
+python -m scripts.chain_scores --verify
+python -m scripts.chain_holdout --verify
+python -m scripts.final_graph_verify results/final_gpu/final_graph.json
+python -m scripts.gpu_joint_verify results/final_gpu/gpu_joint_128.json
+python -m scripts.final_pipeline_audit --verify
+python -m scripts.final_pipeline_control --verify
 ```
 
 [Проверка поиска EffDL и времени работы на CPU и Metal](effdl_native.md) включает повторный запуск с Qwen. Для [Triton и FLA](gdn_kernel.md) описано отдельное окружение с CUDA.
 
-Команда verify пересчитывает метрики ранжирования по первым десяти ID, агрегирует оценки ответов и проверяет согласованность выборок. Самостоятельная сверка границ цитат требует исходных текстов. Для неё достаточно скачать только данные и установить необязательную реализацию trec_eval.
+## Проверки с исходными данными
+
+Команда `python -m src.experiment.verify` пересчитывает метрики ранжирования по первым десяти ID, агрегирует оценки ответов и проверяет согласованность выборок. Для проверки границ цитат нужны тексты SberQuAD и RusBEIR. Последняя команда дополнительно сверяет метрики поиска через trec_eval.
 
 ```bash
 python -c 'from src.experiment.data import download; download(("sberquad",))'
@@ -36,19 +65,46 @@ python -m pip install pytrec-eval-terrier==0.5.11
 python scripts/trec_check.py
 ```
 
+Расширенный аудит `python -m scripts.verify_release --with-data` требует `pytrec-eval-terrier==0.5.11`, других исходных наборов и локальных признаков, включая [XQuAD](xquad_challenge.md), [MultiQ и MuSiQue](associative_reproduce.md), [длинные цепочки](chain_reproduce.md) и [входы GPU](final_gpu.md). Он может обращаться к сети. Проверьте перечень команд через `python -m scripts.verify_release --with-data --list` перед подготовкой кэшей.
+
 Внешние таблицы зафиксированы в [tables.json](../results/tables.json). Команда `python scripts/check_tables.py` заново находит максимумы для SberQuad-retrieval в тех же двух ревизиях. Она обращается к Hugging Face и не отправляет результаты.
 
-## Полная проверка
+## Сборка отчёта
+
+Уже собранный [PDF](../output/pdf/SberQuAD_RAG.pdf) входит в архив. Для сборки из сохранённых результатов на macOS нужны стандартные Times New Roman и Arial. На Linux нужны Liberation Serif и Liberation Sans в `/usr/share/fonts/truetype/liberation2` или `/usr/share/fonts/truetype/liberation`. Если шрифты находятся в другом месте, задайте `REPORT_FONTS` с путём к каталогу, содержащему файлы `LiberationSerif-Regular.ttf`, `LiberationSans-Regular.ttf` и их варианты Bold, Italic, BoldItalic. Разные шрифты могут изменить переносы строк.
+
+```bash
+mkdir -p .tmp
+python report/build.py --output .tmp/ODS.pdf
+```
+
+Параметр `--output` сохраняет отдельный файл. При запуске без него [скрипт](../report/build.py) заменит PDF в `output/pdf`. После новых экспериментов проверьте текст выводов и числа в пояснениях. Они относятся к опубликованным результатам.
+
+### Проверка перед выпуском
+
+[Список SHA-256](../report/SHA256SUMS) охватывает отслеживаемые Git файлы в `data`, `results` и `output` и оба генератора отчёта. В рабочей копии Git команды ниже покажут новые, удалённые и изменённые материалы. Сначала добавьте новые файлы в индекс. Команды читают содержимое рабочей копии. Вывод не заменяет проверку изменившихся результатов.
+
+```bash
+mkdir -p .tmp
+python -m scripts.verify_release --print-checksums > .tmp/actual.sha256
+diff -u report/SHA256SUMS .tmp/actual.sha256
+```
+
+При выпуске новой версии после проверки изменений обновите список и запустите аудит заново. Тест сборки сверяет текст первых восьми страниц с [редакторской проверкой](writing_review.md), проверяет нумерацию и число источников.
+
+## Повторное обучение и поиск на SberQuAD и RusBEIR
 
 Запускайте в отдельной копии. Скрипты замещают одноимённые файлы в results. При смене модели или аппаратной платформы сохраняйте разные каталоги результатов.
 
 ```bash
-./scripts/reproduce.sh
+sh scripts/reproduce.sh
 ```
 
 При обычном запуске обновляются только результаты поиска. Проверка `python -m src.experiment.verify --retrieval-only` отделяет их от сохранённых ответов. На другой платформе даже один изменившийся первый документ делает сравнение со старыми цитатами некорректным. Полную проверку сохранённых файлов запускайте на неизменённой копии.
 
-Первый запуск загрузит SberQuAD, RusBEIR, multilingual-e5-small, две модели MiniLM и BGE-reranker-v2-m3 в .cache. Исследовательский контур работает без Docker и Qdrant. Диск под зависимости и кэши планируйте отдельно от GGUF. Для повторения первоначальной сквозной оценки подключите Qwen3.8 и задайте `QWEN_MODEL=qwen3.8-27b RUN_QA=1 ./scripts/reproduce.sh`. Переменная QWEN_MODEL должна совпадать с псевдонимом сервера и с выбором в results/selection.json. Скрипт использует уже зафиксированное решение о читателе. Он повторяет основной прогон, включая 64 новых вопроса. Флаг --current-only исключает дополнительный архив Qwen3.6 из повторной проверки после переобучения. Для работы пользовательского сервиса дополнительно установите `python -m pip install -r requirements.txt`.
+Первый запуск загрузит SberQuAD, RusBEIR, multilingual-e5-small, две модели MiniLM и BGE-reranker-v2-m3 в .cache. Исследовательский контур работает без Docker и Qdrant. Диск под зависимости и кэши планируйте отдельно от GGUF.
+
+Для повторения первоначальной сквозной оценки подключите Qwen3.8 и задайте `QWEN_MODEL=qwen3.8-27b RUN_QA=1 sh scripts/reproduce.sh`. Переменная QWEN_MODEL должна совпадать с псевдонимом сервера и с выбором в results/selection.json. Скрипт использует уже зафиксированное решение о читателе. Он повторяет основной прогон, включая 64 новых вопроса. Флаг --current-only исключает дополнительный архив Qwen3.6 из повторной проверки после переобучения. Для работы пользовательского сервиса дополнительно установите `python -m pip install -r requirements.txt`.
 
 | Команда после python -m | Что сохраняется |
 |---|---|
@@ -93,7 +149,7 @@ LLM используется для чтения. Во всех трёх зап�
 python -m src.experiment.data
 export QWEN_MODEL=qwen3.8-27b
 export QWEN_GGUF="$(python scripts/qwen_weights.py "$QWEN_MODEL" --download)"
-./scripts/serve_qwen.sh
+sh scripts/serve_qwen.sh
 ```
 
 В другом терминале того же окружения запустите `QWEN_MODEL=qwen3.8-27b python -m src.experiment.select_reader`. При замене файла меняйте псевдоним в обоих терминалах. Остановите предыдущий процесс через Ctrl+C. Загрузка всех весов одновременно не нужна. Для каждой модели в results создаётся отдельный файл reader_qwen*.json. Для независимого повторения сравнения сначала перенесите поставленные reader_qwen*.json из каталога results в резервную папку, затем запустите select_reader по очереди для каждой из трёх моделей. После проверки трёх вариантов команда `python -m src.experiment.choice` пересчитает выбор и интервалы по 128 вопросам. В сквозной оценке роль основного читателя выполняет выбранная модель. Повторные запросы с идентичной моделью, вопросом и контекстом кэшируются. Для воспроизведения с нуля используйте чистую копию репозитория.
@@ -123,18 +179,12 @@ python -m src.experiment.verify --with-text
 
 При загруженном SberQuAD команда `python -m scripts.export_review --output "../Разбор ответов.html"` создаёт страницу из сохранённых результатов. Она открывается без запущенных серверов и сети. Файл содержит фрагменты исходного корпуса, поэтому держите его вне публикуемого архива. В архив входит только генератор.
 
-## Отчёт и тесты
-
-В [report/build.py](../report/build.py) задан макет для печати A4. Сборка `python report/build.py` использует измерения из results и шрифты Times New Roman, Arial со стандартными начертаниями Regular, Bold, Italic, Bold Italic. На macOS используется каталог Supplemental. На другой системе задайте REPORT_FONTS. Текст интерпретации и числа в пояснениях относятся к опубликованным артефактам. После новых экспериментов проверьте их до публикации отчёта.
-
-Тесты в tests проверяют формулу BM25, границы цитат, метрики, сравнение линейного ядра с явной матрицей и градиентами, перестановки кандидатов, работу агента, API и согласованность выдачи. Часть тестов пропускается без исходных данных или сервисных зависимостей. Для полной проверки установите оба requirements и скачайте оба набора данных.
-
 ## Дополнительные эксперименты
 
-В отдельной копии после базового поиска `./scripts/reproduce.sh` выполните команды ниже. Они меняют файлы с результатами. Для проверки уже опубликованных чисел достаточно первого раздела. Большую часть диска при полном повторении занимают промежуточные векторы EffDL и кэши обученных моделей. Данные и веса загружаются по закреплённым ссылкам с проверкой SHA-256.
+В отдельной копии после базового поиска `sh scripts/reproduce.sh` выполните команды ниже. Они меняют файлы с результатами. Для сверки опубликованных значений достаточно `python -m scripts.verify_release --full`. Большую часть диска при полном повторении занимают промежуточные векторы EffDL и кэши обученных моделей. Данные и веса загружаются по закреплённым ссылкам с проверкой SHA-256.
 
 ```bash
-./scripts/effdl.sh
+sh scripts/effdl.sh
 python -m src.experiment.frontier_rank
 python -m src.experiment.harrier
 python -m src.experiment.ties
@@ -165,4 +215,4 @@ python -m scripts.xquad_trec --trec-eval --tables
 
 ### Дополнительная проверка rus-XQuAD с локальной Qwen
 
-[Порядок запуска и артефакты](xquad_challenge.md) для повторного ранжирования, контроля mini-FRIDA и сравнения с публичными таблицами. Для проверки только по файлам TREC выполните `python scripts/audit_xquad.py`. Потребуется доступ к официальным текстам и разметке по сети. Полностью локальную проверку из сохранённых оценок выполняет `python -m src.experiment.xquad_challenge --verify`. Для просмотра примеров с исходными текстами выполните `python -m scripts.export_xquad --output "../Разбор XQuAD.html"`.
+[Порядок запуска и артефакты](xquad_challenge.md) для повторного ранжирования, контроля mini-FRIDA и сравнения с публичными таблицами. Для сверки всех 35 выдач TREC с зафиксированной таблицей выполните `python scripts/audit_xquad.py --verify`. Скрипт загружает официальные данные по сети. Чтобы использовать локальные файлы `queries.jsonl`, `corpus.jsonl`, `dev.tsv`, добавьте `--directory /путь/к/данным`. Полностью локальную проверку из сохранённых оценок выполняет `python -m src.experiment.xquad_challenge --verify`. Для просмотра примеров с исходными текстами выполните `python -m scripts.export_xquad --output "../Разбор XQuAD.html"`.
