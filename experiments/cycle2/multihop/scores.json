@@ -1,0 +1,309 @@
+{
+  "hotpot": {
+    "by_subset": {
+      "fresh": {
+        "n": 6145,
+        "strict": {
+          "graph_attention": 5429,
+          "graph_contrast": 5442,
+          "graph_mlp": 5435,
+          "no_strength": 5444,
+          "strength": 5444,
+          "zero": 5405
+        }
+      },
+      "k2": {
+        "n": 7377,
+        "strict": {
+          "graph_attention": 6546,
+          "graph_contrast": 6565,
+          "graph_mlp": 6560,
+          "no_strength": 6567,
+          "strength": 6566,
+          "zero": 6507
+        }
+      },
+      "without_largest": {
+        "n": 7368,
+        "strict": {
+          "graph_attention": 6538,
+          "graph_contrast": 6557,
+          "graph_mlp": 6552,
+          "no_strength": 6559,
+          "strength": 6558,
+          "zero": 6499
+        }
+      }
+    },
+    "full4": {
+      "graph_attention": 7187,
+      "graph_contrast": 7201,
+      "graph_mlp": 7211,
+      "no_strength": 7199,
+      "strength": 7199,
+      "zero": 7196
+    },
+    "groups": 6446,
+    "largest": 9,
+    "n": 7377,
+    "paired": {
+      "graph_attention": {
+        "changed_prefixes": 677,
+        "ci95": [
+          -0.0005418640823510479,
+          0.0063092771855473235
+        ],
+        "delta": 0.0027111291853056797,
+        "losses": 74,
+        "wins": 94
+      },
+      "graph_contrast": {
+        "changed_prefixes": 253,
+        "ci95": [
+          -0.0018989426651003867,
+          0.002438735272101876
+        ],
+        "delta": 0.00013555645926528398,
+        "losses": 34,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "passes": false,
+        "wins": 35
+      },
+      "graph_mlp": {
+        "changed_prefixes": 698,
+        "ci95": [
+          -0.0029530498745947873,
+          0.004310855255482284
+        ],
+        "delta": 0.0008133387555917039,
+        "losses": 90,
+        "wins": 96
+      },
+      "no_strength": {
+        "changed_prefixes": 8,
+        "ci95": [
+          -0.0008175779624463521,
+          0.0005417888523092749
+        ],
+        "delta": -0.00013555645926528398,
+        "losses": 4,
+        "wins": 3
+      },
+      "zero": {
+        "changed_prefixes": 202,
+        "ci95": [
+          0.004588878866625094,
+          0.0112775959055358
+        ],
+        "delta": 0.007997831096651755,
+        "losses": 49,
+        "wins": 108
+      }
+    },
+    "seed_strict": {
+      "graph_attention": [
+        6506,
+        6475,
+        6531
+      ],
+      "graph_contrast": [
+        6510,
+        6494,
+        6505
+      ],
+      "graph_mlp": [
+        6529,
+        6564,
+        6518
+      ],
+      "no_strength": [
+        6539,
+        6500,
+        6505
+      ],
+      "strength": [
+        6544,
+        6499,
+        6504
+      ],
+      "zero": [
+        6502,
+        6461,
+        6463
+      ]
+    },
+    "sha256": {
+      "json": "851a9aa655473991316a0e1f47bcbecc7d06a64faa4df4fcc359ba66d70d6509",
+      "npz": "e979425a74e3d86ace50ae402d4b64cc4f9814e2f9a300e872574d2955916687",
+      "safetensors": "594ebfeb360386107f44de5ba5895792689d566df7309e9ccbf3e1d1815187d8"
+    },
+    "strict": {
+      "graph_attention": 6546,
+      "graph_contrast": 6565,
+      "graph_mlp": 6560,
+      "no_strength": 6567,
+      "strength": 6566,
+      "zero": 6507
+    }
+  },
+  "wiki": {
+    "by_subset": {
+      "fresh": {
+        "n": 8884,
+        "strict": {
+          "graph_attention": 8408,
+          "graph_contrast": 8414,
+          "graph_mlp": 8475,
+          "no_strength": 8397,
+          "strength": 8398,
+          "zero": 8355
+        }
+      },
+      "k2": {
+        "n": 9825,
+        "strict": {
+          "graph_attention": 9344,
+          "graph_contrast": 9350,
+          "graph_mlp": 9416,
+          "no_strength": 9331,
+          "strength": 9332,
+          "zero": 9285
+        }
+      },
+      "k4": {
+        "n": 2751,
+        "strict": {
+          "graph_attention": 2682,
+          "graph_contrast": 2677,
+          "graph_mlp": 2674,
+          "no_strength": 2677,
+          "strength": 2677,
+          "zero": 2669
+        }
+      },
+      "without_largest": {
+        "n": 9738,
+        "strict": {
+          "graph_attention": 9233,
+          "graph_contrast": 9241,
+          "graph_mlp": 9302,
+          "no_strength": 9223,
+          "strength": 9224,
+          "zero": 9176
+        }
+      }
+    },
+    "full4": {
+      "graph_attention": 12412,
+      "graph_contrast": 12397,
+      "graph_mlp": 12396,
+      "no_strength": 12407,
+      "strength": 12407,
+      "zero": 12397
+    },
+    "groups": 7078,
+    "largest": 2838,
+    "n": 12576,
+    "paired": {
+      "graph_attention": {
+        "changed_prefixes": 2629,
+        "ci95": [
+          -0.003115053151855185,
+          0.0008154341544996347
+        ],
+        "delta": -0.0013517811704834605,
+        "losses": 78,
+        "wins": 61
+      },
+      "graph_contrast": {
+        "changed_prefixes": 1669,
+        "ci95": [
+          -0.0032392484680092795,
+          0.0
+        ],
+        "delta": -0.0014312977099236641,
+        "losses": 53,
+        "p": 0.0566363740897869,
+        "p_holm": 0.1132727481795738,
+        "passes": false,
+        "wins": 35
+      },
+      "graph_mlp": {
+        "changed_prefixes": 3129,
+        "ci95": [
+          -0.009810144745744674,
+          -0.0040364469088193956
+        ],
+        "delta": -0.006440839694656489,
+        "losses": 127,
+        "wins": 46
+      },
+      "no_strength": {
+        "changed_prefixes": 146,
+        "ci95": [
+          -0.00019418325549598413,
+          0.0004064483716394666
+        ],
+        "delta": 7.951653944020357e-05,
+        "losses": 1,
+        "wins": 2
+      },
+      "zero": {
+        "changed_prefixes": 1296,
+        "ci95": [
+          0.00270954221573577,
+          0.006638084113146571
+        ],
+        "delta": 0.004373409669211196,
+        "losses": 36,
+        "wins": 91
+      }
+    },
+    "seed_strict": {
+      "graph_attention": [
+        11916,
+        12024,
+        11937
+      ],
+      "graph_contrast": [
+        11838,
+        12098,
+        11951
+      ],
+      "graph_mlp": [
+        11996,
+        12013,
+        12070
+      ],
+      "no_strength": [
+        11808,
+        12057,
+        11966
+      ],
+      "strength": [
+        11812,
+        12052,
+        11966
+      ],
+      "zero": [
+        11750,
+        12015,
+        11928
+      ]
+    },
+    "sha256": {
+      "json": "726d143d46724f2cc65a9c46ae01d7d049cefb6fe5d808861bbcdbbed59a40c7",
+      "npz": "92da69fe7b2d75b4ae76498975767462b05d24c3b00fd15a2642532f5e104903",
+      "safetensors": "11554d48216dc8b6b0d74536b8c6b6fa69f5d376dce97a39e55905a9c0c61e91"
+    },
+    "strict": {
+      "graph_attention": 12026,
+      "graph_contrast": 12027,
+      "graph_mlp": 12090,
+      "no_strength": 12008,
+      "strength": 12009,
+      "zero": 11954
+    }
+  }
+}

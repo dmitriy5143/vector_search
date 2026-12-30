@@ -1,0 +1,328 @@
+{
+  "contrasts": {
+    "all": {
+      "frozen_minus_cold": {
+        "ci95": [
+          -0.009271067572981599,
+          0.024138625451370972
+        ],
+        "delta": 0.0069605568445475635,
+        "losses": 22,
+        "wins": 28
+      },
+      "frozen_minus_contrast": {
+        "ci95": [
+          0.001114285714285716,
+          0.032149735194992764
+        ],
+        "delta": 0.016241299303944315,
+        "losses": 18,
+        "wins": 32
+      },
+      "frozen_minus_full_cpu": {
+        "ci95": [
+          -0.006920615005953475,
+          0.01395389446896066
+        ],
+        "delta": 0.0034802784222737818,
+        "losses": 9,
+        "wins": 12
+      },
+      "frozen_minus_graph_attention": {
+        "ci95": [
+          -0.008177809203694594,
+          0.020692044278091886
+        ],
+        "delta": 0.00580046403712297,
+        "losses": 18,
+        "wins": 23
+      },
+      "frozen_minus_graph_mlp": {
+        "ci95": [
+          -0.008065215364534774,
+          0.02433371958285052
+        ],
+        "delta": 0.008120649651972157,
+        "losses": 22,
+        "wins": 29
+      },
+      "frozen_minus_off": {
+        "ci95": [
+          0.015116279069767442,
+          0.056879641867641405
+        ],
+        "delta": 0.03596287703016241,
+        "losses": 17,
+        "wins": 48
+      },
+      "frozen_minus_plain_gates": {
+        "ci95": [
+          -0.0023391812865497076,
+          0.021585402910548262
+        ],
+        "delta": 0.009280742459396751,
+        "losses": 10,
+        "wins": 18
+      },
+      "frozen_minus_score_only": {
+        "ci95": [
+          -0.008102321796854859,
+          0.01185167338356395
+        ],
+        "delta": 0.002320185614849188,
+        "losses": 9,
+        "wins": 11
+      },
+      "full_cpu_minus_cold": {
+        "ci95": [
+          -0.013857213418948324,
+          0.020385050962627407
+        ],
+        "delta": 0.0034802784222737818,
+        "losses": 23,
+        "wins": 26
+      }
+    },
+    "strict": {
+      "frozen_minus_cold": {
+        "ci95": [
+          -0.015947613419022198,
+          0.02419494524323921
+        ],
+        "delta": 0.004640371229698376,
+        "losses": 32,
+        "p": 0.7315520740863178,
+        "p_holm": 0.7315520740863178,
+        "wins": 36
+      },
+      "frozen_minus_contrast": {
+        "ci95": [
+          0.01627906976744186,
+          0.06470588235294118
+        ],
+        "delta": 0.04060324825986079,
+        "losses": 33,
+        "wins": 68
+      },
+      "frozen_minus_full_cpu": {
+        "ci95": [
+          -0.024002755453501723,
+          0.0047905979950668654
+        ],
+        "delta": -0.009280742459396751,
+        "losses": 22,
+        "wins": 14
+      },
+      "frozen_minus_graph_attention": {
+        "ci95": [
+          -0.02350874888743885,
+          0.02147382254604485
+        ],
+        "delta": -0.001160092807424594,
+        "losses": 45,
+        "wins": 44
+      },
+      "frozen_minus_graph_mlp": {
+        "ci95": [
+          0.0,
+          0.04167151162790695
+        ],
+        "delta": 0.02088167053364269,
+        "losses": 35,
+        "wins": 53
+      },
+      "frozen_minus_off": {
+        "ci95": [
+          0.00579357511480194,
+          0.04041804325977246
+        ],
+        "delta": 0.02320185614849188,
+        "losses": 20,
+        "wins": 40
+      },
+      "frozen_minus_plain_gates": {
+        "ci95": [
+          -0.006936818063081467,
+          0.01379350025792627
+        ],
+        "delta": 0.0034802784222737818,
+        "losses": 9,
+        "wins": 12
+      },
+      "frozen_minus_score_only": {
+        "ci95": [
+          -0.012896420045102445,
+          0.01722207925887802
+        ],
+        "delta": 0.002320185614849188,
+        "losses": 20,
+        "wins": 22
+      },
+      "full_cpu_minus_cold": {
+        "ci95": [
+          -0.007135002369607723,
+          0.03512983518701043
+        ],
+        "delta": 0.013921113689095127,
+        "losses": 28,
+        "p": 0.22500801529241432,
+        "p_holm": 0.45001603058482864,
+        "wins": 40
+      }
+    }
+  },
+  "counts": {
+    "cold": {
+      "all": 635,
+      "false_budget": 1820,
+      "false_k": 653,
+      "seed_all": [
+        632,
+        621,
+        627
+      ],
+      "seed_strict": [
+        487,
+        469,
+        458
+      ],
+      "strict": 485
+    },
+    "contrast": {
+      "all": 627,
+      "false_budget": 1831,
+      "false_k": 681,
+      "seed_all": [
+        619,
+        616,
+        606
+      ],
+      "seed_strict": [
+        455,
+        454,
+        403
+      ],
+      "strict": 454
+    },
+    "frozen": {
+      "all": 641,
+      "false_budget": 1811,
+      "false_k": 643,
+      "seed_all": [
+        623,
+        622,
+        626
+      ],
+      "seed_strict": [
+        449,
+        493,
+        453
+      ],
+      "strict": 489
+    },
+    "full_cpu": {
+      "all": 638,
+      "false_budget": 1811,
+      "false_k": 635,
+      "seed_all": [
+        632,
+        630,
+        615
+      ],
+      "seed_strict": [
+        464,
+        496,
+        462
+      ],
+      "strict": 497
+    },
+    "graph_attention": {
+      "all": 636,
+      "false_budget": 1812,
+      "false_k": 646,
+      "seed_all": [
+        621,
+        625,
+        634
+      ],
+      "seed_strict": [
+        484,
+        474,
+        474
+      ],
+      "strict": 490
+    },
+    "graph_mlp": {
+      "all": 634,
+      "false_budget": 1813,
+      "false_k": 659,
+      "seed_all": [
+        632,
+        636,
+        629
+      ],
+      "seed_strict": [
+        473,
+        454,
+        482
+      ],
+      "strict": 471
+    },
+    "off": {
+      "all": 610,
+      "false_budget": 1871,
+      "false_k": 701,
+      "seed_all": [
+        609,
+        599,
+        594
+      ],
+      "seed_strict": [
+        433,
+        472,
+        453
+      ],
+      "strict": 469
+    },
+    "plain_gates": {
+      "all": 633,
+      "false_budget": 1821,
+      "false_k": 649,
+      "seed_all": [],
+      "seed_strict": [],
+      "strict": 486
+    },
+    "score_only": {
+      "all": 639,
+      "false_budget": 1821,
+      "false_k": 647,
+      "seed_all": [
+        628,
+        630,
+        625
+      ],
+      "seed_strict": [
+        453,
+        496,
+        445
+      ],
+      "strict": 487
+    }
+  },
+  "n": 862,
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "sha256": {
+    "proof.safetensors": "8b499a599c4da33a759bb5569c9a23d051ee741c08f467900c2fcff1e75a31c1",
+    "proof_cpu.safetensors": "6f1a109e8e169629d4441f6a5dfe8e306b526bec6d030d9c65f30c225dff35b7",
+    "proof_orders.npz": "08110f96f57fbd34cbb0fcd64151dd106a35b59dc8f0bc5e56792d684855625b",
+    "proof_protocol.md": "bb0c795f7608d7bd235961dabf9f38251821518a86c1ce09977cb030344817db",
+    "proof_test.json": "47de2c788db53fc45d8e81a8c4fb8e2b5dc45cbd9a9038880f2f262b4fcac997",
+    "proof_test.npz": "5fa66f4f359fb3a48d1cb7e0b891d672c46b92d0800dad85f3151b3f72523e2b"
+  },
+  "theories": 643,
+  "train": 2990
+}
