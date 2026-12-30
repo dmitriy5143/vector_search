@@ -5,7 +5,7 @@ import json
 
 import numpy as np
 
-from .evaluate import LABELS, check_report, judgments, per_query, replay
+from .evaluate import LABELS, check_report, components, judgments, per_query, replay
 from .infer import HERE, PRED, STAGE
 
 OUT = HERE / "diagnostics.json"
@@ -84,7 +84,25 @@ def run(write=False):
     with np.load(STAGE) as a, np.load(PRED) as p:
         orders = replay(a, p)
         refs = judgments(LABELS.read_bytes(), a["qids"].tolist(), a["dids"].tolist())
-        result = diagnostics(a, p, list(refs.values()), orders)
+        ordered = list(refs.values())
+        result = diagnostics(a, p, ordered, orders)
+        # Post hoc descriptive intervals only. External systems lack per-query data.
+        groups = components(ordered, a["text_hash"])
+        n = np.bincount(groups)
+        draws = np.random.default_rng(2025).integers(len(n), size=(5000, len(n)))
+
+        def mean_bootstrap(method):
+            v = per_query(ordered, a["dids"][orders[method]].tolist())["ndcg10"]
+            totals = np.bincount(groups, weights=v)
+            return totals[draws].sum(1) / n[draws].sum(1)
+
+        primary = mean_bootstrap("primary")
+        result["descriptive_ci95"] = {
+            "primary": np.quantile(primary, [0.025, 0.975]).tolist(),
+            "forward_minus_primary": np.quantile(
+                mean_bootstrap("forward") - primary, [0.025, 0.975]
+            ).tolist(),
+        }
     if write:
         OUT.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     else:

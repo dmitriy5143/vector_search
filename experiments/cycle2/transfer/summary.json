@@ -1,0 +1,100 @@
+{
+  "test_queries": 300,
+  "corpus_size": 5183,
+  "groups": 247,
+  "largest_component": 4,
+  "positive_qrels": 339,
+  "multi_positive": 23,
+  "pairs": 7830,
+  "expanded": 61,
+  "routed": 185,
+  "calls": 370,
+  "tokens": 1005182,
+  "max_tokens": 5514,
+  "missing_digits": 0,
+  "disagreements": 32,
+  "methods": {
+    "bm25": {
+      "ndcg10": 0.6641353337796994,
+      "hit1": 0.5366666666666666,
+      "recall1": 0.5117777777777777,
+      "recall10": 0.7907777777777778,
+      "first_correct": 161
+    },
+    "e5": {
+      "ndcg10": 0.6092556703174812,
+      "hit1": 0.4866666666666667,
+      "recall1": 0.4598333333333333,
+      "recall10": 0.7367777777777778,
+      "first_correct": 146
+    },
+    "blend": {
+      "ndcg10": 0.6938300369542151,
+      "hit1": 0.5633333333333334,
+      "recall1": 0.540111111111111,
+      "recall10": 0.8168888888888889,
+      "first_correct": 169
+    },
+    "wide": {
+      "ndcg10": 0.7359746350848746,
+      "hit1": 0.6333333333333333,
+      "recall1": 0.6086111111111111,
+      "recall10": 0.8432222222222222,
+      "first_correct": 190
+    },
+    "forward": {
+      "ndcg10": 0.7652746310186855,
+      "hit1": 0.71,
+      "recall1": 0.680111111111111,
+      "recall10": 0.8432222222222222,
+      "first_correct": 213
+    },
+    "reverse": {
+      "ndcg10": 0.7580954216353367,
+      "hit1": 0.6933333333333334,
+      "recall1": 0.6609444444444443,
+      "recall10": 0.8432222222222222,
+      "first_correct": 208
+    },
+    "balanced": {
+      "ndcg10": 0.7614209721499305,
+      "hit1": 0.7033333333333334,
+      "recall1": 0.6709444444444443,
+      "recall10": 0.8432222222222222,
+      "first_correct": 211
+    },
+    "primary": {
+      "ndcg10": 0.7648109623439329,
+      "hit1": 0.71,
+      "recall1": 0.677611111111111,
+      "recall10": 0.8432222222222222,
+      "first_correct": 213
+    }
+  },
+  "primary_minus_wide": {
+    "delta": 0.02883632725905817,
+    "wins": 36,
+    "losses": 9,
+    "ci95": [
+      0.011857557345155203,
+      0.04620884280329437
+    ],
+    "permutation": {
+      "nonzero_groups": 43,
+      "exact": false,
+      "assignments": 200000,
+      "p_value": 0.0008849955750221249
+    },
+    "passed": true
+  },
+  "trec_sha256": {
+    "bm25": "7a8e71db7eae423f31d73f4e0564028207c0ad38c6e606f324e40707d603097d",
+    "e5": "2fc8dc2bc99ecdc2ab6bf2e78e5c7082b4619e2b9bc90ce3b111bf598be6e1ca",
+    "blend": "e2f4f97514c4ff6885c905f4ac2820c02176f882b7569e82d098bca464c6429a",
+    "wide": "ba537b466e2ab7cd0a9150ff636fca659f2d659708f3b2ef215978e9f7be68e0",
+    "forward": "477c9b5f41625b07f4970586e35f49198f92a72a389446716dd5eb9796f6c276",
+    "reverse": "d9fd80ac99b9c221fafc40472600565cca70fa57ab51d8e62a2f10156dc20929",
+    "balanced": "e3a21132c47aced92698f4520a0aebbb816585329ed16a0e417b27f8a9024aee",
+    "primary": "47d975d947c3be7156cb676329629795872648b2e5d304c25aa5a9dd7b0700af"
+  }
+}

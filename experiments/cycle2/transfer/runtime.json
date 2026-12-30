@@ -1,0 +1,17 @@
+{
+  "model": "Qwen3.6-27B-Q4_K_M.gguf",
+  "gguf_sha256": "65b753ea835627f7b511143c6ceb976525c7f21f5df8c664bc0a9c23d1c49921",
+  "llama_cpp": "b10809 (5266f24da)",
+  "platform": "Apple M5 Pro, Metal",
+  "ctx_size": 49152,
+  "slots": 3,
+  "prefill_tokens_reported": 1005182,
+  "requests_server": 370,
+  "finished_without_truncation": 370,
+  "finished_with_truncation": 0,
+  "seconds_listwise_only": 3594.8,
+  "before_evaluation_sha256": {
+    "shortlist.npz": "9fa6c57778fcc5af8a2baa7f9e1a088ad6ffc54bc4afe402b95aa82aaa6503d5",
+    "predictions.npz": "f9cb6d75548b6b8ec077cc1626e12cc67b302714889b09b97db93eb12cedc6f6"
+  }
+}

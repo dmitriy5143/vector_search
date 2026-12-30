@@ -4,3 +4,6 @@
 *.safetensors binary
 *.gz binary
 output/ODS_RAG_GPU.ipynb binary
+
+# Preserve the CRLF bytes of the upstream qrels used for SHA-256 verification.
+experiments/cycle2/transfer/test.tsv -text whitespace=cr-at-eol

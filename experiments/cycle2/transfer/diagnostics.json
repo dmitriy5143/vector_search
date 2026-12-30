@@ -1,0 +1,74 @@
+{
+  "wide_first": {
+    "outside_pool": {
+      "n": 35,
+      "changes": 20,
+      "repairs": 0,
+      "losses": 0
+    },
+    "below_five": {
+      "n": 29,
+      "changes": 12,
+      "repairs": 0,
+      "losses": 0
+    },
+    "not_routed": {
+      "n": 2,
+      "changes": 0,
+      "repairs": 0,
+      "losses": 0
+    },
+    "reachable": {
+      "n": 44,
+      "changes": 36,
+      "repairs": 30,
+      "losses": 0
+    },
+    "correct": {
+      "n": 190,
+      "changes": 8,
+      "repairs": 0,
+      "losses": 7
+    }
+  },
+  "changed_first_same_hit": 39,
+  "ndcg10_upper_bound": {
+    "wide": 0.7359746350848746,
+    "routed5": 0.7970766426469266,
+    "all5": 0.8006504231200675,
+    "all10": 0.8449119904592421,
+    "evaluated": 0.879534833150024
+  },
+  "shown_position": {
+    "forward": {
+      "first_max": [
+        102,
+        47,
+        19,
+        9,
+        8
+      ],
+      "ties": 0
+    },
+    "reverse": {
+      "first_max": [
+        10,
+        10,
+        27,
+        44,
+        94
+      ],
+      "ties": 0
+    }
+  },
+  "descriptive_ci95": {
+    "primary": [
+      0.7161929434416586,
+      0.8138433252843151
+    ],
+    "forward_minus_primary": [
+      -0.005146969221774392,
+      0.006231261974656626
+    ]
+  }
+}

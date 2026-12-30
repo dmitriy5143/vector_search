@@ -85,3 +85,65 @@ def test_position_and_ideal_ranking_controls():
     final[1, 0] = 6
     with pytest.raises(ValueError):
         diagnostics(stage, saved, refs, {"wide": wide, "primary": final})
+
+
+def test_complete_ranking_and_trec():
+    from .diagnostics import run
+    from .evaluate import evaluate
+
+    report = evaluate()
+    errors = run()
+    primary, wide = (report["methods"][k] for k in ("primary", "wide"))
+    assert report["calls"] == 370 and report["routed"] == 185
+    assert report["groups"] == 247 and report["multi_positive"] == 23
+    assert report["positive_qrels"] == 339
+    assert report["primary_minus_wide"]["passed"]
+    assert primary["recall10"] == wide["recall10"]
+    assert primary["ndcg10"] == pytest.approx(0.7648109623439329, abs=1e-12)
+    assert primary["first_correct"] == 213 and wide["first_correct"] == 190
+    assert errors["wide_first"]["reachable"]["n"] == 44
+    assert errors["wide_first"]["reachable"]["repairs"] == 30
+    assert errors["wide_first"]["correct"]["losses"] == 7
+    assert (
+        errors["descriptive_ci95"]["primary"][0]
+        < primary["ndcg10"]
+        < errors["descriptive_ci95"]["primary"][1]
+    )
+
+
+def test_frozen_inputs_and_snapshot_maxima():
+    import hashlib
+    import json
+
+    from scripts.qwen_weights import MODELS
+
+    from .boards import SNAPSHOTS
+    from .infer import HERE, PRED, STAGE
+
+    metadata = json.loads((HERE / "runtime.json").read_text())
+    assert metadata["gguf_sha256"] == MODELS["qwen3.6-27b"][-1]
+    for artifact in (STAGE, PRED):
+        assert (
+            hashlib.sha256(artifact.read_bytes()).hexdigest()
+            == metadata["before_evaluation_sha256"][artifact.name]
+        )
+    with np.load(PRED) as p, np.load(STAGE) as a:
+        assert (
+            len(p["tokens"])
+            == metadata["requests_server"]
+            == metadata["finished_without_truncation"]
+        )
+        assert metadata["finished_with_truncation"] == 0 and p["observed"].all()
+        assert p["tokens"].sum() == metadata["prefill_tokens_reported"]
+        assert p["tokens"].max() < metadata["ctx_size"] // metadata["slots"]
+        assert not set(a["dids"]) & set(a["qids"])
+    snapshots = json.loads((HERE / "boards.json").read_text())
+    for name, n, best in (
+        ("kaengreg/rusBEIR", 24, 0.73965),
+        ("sergeyzh/rusBEIR-lite", 49, 0.75683),
+    ):
+        table = snapshots[name]
+        assert SNAPSHOTS[name][0] in table["source"]
+        assert table["task"]["split"] == "test"
+        assert len(table["rows"]) == n
+        assert max(row["ndcg10"] for row in table["rows"]) == table["rows"][0]["ndcg10"] == best
