@@ -96,7 +96,7 @@ def run(commands):
             print(result.stdout)
             raise RuntimeError(f"Check failed for {step}")
         for line in result.stdout.splitlines():
-            if "near ties" in line or "archived accuracy" in line:
+            if "near ties" in line or "archived accuracy" in line or "local accuracy" in line:
                 print(line)
         print("OK", step, flush=True)
 

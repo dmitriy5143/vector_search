@@ -29,6 +29,26 @@ def verify_choices(scores, expected, actual):
     return int(np.count_nonzero(expected != actual)), float(gap.max())
 
 
+def check_logits(name, current, frozen):
+    """Bound the *entire* vector and require both classes to be near-optimal on both CPUs."""
+    reference = torch.from_numpy(frozen)
+    torch.testing.assert_close(current, reference, atol=TIE_ATOL, rtol=TIE_ATOL)
+    actual = current.argmax(-1).numpy()
+    expected = reference.argmax(-1).numpy()
+    count, gap1 = verify_choices(current, expected, actual)
+    _, gap2 = verify_choices(reference, actual, expected)
+    if count:
+        print(f"{name}: {count} near ties, maximum two-sided gap {max(gap1, gap2):.10g}")
+    return expected
+
+
+def attention_scores(length):
+    d = run.evaluation_batch(length, "overwrite")
+    state = run.write(d.pairs, "attention", None, run.initial(d.pairs, "attention"))
+    scores = run.read(state, d.queries, "attention", length)
+    return d, scores.unsqueeze(0)
+
+
 def archived_attention(row, pred, labels, age, changed, bins):
     """Reconstruct only the changed baseline row from the original decisions."""
     hit = pred == labels
@@ -52,25 +72,25 @@ def archived_attention(row, pred, labels, age, changed, bins):
 def quality():
     metrics, raw = run.accuracy(run.ROOT)
     rows = {f"{r['mode']}_{r['length']}": r for r in metrics["rows"]}
-    with np.load(run.ROOT / "predictions.npz", allow_pickle=False) as archive:
-        if set(archive) != set(raw):
+    with (
+        np.load(run.ROOT / "predictions.npz", allow_pickle=False) as archive,
+        np.load(run.ROOT / "attention_logits.npz", allow_pickle=False) as recorded,
+    ):
+        if set(archive) != set(raw) or set(recorded) != {
+            f"overwrite_{n}_attention" for n in run.LENGTHS
+        }:
             raise ValueError("Incomplete archive")
         for key, pred in raw.items():
             ref = archive[key]
-            if (
-                key.startswith("overwrite_")
-                and key.endswith("_attention")
-                and not np.array_equal(ref, pred)
-            ):
-                prefix = key.removesuffix("_attention")
-                row = rows[prefix]
-                d = run.evaluation_batch(row["length"], row["mode"])
-                state = run.write(d.pairs, "attention", None, run.initial(d.pairs, "attention"))
-                scores = run.read(state, d.queries, "attention", row["length"])
-                n, gap = verify_choices(scores.unsqueeze(0), ref, pred)
-                print(
-                    f"{key}: {n} near ties, max gap {gap:.9g}, local accuracy {row['attention']['accuracy']:.8f}"
-                )
+            if key not in recorded:
+                np.testing.assert_array_equal(pred, ref, err_msg=key)
+                continue
+            row = rows[key.removesuffix("_attention")]
+            d, scores = attention_scores(row["length"])
+            np.testing.assert_array_equal(scores.argmax(-1).numpy(), pred)
+            np.testing.assert_array_equal(check_logits(key, scores, recorded[key]), ref)
+            if not np.array_equal(ref, pred):
+                print(f"{key}: local accuracy {row['attention']['accuracy']:.8f}")
                 archived_attention(
                     row,
                     ref,
@@ -80,8 +100,6 @@ def quality():
                     metrics["age_bins_half_open"],
                 )
                 print(f"{key}: archived accuracy {row['attention']['accuracy']:.8f}")
-            else:
-                np.testing.assert_array_equal(pred, ref, err_msg=key)
     if metrics != json.loads((run.ROOT / "quality.json").read_text()):
         raise ValueError("Archived quality mismatch")
 

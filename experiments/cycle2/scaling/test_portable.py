@@ -55,3 +55,17 @@ def test_choice_interval_distinguishes_irrelevant_ties():
         "argmax": 2,
         "maximum": 3,
     }
+
+
+def test_cpu_logits_need_two_sided_agreement():
+    a = torch.tensor([[[0.50000006, 0.5, 0.0]]])
+    b = a[:, :, [1, 0, 2]]
+    np.testing.assert_array_equal(portable.check_logits("tie", a, b.numpy()), [[1]])
+    with pytest.raises(AssertionError):
+        portable.check_logits("wrong_tail", a, (b + torch.tensor([0.0, 0.0, 0.1])).numpy())
+    with pytest.raises(ValueError):
+        portable.check_logits(
+            "one_sided",
+            torch.tensor([[[1.0, 1.0, 0.0]]]),
+            np.array([[[1.0, 1.000003, 0.0]]], dtype=np.float32),
+        )
