@@ -46,5 +46,9 @@ jobs:
         run: python -m scripts.verify_release --full
       - name: Run unit tests and embedded Qdrant tests
         run: python -m pytest -q -rs
+      - name: Verify the follow-up retrieval and memory experiments offline
+        run: |
+          python -m experiments.cycle2.verify --full
+          python -m pytest -q -rs experiments/cycle2
       - name: Check for unintended changes to tracked files
         run: git diff --exit-code
