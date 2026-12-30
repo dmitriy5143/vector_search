@@ -1,0 +1,5592 @@
+{
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "triton": "3.8.0",
+  "cuda": "13.0",
+  "models": {
+    "intfloat/multilingual-e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "Qwen/Qwen3-0.6B": "c1899de289a04d12100db370d81485cdf75e47ca"
+  },
+  "gdn_checkpoint": "fa1c511ed6e6f5625cd726d39ce2e239c8d95c17ae395746d61f43f074df53b1",
+  "revision": "10e84c49c62a703744e15477894e10e5ecda8035",
+  "index_shape": [
+    240,
+    384
+  ],
+  "warmup": 2,
+  "qwen_tokens": 12,
+  "seed": 20261230,
+  "e5_qwen_dtype": "float16",
+  "gdn_dtype": "float32",
+  "rows": [
+    {
+      "qid": "5733d4c8d058e614000b6354",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 14.902801,
+        "features": 45.65663,
+        "reader": 13.531068,
+        "rank": 2.779868,
+        "qwen": 729.875334,
+        "total": 806.745701
+      },
+      "match": {
+        "top5": [
+          "French_and_Indian_War/0",
+          "French_and_Indian_War/4",
+          "Genghis_Khan/3",
+          "Huguenot/0",
+          "Genghis_Khan/2"
+        ],
+        "doc": "French_and_Indian_War/4",
+        "span": [
+          525,
+          550
+        ],
+        "prompt_sha256": "a9a980c05584eb619b6288947e6ef4aaaac32cd9d62370a1e0c1b288b881c928",
+        "tokens": 254,
+        "output_sha256": "0ecf5cbcbcfa886baaaf3957cbcfb8127238a2227b24f419f18c38863c76fb89",
+        "answer_sha256": "51f375a1b47550fc794f6e4c4bcceeffb6606e6b13f9ebc8af4340203ee85ffe",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 12.415888,
+        "features": 46.240994,
+        "reader": 3.773695,
+        "rank": 0.895031,
+        "qwen": 654.194467,
+        "total": 717.520075
+      },
+      "max_abs_logit_error": 6.67572021484375e-06
+    },
+    {
+      "qid": "56e0fc3f7aa994140058e878",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 12.115221,
+        "features": 46.174125,
+        "reader": 1.546572,
+        "rank": 2.806765,
+        "qwen": 634.509447,
+        "total": 697.15213
+      },
+      "match": {
+        "top5": [
+          "Nikola_Tesla/2",
+          "Sky_(United_Kingdom)/1",
+          "Apollo_program/2",
+          "Normans/4",
+          "Apollo_program/3"
+        ],
+        "doc": "Nikola_Tesla/2",
+        "span": [
+          507,
+          616
+        ],
+        "prompt_sha256": "9bd7a59755d24ec9422103f05f7ba0a6febbcceb65e607f569a1c8488bc7396e",
+        "tokens": 327,
+        "output_sha256": "b1560fcbf54064c6eb34cdc0aa658f6f942b94dddb156337b5db770b24a0fb3f",
+        "answer_sha256": "e0ff970dc2c8ab8f4392783dd71b08c9bad5d2107e141121229159c925e31a0e",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 14.663946,
+        "features": 45.296046,
+        "reader": 13.541136,
+        "rank": 2.824797,
+        "qwen": 564.55105,
+        "total": 640.876975
+      },
+      "max_abs_logit_error": 9.5367431640625e-06
+    },
+    {
+      "qid": "5733a32bd058e614000b5f33",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 9.863076,
+        "features": 27.425779,
+        "reader": 6.429436,
+        "rank": 0.801745,
+        "qwen": 494.009353,
+        "total": 538.529389
+      },
+      "match": {
+        "top5": [
+          "Warsaw/1",
+          "Intergovernmental_Panel_on_Climate_Change/3",
+          "Victoria_(Australia)/4",
+          "Jacksonville,_Florida/4",
+          "American_Broadcasting_Company/0"
+        ],
+        "doc": "Warsaw/1",
+        "span": [
+          172,
+          183
+        ],
+        "prompt_sha256": "f756c07196f3b0e8889d157319786aa61d794d2f9870a2e9245cedde1cb3af56",
+        "tokens": 245,
+        "output_sha256": "6b7752c4a6c766b9105e6048389bb1e150b8aa87179d5e9280909322c4676bb8",
+        "answer_sha256": "5e33042e86e2cf0ae5dc4c9787f4baa56c0ae8080eabc0f2cd88da3128b504e0",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.504067,
+        "features": 25.894256,
+        "reader": 1.472937,
+        "rank": 0.69648,
+        "qwen": 532.394674,
+        "total": 569.962414
+      },
+      "max_abs_logit_error": 1.52587890625e-05
+    },
+    {
+      "qid": "5726a8d4dd62a815002e8c36",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.341402,
+        "features": 26.772747,
+        "reader": 1.387067,
+        "rank": 0.654463,
+        "qwen": 493.808672,
+        "total": 532.964351
+      },
+      "match": {
+        "top5": [
+          "Genghis_Khan/0",
+          "Genghis_Khan/1",
+          "French_and_Indian_War/3",
+          "Packet_switching/3",
+          "Yuan_dynasty/1"
+        ],
+        "doc": "Genghis_Khan/1",
+        "span": [
+          533,
+          706
+        ],
+        "prompt_sha256": "5aa01dac9aa41af6bea82c21d2b0564edf72c30934172cfb4a2fe7a1824a3fd3",
+        "tokens": 402,
+        "output_sha256": "02b96f1bdb006d8c386eae9172ac0e8917c89ca3010b4319e4ac2882314f674b",
+        "answer_sha256": "24b42225f6db1044c77a45fbdab2a3bbc275736117b5caf5eb7a58e0a900a349",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.646555,
+        "features": 25.351686,
+        "reader": 6.615993,
+        "rank": 0.704509,
+        "qwen": 500.973066,
+        "total": 543.291809
+      },
+      "max_abs_logit_error": 6.67572021484375e-06
+    },
+    {
+      "qid": "57273a465951b619008f8700",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.645339,
+        "features": 23.588394,
+        "reader": 6.420421,
+        "rank": 0.661076,
+        "qwen": 488.760444,
+        "total": 530.075674
+      },
+      "match": {
+        "top5": [
+          "Construction/0",
+          "Construction/3",
+          "Construction/2",
+          "Construction/4",
+          "Warsaw/3"
+        ],
+        "doc": "Construction/0",
+        "span": [
+          112,
+          128
+        ],
+        "prompt_sha256": "185421058fca24321472d4ef68f7b6f396deff7f194a3ba9e09a7d71a4b414fb",
+        "tokens": 174,
+        "output_sha256": "3e56a8e48a8e502b6d0e8fbcfdde9ba84b0d9932a200502f1128e72bd4ac0bf0",
+        "answer_sha256": "a4839359a3640fe3534805defde53183bdf17d3247834b93cc808f5d3de4c810",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.541281,
+        "features": 24.792918,
+        "reader": 1.276938,
+        "rank": 0.760734,
+        "qwen": 487.697323,
+        "total": 524.069194
+      },
+      "max_abs_logit_error": 4.76837158203125e-06
+    },
+    {
+      "qid": "5733a32bd058e614000b5f34",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.33876,
+        "features": 22.876457,
+        "reader": 1.340348,
+        "rank": 0.664823,
+        "qwen": 510.25497,
+        "total": 544.475358
+      },
+      "match": {
+        "top5": [
+          "Warsaw/1",
+          "Super_Bowl_50/2",
+          "Nikola_Tesla/3",
+          "Warsaw/4",
+          "Super_Bowl_50/4"
+        ],
+        "doc": "Super_Bowl_50/2",
+        "span": [
+          209,
+          219
+        ],
+        "prompt_sha256": "e4d9a94cf3bd2c04341c5be466838a215a8b920353b83cb5d0ff95d7bc335789",
+        "tokens": 216,
+        "output_sha256": "3571929b27085e16e22f330b4fab2fcc06db76ff61155980be1bca0f5463f7cc",
+        "answer_sha256": "486a9dae7b1856bec761c61be48d6db460fb3b07bffdb2f28b7ca5a027a4a795",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.788449,
+        "features": 23.621992,
+        "reader": 6.703771,
+        "rank": 0.76026,
+        "qwen": 500.393108,
+        "total": 541.26758
+      },
+      "max_abs_logit_error": 1.33514404296875e-05
+    },
+    {
+      "qid": "5728202c4b864d19001644ee",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 11.602992,
+        "features": 30.922208,
+        "reader": 6.749553,
+        "rank": 0.674724,
+        "qwen": 496.192041,
+        "total": 546.141518
+      },
+      "match": {
+        "top5": [
+          "Civil_disobedience/1",
+          "Civil_disobedience/0",
+          "Civil_disobedience/4",
+          "Civil_disobedience/2",
+          "Harvard_University/4"
+        ],
+        "doc": "Civil_disobedience/1",
+        "span": [
+          916,
+          1021
+        ],
+        "prompt_sha256": "1d04979f03ba17333c4f7fffd3c1eef747cc36132912133a8b7e426ce1399c9c",
+        "tokens": 302,
+        "output_sha256": "8916e6ba238a2f2141788a769a7bc3dec4e72a7314335ed7756001e54c466444",
+        "answer_sha256": "9bc21a58dc230f9b2ebdb9813a111510de3a68d3ed6def75d5ffc422de81e929",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.300403,
+        "features": 26.313225,
+        "reader": 1.332283,
+        "rank": 0.655881,
+        "qwen": 501.749145,
+        "total": 539.350937
+      },
+      "max_abs_logit_error": 1.1444091796875e-05
+    },
+    {
+      "qid": "56d9cb47dc89441400fdb834",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.990985,
+        "features": 27.321849,
+        "reader": 1.444857,
+        "rank": 0.707221,
+        "qwen": 516.609381,
+        "total": 557.074293
+      },
+      "match": {
+        "top5": [
+          "Super_Bowl_50/4",
+          "Super_Bowl_50/0",
+          "Super_Bowl_50/2",
+          "Force/1",
+          "French_and_Indian_War/3"
+        ],
+        "doc": "Super_Bowl_50/4",
+        "span": [
+          197,
+          203
+        ],
+        "prompt_sha256": "ee6fd63b00499797ffe5fe7e9009cbc35d63338f85c7477adc601af9a05b9fa1",
+        "tokens": 251,
+        "output_sha256": "1c72b0c4af4553988b97a6c3ba3f3934ee50efbcc81c95448dcb300847c660e3",
+        "answer_sha256": "172f5ea21636b2b9f7e3f420b24cd2be5b074deaef57fec29ec276f8562aa2b7",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.413098,
+        "features": 29.64289,
+        "reader": 6.625384,
+        "rank": 0.695641,
+        "qwen": 499.517622,
+        "total": 545.894635
+      },
+      "max_abs_logit_error": 1.0013580322265625e-05
+    },
+    {
+      "qid": "5728202c4b864d19001644ec",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 11.409442,
+        "features": 25.525739,
+        "reader": 6.63114,
+        "rank": 0.76824,
+        "qwen": 517.832862,
+        "total": 562.167423
+      },
+      "match": {
+        "top5": [
+          "Civil_disobedience/1",
+          "Imperialism/2",
+          "Civil_disobedience/2",
+          "Islamism/1",
+          "Intergovernmental_Panel_on_Climate_Change/4"
+        ],
+        "doc": "Civil_disobedience/1",
+        "span": [
+          455,
+          493
+        ],
+        "prompt_sha256": "1fcaa59896baf8b7ba8aa0a3b64dac5d5139374bd0fb1553244656b7bf92a1c8",
+        "tokens": 250,
+        "output_sha256": "2fb265d3347d52f8f7542c1e23e6087d27590b894cce475dbec54d7440f9ec56",
+        "answer_sha256": "1abf1a1369d1882a8061e58884fbddceb3a69f47df2f8a172831278b6084b6f4",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.271336,
+        "features": 24.69151,
+        "reader": 1.369582,
+        "rank": 0.652168,
+        "qwen": 510.244212,
+        "total": 546.228808
+      },
+      "max_abs_logit_error": 7.62939453125e-06
+    },
+    {
+      "qid": "572ff932a23a5019007fcbd8",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 12.580785,
+        "features": 41.884997,
+        "reader": 1.462109,
+        "rank": 0.777268,
+        "qwen": 504.659232,
+        "total": 561.364391
+      },
+      "match": {
+        "top5": [
+          "Islamism/0",
+          "Islamism/1",
+          "Imperialism/1",
+          "Islamism/4",
+          "Imperialism/2"
+        ],
+        "doc": "Islamism/0",
+        "span": [
+          597,
+          640
+        ],
+        "prompt_sha256": "5d8a09d0b5712a43ee0b2d872b773b498b41f9561c2db4f012d65ba488a05e8a",
+        "tokens": 224,
+        "output_sha256": "8c7737c402c0dc82008e8f9279ba759fcab4c71883b61c91dbfa1c9ac336a123",
+        "answer_sha256": "d01951cd3da25275faf07ec4a04e58511f7ad20e2944b3ba76a78f8e5071ee04",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 8.971963,
+        "features": 24.830159,
+        "reader": 6.498111,
+        "rank": 0.732909,
+        "qwen": 562.035745,
+        "total": 603.068887
+      },
+      "max_abs_logit_error": 7.152557373046875e-06
+    },
+    {
+      "qid": "571cb27fdd7acb1400e4c134",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.278609,
+        "features": 26.291636,
+        "reader": 6.775506,
+        "rank": 0.779651,
+        "qwen": 487.063238,
+        "total": 531.18864
+      },
+      "match": {
+        "top5": [
+          "Oxygen/2",
+          "Oxygen/4",
+          "Oxygen/0",
+          "Oxygen/1",
+          "Oxygen/3"
+        ],
+        "doc": "Oxygen/0",
+        "span": [
+          255,
+          266
+        ],
+        "prompt_sha256": "65546b2ed34fe6f00749dd1a3f6c2025fcf31da648a7160bb0c161522d504728",
+        "tokens": 271,
+        "output_sha256": "31aab6e4ac0ce3571b8864e9d6edc4a3bccdfa1e5f79d414a8ffc00f7c058fac",
+        "answer_sha256": "124aa87962e15b49b0a05c8d66293085ba0114b7f14d9617ef1fc3a1b58c5506",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.027697,
+        "features": 24.655855,
+        "reader": 1.428604,
+        "rank": 0.716178,
+        "qwen": 581.968965,
+        "total": 617.797299
+      },
+      "max_abs_logit_error": 9.059906005859375e-06
+    },
+    {
+      "qid": "57290ee2af94a219006aa000",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 16.518704,
+        "features": 44.071278,
+        "reader": 1.860604,
+        "rank": 0.731881,
+        "qwen": 629.713321,
+        "total": 692.895788
+      },
+      "match": {
+        "top5": [
+          "Kenya/1",
+          "Harvard_University/4",
+          "Genghis_Khan/3",
+          "Yuan_dynasty/2",
+          "Islamism/3"
+        ],
+        "doc": "Kenya/1",
+        "span": [
+          126,
+          156
+        ],
+        "prompt_sha256": "78dbac54e491d4a0fa9547c6669ebea0ae5fdc62bca29b2a73de06e1de4626e7",
+        "tokens": 198,
+        "output_sha256": "8df936c049c48a8e5e8d3c913af9a85f4a09f39a150c0719906a40490abd9751",
+        "answer_sha256": "41597d4f215c273f631ce4f475dfea51b7e25a5e8b426813d2b622fab02d8bdb",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 11.803695,
+        "features": 34.079648,
+        "reader": 7.119553,
+        "rank": 0.7698,
+        "qwen": 660.712979,
+        "total": 714.485675
+      },
+      "max_abs_logit_error": 6.4373016357421875e-06
+    },
+    {
+      "qid": "572a13841d0469140077973f",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 13.699042,
+        "features": 51.925203,
+        "reader": 15.823876,
+        "rank": 1.380032,
+        "qwen": 670.453358,
+        "total": 753.281511
+      },
+      "match": {
+        "top5": [
+          "Economic_inequality/2",
+          "Economic_inequality/1",
+          "Economic_inequality/3",
+          "Economic_inequality/0",
+          "Imperialism/3"
+        ],
+        "doc": "Economic_inequality/2",
+        "span": [
+          655,
+          669
+        ],
+        "prompt_sha256": "2ac9ddf49a5befabc22a4f7e0b8df95be4aadf9b4916c386bb5db1a6248e550d",
+        "tokens": 193,
+        "output_sha256": "21e147d54e789e82b4f4992579011b381df4de08b7d57ebfa2d66b3801ffed2a",
+        "answer_sha256": "b3d8b91d1e7beff6090a9c1b5464751d2a9b689a1bf9f0ad8ee848a1b20e07ad",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 11.935882,
+        "features": 51.150589,
+        "reader": 1.531977,
+        "rank": 2.792983,
+        "qwen": 784.359481,
+        "total": 851.770912
+      },
+      "max_abs_logit_error": 5.7220458984375e-06
+    },
+    {
+      "qid": "572669a9dd62a815002e8419",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 16.972686,
+        "features": 64.210419,
+        "reader": 3.693314,
+        "rank": 0.801088,
+        "qwen": 622.910419,
+        "total": 708.587926
+      },
+      "match": {
+        "top5": [
+          "Geology/1",
+          "Ctenophora/3",
+          "Doctor_Who/1",
+          "Prime_number/1",
+          "Scottish_Parliament/4"
+        ],
+        "doc": "Geology/1",
+        "span": [
+          106,
+          115
+        ],
+        "prompt_sha256": "033793d572ae671934340dd00763acdc18b03380f33357ac1db8f1ed5de4d30a",
+        "tokens": 197,
+        "output_sha256": "6b0759d29f2455e19094c64a5abe67997e6655a6bc600c93068b84cbf18864f2",
+        "answer_sha256": "b3ec7f3c205902b718fb9afdc451724fb2b20a8d37adcb5993fa0cf22598b649",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 11.740583,
+        "features": 52.642728,
+        "reader": 16.372121,
+        "rank": 1.770856,
+        "qwen": 681.804054,
+        "total": 764.330342
+      },
+      "max_abs_logit_error": 5.9604644775390625e-06
+    },
+    {
+      "qid": "56e77cee00c9c71400d771ab",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 12.790149,
+        "features": 46.997496,
+        "reader": 16.408242,
+        "rank": 0.814404,
+        "qwen": 555.223687,
+        "total": 632.233978
+      },
+      "match": {
+        "top5": [
+          "Teacher/3",
+          "Private_school/2",
+          "United_Methodist_Church/4",
+          "Kenya/0",
+          "Imperialism/2"
+        ],
+        "doc": "Teacher/3",
+        "span": [
+          0,
+          10
+        ],
+        "prompt_sha256": "32dd3f81b8811327e3e33891d6b04b04f75e57b35486e7a623e89e2042772e9c",
+        "tokens": 158,
+        "output_sha256": "76db2c16727f91b5c99754622ec48aa26d49c828d90e058a262187ff09f9e234",
+        "answer_sha256": "be9de5dba03cba71344120b521f3ea2fddea59458611e94f8c43d745d701718e",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.533915,
+        "features": 25.648303,
+        "reader": 1.445328,
+        "rank": 0.732274,
+        "qwen": 524.764728,
+        "total": 562.124548
+      },
+      "max_abs_logit_error": 7.152557373046875e-06
+    },
+    {
+      "qid": "57373d0cc3c5551400e51e88",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 11.787844,
+        "features": 28.044131,
+        "reader": 1.406894,
+        "rank": 0.659966,
+        "qwen": 506.020818,
+        "total": 547.919653
+      },
+      "match": {
+        "top5": [
+          "Force/0",
+          "Imperialism/1",
+          "Geology/3",
+          "Geology/4",
+          "Imperialism/3"
+        ],
+        "doc": "Force/0",
+        "span": [
+          337,
+          364
+        ],
+        "prompt_sha256": "13a54f064cccd9ec842f4ada164d3def95a149f549e5410de8bd6759223bf17a",
+        "tokens": 243,
+        "output_sha256": "4ef388a75590ee8e366141e55d4558ebe695f2291d17a860d182c221cd92d910",
+        "answer_sha256": "be4e64f7341a287295c49e7ed397d65e57422c88ec586c67e7b5fcfa2c07ea94",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.465291,
+        "features": 28.902679,
+        "reader": 8.943729,
+        "rank": 0.882554,
+        "qwen": 551.012987,
+        "total": 599.20724
+      },
+      "max_abs_logit_error": 6.198883056640625e-06
+    },
+    {
+      "qid": "57096b66200fba1400367fa7",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 11.493487,
+        "features": 28.07238,
+        "reader": 6.57668,
+        "rank": 0.766286,
+        "qwen": 511.492011,
+        "total": 558.400844
+      },
+      "match": {
+        "top5": [
+          "Sky_(United_Kingdom)/2",
+          "Sky_(United_Kingdom)/4",
+          "Sky_(United_Kingdom)/1",
+          "Sky_(United_Kingdom)/3",
+          "American_Broadcasting_Company/2"
+        ],
+        "doc": "Sky_(United_Kingdom)/2",
+        "span": [
+          0,
+          19
+        ],
+        "prompt_sha256": "bfd77d5c724acc98551702e442032100fe1d0fa4db7f550bc7d890f1c8a1ba64",
+        "tokens": 168,
+        "output_sha256": "7b9ce7a3ece11b42c3c284fe82042757548e8d621dfc6649e95e22066edf4166",
+        "answer_sha256": "f1d4b2aebdadde2fed0ea55a3d38af6ce3466eeeb463507e41130afc12ed81b1",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.981074,
+        "features": 26.752571,
+        "reader": 1.482137,
+        "rank": 0.718063,
+        "qwen": 495.314044,
+        "total": 534.247889
+      },
+      "max_abs_logit_error": 4.76837158203125e-06
+    },
+    {
+      "qid": "572a13841d0469140077973e",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.670793,
+        "features": 26.166539,
+        "reader": 1.412855,
+        "rank": 0.67087,
+        "qwen": 511.26524,
+        "total": 549.186297
+      },
+      "match": {
+        "top5": [
+          "Economic_inequality/2",
+          "Harvard_University/4",
+          "University_of_Chicago/3",
+          "Packet_switching/3",
+          "Intergovernmental_Panel_on_Climate_Change/0"
+        ],
+        "doc": "Economic_inequality/2",
+        "span": [
+          294,
+          471
+        ],
+        "prompt_sha256": "2e50f30fb0cf6059f3a38479b06c8470be1a55d6f0f7a17e9f5c7c811305d4ef",
+        "tokens": 354,
+        "output_sha256": "8bf870c466cce62939f38efbeee8fad8afd17807e654356ed65e509e25cbe3c0",
+        "answer_sha256": "183f09cfe8556c03502bf6ba4808164e40629b121bfe31f31cdd2391afe73d3e",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.012095,
+        "features": 27.28345,
+        "reader": 6.571722,
+        "rank": 0.761099,
+        "qwen": 555.342914,
+        "total": 598.97128
+      },
+      "max_abs_logit_error": 6.198883056640625e-06
+    },
+    {
+      "qid": "571c8539dd7acb1400e4c0e5",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 9.326732,
+        "features": 26.193041,
+        "reader": 6.274074,
+        "rank": 0.720631,
+        "qwen": 503.265194,
+        "total": 545.779672
+      },
+      "match": {
+        "top5": [
+          "Oxygen/0",
+          "Oxygen/1",
+          "Black_Death/0",
+          "Apollo_program/0",
+          "Black_Death/2"
+        ],
+        "doc": "Oxygen/0",
+        "span": [
+          255,
+          266
+        ],
+        "prompt_sha256": "1e4f2495c2d2145e6536d970dafe427805089099e6501dea2c2d5ed3b829529d",
+        "tokens": 265,
+        "output_sha256": "8883746f971c370cb1379ac32e6fd7b0ccb4ac7288fb4b976997a282058b0d87",
+        "answer_sha256": "362db4e7278ec79e584c9cd336acdbb29b14b4f9bc4479484398cb56dfa97a11",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.51529,
+        "features": 26.220193,
+        "reader": 1.491824,
+        "rank": 0.753027,
+        "qwen": 527.404672,
+        "total": 565.385006
+      },
+      "max_abs_logit_error": 4.291534423828125e-06
+    },
+    {
+      "qid": "5726385e271a42140099d799",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.943611,
+        "features": 25.106603,
+        "reader": 1.407714,
+        "rank": 0.721329,
+        "qwen": 500.282669,
+        "total": 537.461926
+      },
+      "match": {
+        "top5": [
+          "Packet_switching/0",
+          "Chloroplast/1",
+          "Computational_complexity_theory/1",
+          "Packet_switching/3",
+          "American_Broadcasting_Company/1"
+        ],
+        "doc": "Packet_switching/0",
+        "span": [
+          634,
+          696
+        ],
+        "prompt_sha256": "de3c1bae258807e37cf82bb263480256fbe986a967da66a3532a6b8b941e6e2d",
+        "tokens": 234,
+        "output_sha256": "c74fd892e071ab91e01b96e2fbbd2008c4df2644044856ab663bfb961eda3267",
+        "answer_sha256": "75e6b7b1a5a331a63899e24c6b7f96446bab8d5f884405ee04e653a60c82802d",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.043732,
+        "features": 26.257612,
+        "reader": 6.891333,
+        "rank": 0.744279,
+        "qwen": 519.423938,
+        "total": 562.360894
+      },
+      "max_abs_logit_error": 6.67572021484375e-06
+    },
+    {
+      "qid": "56beb86b3aeaaa14008c92bd",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 12.464721,
+        "features": 25.89408,
+        "reader": 6.706656,
+        "rank": 0.706869,
+        "qwen": 499.098432,
+        "total": 544.870758
+      },
+      "match": {
+        "top5": [
+          "Super_Bowl_50/2",
+          "Super_Bowl_50/1",
+          "Super_Bowl_50/0",
+          "Super_Bowl_50/4",
+          "Nikola_Tesla/0"
+        ],
+        "doc": "Super_Bowl_50/2",
+        "span": [
+          165,
+          182
+        ],
+        "prompt_sha256": "313abf13d840faa0beeb55393eea8120c279a5b985f818f2366d5037deff13ac",
+        "tokens": 232,
+        "output_sha256": "282c48ba26d961bc7190029e3873448697f5cc1513543003a7caf25cf385067e",
+        "answer_sha256": "8b7a77bacba6776d9245e12c26a48b9e7eb2c61aa1cf6c7a4f6697222f03c8e8",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.022223,
+        "features": 24.351557,
+        "reader": 1.437921,
+        "rank": 0.671433,
+        "qwen": 503.046675,
+        "total": 538.529809
+      },
+      "max_abs_logit_error": 8.106231689453125e-06
+    },
+    {
+      "qid": "56e0d6cf231d4119001ac423",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.227819,
+        "features": 25.083851,
+        "reader": 1.447975,
+        "rank": 0.751081,
+        "qwen": 500.993801,
+        "total": 538.504527
+      },
+      "match": {
+        "top5": [
+          "Nikola_Tesla/1",
+          "Nikola_Tesla/2",
+          "Nikola_Tesla/0",
+          "1973_oil_crisis/4",
+          "Packet_switching/3"
+        ],
+        "doc": "Nikola_Tesla/1",
+        "span": [
+          259,
+          276
+        ],
+        "prompt_sha256": "8bd4fac522992780b14e31f5e3e80ab55998c51386104457df25e1308ce0803d",
+        "tokens": 208,
+        "output_sha256": "3a0d0de06075cb51f4098deaf0badcf926c6692bbe54c816c682cc594e820480",
+        "answer_sha256": "69fab170b7bc1387ee1b404414560bf3eb11ef70fb49d341608b7256eaa1db92",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.199605,
+        "features": 24.299777,
+        "reader": 6.699204,
+        "rank": 0.661962,
+        "qwen": 502.215843,
+        "total": 543.076391
+      },
+      "max_abs_logit_error": 1.239776611328125e-05
+    },
+    {
+      "qid": "572734af708984140094dae4",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.155781,
+        "features": 26.151676,
+        "reader": 6.490661,
+        "rank": 0.718008,
+        "qwen": 512.466146,
+        "total": 555.982272
+      },
+      "match": {
+        "top5": [
+          "American_Broadcasting_Company/0",
+          "American_Broadcasting_Company/3",
+          "American_Broadcasting_Company/2",
+          "American_Broadcasting_Company/1",
+          "American_Broadcasting_Company/4"
+        ],
+        "doc": "American_Broadcasting_Company/0",
+        "span": [
+          400,
+          426
+        ],
+        "prompt_sha256": "ac0520a132f107eeac3a9fc79e26594886a730b448059c9cd94945fa7cb3d661",
+        "tokens": 229,
+        "output_sha256": "cf26191bbb2130c3f8e7a64e14eb8213a1c68afc69fc0a01140a912fff1df8c6",
+        "answer_sha256": "92c3349f0266b2bd7a71dc5a268dc8bc4c165030d201319d149d8431e0343296",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 8.894634,
+        "features": 24.728272,
+        "reader": 1.411556,
+        "rank": 0.734709,
+        "qwen": 494.162061,
+        "total": 529.931232
+      },
+      "max_abs_logit_error": 7.68899917602539e-06
+    },
+    {
+      "qid": "56dfb5777aa994140058e024",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.706621,
+        "features": 21.002672,
+        "reader": 1.407537,
+        "rank": 0.701159,
+        "qwen": 688.012572,
+        "total": 720.830561
+      },
+      "match": {
+        "top5": [
+          "Nikola_Tesla/1",
+          "Nikola_Tesla/0",
+          "Nikola_Tesla/2",
+          "Nikola_Tesla/4",
+          "Nikola_Tesla/3"
+        ],
+        "doc": "Nikola_Tesla/1",
+        "span": [
+          84,
+          120
+        ],
+        "prompt_sha256": "c8ea167f1f8ad7e54fc07b25c3f54163e98b1b7699232d55db6f1069c5735f7b",
+        "tokens": 197,
+        "output_sha256": "76afa9b8bcc20839b1cdbd6ce561b866117e92214cca7008a8624e3a2ce71447",
+        "answer_sha256": "f1f03886bf8b2f2839ff1b58ab639f1209c898a9fb210c8b483099d00b4ec64b",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 11.976824,
+        "features": 28.187636,
+        "reader": 7.117885,
+        "rank": 0.802991,
+        "qwen": 723.910855,
+        "total": 771.996191
+      },
+      "max_abs_logit_error": 9.357929229736328e-06
+    },
+    {
+      "qid": "57264d9edd62a815002e8100",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 12.950977,
+        "features": 38.456618,
+        "reader": 6.867971,
+        "rank": 0.731711,
+        "qwen": 608.058388,
+        "total": 667.065665
+      },
+      "match": {
+        "top5": [
+          "United_Methodist_Church/0",
+          "Packet_switching/3",
+          "Geology/1",
+          "United_Methodist_Church/1",
+          "Yuan_dynasty/2"
+        ],
+        "doc": "Geology/1",
+        "span": [
+          347,
+          362
+        ],
+        "prompt_sha256": "0c9f6dfcbb37be467a42d06fee252a635ba252744da8e535c9aca51bccb88ad0",
+        "tokens": 231,
+        "output_sha256": "251822b6e6dd67b82b444a85f4731253c1296350da70bc3a54b0fe9bd151d3c1",
+        "answer_sha256": "e3f2f529ce1e6650b53df71d3ed3320bb07a6429939610936824cd97de417e21",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 11.024967,
+        "features": 38.768238,
+        "reader": 1.689491,
+        "rank": 0.781503,
+        "qwen": 688.420372,
+        "total": 740.684571
+      },
+      "max_abs_logit_error": 7.62939453125e-06
+    },
+    {
+      "qid": "57114e8d50c2381900b54a5e",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 13.100584,
+        "features": 55.818085,
+        "reader": 4.046954,
+        "rank": 0.808807,
+        "qwen": 711.275431,
+        "total": 785.049861
+      },
+      "match": {
+        "top5": [
+          "Steam_engine/2",
+          "Steam_engine/4",
+          "Intergovernmental_Panel_on_Climate_Change/3",
+          "Oxygen/2",
+          "Steam_engine/0"
+        ],
+        "doc": "Steam_engine/2",
+        "span": [
+          327,
+          341
+        ],
+        "prompt_sha256": "62bf740e7dfaf5066a195758d1e2efc6a553f3db88770c62d8a15a101b685d19",
+        "tokens": 259,
+        "output_sha256": "1cd1be9ad7fa375294b7eeed7652e3072f65f0b21fa94755b4e3e320f4e91c87",
+        "answer_sha256": "98f38ceb579f0fac37d41fa50d82ea52bc1e21476c1d194d93889ba13c4b4dc5",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 12.08159,
+        "features": 38.709506,
+        "reader": 7.197426,
+        "rank": 0.795877,
+        "qwen": 708.193431,
+        "total": 766.97783
+      },
+      "max_abs_logit_error": 6.198883056640625e-06
+    },
+    {
+      "qid": "57309921396df919000961f8",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 14.026159,
+        "features": 52.066029,
+        "reader": 7.584263,
+        "rank": 0.802423,
+        "qwen": 635.729405,
+        "total": 710.208279
+      },
+      "match": {
+        "top5": [
+          "United_Methodist_Church/0",
+          "United_Methodist_Church/4",
+          "United_Methodist_Church/1",
+          "Huguenot/2",
+          "Islamism/1"
+        ],
+        "doc": "United_Methodist_Church/0",
+        "span": [
+          164,
+          205
+        ],
+        "prompt_sha256": "c1f1676c213e5aeed101a9100a47435375a0cffcfd357cc40d756b1141874b72",
+        "tokens": 252,
+        "output_sha256": "ed9a5150af3632cab4482fd07addfaf5073a24931800cda9cce60c6490b2464e",
+        "answer_sha256": "545e73e2eb950b17c05fd1faa75053f6004b9fd8c4983d461e643a3ba6a8aa3c",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 11.997958,
+        "features": 52.614988,
+        "reader": 3.811978,
+        "rank": 0.7315,
+        "qwen": 571.230813,
+        "total": 640.387237
+      },
+      "max_abs_logit_error": 4.76837158203125e-06
+    },
+    {
+      "qid": "5706074552bb8914006897d7",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.379627,
+        "features": 28.515077,
+        "reader": 1.448389,
+        "rank": 0.728882,
+        "qwen": 489.187848,
+        "total": 530.259823
+      },
+      "match": {
+        "top5": [
+          "Southern_California/1",
+          "Southern_California/0",
+          "Newcastle_upon_Tyne/3",
+          "Southern_California/2",
+          "Geology/0"
+        ],
+        "doc": "Southern_California/1",
+        "span": [
+          702,
+          727
+        ],
+        "prompt_sha256": "65aafd4fde57584cf34f236b3bcd9e00c97ff4e7ad84429f1d86b31e090903bc",
+        "tokens": 298,
+        "output_sha256": "3fd8dc11dcbe932ccb8b29c0e00af3942b4d56cd825d9116fac059408eb6eba0",
+        "answer_sha256": "c8614e392758c4b7a71289e1d040c96356a4b009764cdd371ed9a97187018b3a",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.029066,
+        "features": 25.974396,
+        "reader": 6.379286,
+        "rank": 0.642688,
+        "qwen": 500.680864,
+        "total": 542.7063
+      },
+      "max_abs_logit_error": 8.58306884765625e-06
+    },
+    {
+      "qid": "56e77cee00c9c71400d771aa",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.083525,
+        "features": 24.928042,
+        "reader": 6.580546,
+        "rank": 0.720104,
+        "qwen": 488.599197,
+        "total": 530.911414
+      },
+      "match": {
+        "top5": [
+          "Teacher/3",
+          "Yuan_dynasty/2",
+          "Economic_inequality/1",
+          "Intergovernmental_Panel_on_Climate_Change/1",
+          "Harvard_University/2"
+        ],
+        "doc": "Teacher/3",
+        "span": [
+          217,
+          237
+        ],
+        "prompt_sha256": "8bb2db23949be180723d67c2ef9ae3cb4dde2c3c921bc08c4d57a40c2f90d7ea",
+        "tokens": 144,
+        "output_sha256": "940e4ec2d11c9b95adaa73107e6ff67b89ee34811f408f72dcbb888ff3c72f8b",
+        "answer_sha256": "684777172ee471b9a7a332d03373d26de1cf0724a7c5b7338f2250bcb36dee3e",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 8.66331,
+        "features": 23.946027,
+        "reader": 1.402812,
+        "rank": 0.70396,
+        "qwen": 507.506128,
+        "total": 542.222237
+      },
+      "max_abs_logit_error": 8.58306884765625e-06
+    },
+    {
+      "qid": "5706074552bb8914006897d6",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 11.260064,
+        "features": 26.654899,
+        "reader": 1.387898,
+        "rank": 0.6636,
+        "qwen": 489.534597,
+        "total": 529.501058
+      },
+      "match": {
+        "top5": [
+          "Southern_California/1",
+          "Southern_California/0",
+          "Jacksonville,_Florida/0",
+          "Newcastle_upon_Tyne/3",
+          "Amazon_rainforest/2"
+        ],
+        "doc": "Southern_California/1",
+        "span": [
+          0,
+          79
+        ],
+        "prompt_sha256": "ef3eaed134300859b0a0b82c57bcf9a64d9f4ad1001903ea6cd139d3c6806772",
+        "tokens": 210,
+        "output_sha256": "6004a6a7977b5cf7543f7545700dd7107cdd5d0b03e0cdbc488aa2247d9bec41",
+        "answer_sha256": "266e83b0877d8a5bac3439ca656f0a0f444f3857aadeed07ca6ffa2ec075e600",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.705094,
+        "features": 26.257733,
+        "reader": 6.72857,
+        "rank": 0.71249,
+        "qwen": 514.161405,
+        "total": 557.565292
+      },
+      "max_abs_logit_error": 8.821487426757812e-06
+    },
+    {
+      "qid": "57263ea0271a42140099d7c6",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.050891,
+        "features": 33.134091,
+        "reader": 8.433054,
+        "rank": 0.783579,
+        "qwen": 494.119679,
+        "total": 546.521294
+      },
+      "match": {
+        "top5": [
+          "Packet_switching/2",
+          "Packet_switching/3",
+          "Packet_switching/4",
+          "American_Broadcasting_Company/1",
+          "Packet_switching/1"
+        ],
+        "doc": "Packet_switching/2",
+        "span": [
+          344,
+          355
+        ],
+        "prompt_sha256": "5df69885ede0d5d2fe3e0b4c19ef6d281e978bd6357d8e673379175cad2aef95",
+        "tokens": 247,
+        "output_sha256": "196f70448e694a97bb6446a8adfb7b19c694f5e0b674eb9fa2b58898cc60b45b",
+        "answer_sha256": "902ae1575a3cc471a55d9394cbcf7cabc908540edf2571fc5b44ce3a9aa2e60f",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 10.000414,
+        "features": 24.916153,
+        "reader": 1.445967,
+        "rank": 0.650087,
+        "qwen": 537.690931,
+        "total": 574.703552
+      },
+      "max_abs_logit_error": 5.245208740234375e-06
+    },
+    {
+      "qid": "5725dc1638643c19005ace02",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.140213,
+        "features": 24.233026,
+        "reader": 1.428214,
+        "rank": 0.709867,
+        "qwen": 488.894455,
+        "total": 525.405775
+      },
+      "match": {
+        "top5": [
+          "Apollo_program/3",
+          "Apollo_program/2",
+          "Oxygen/1",
+          "Ctenophora/3",
+          "Steam_engine/1"
+        ],
+        "doc": "Apollo_program/3",
+        "span": [
+          51,
+          70
+        ],
+        "prompt_sha256": "3e913a2c4904f126f51954f8dfb51cff0af1e86259525fa1b268f4a67c63a2e4",
+        "tokens": 202,
+        "output_sha256": "acabd5f6aa4d8c393c1c6e6c3a5f8c617a31387a423883d38bff255ad4e85900",
+        "answer_sha256": "bcaae11afdaeebb75140a67b8177e13deaa170a2d17ba7619bc3dc02eeb92267",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 8.771993,
+        "features": 30.283915,
+        "reader": 10.111643,
+        "rank": 0.85634,
+        "qwen": 539.91592,
+        "total": 589.939811
+      },
+      "max_abs_logit_error": 1.1920928955078125e-05
+    },
+    {
+      "qid": "5726eb8bf1498d1400e8efe3",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.298768,
+        "features": 25.068368,
+        "reader": 6.274119,
+        "rank": 0.641539,
+        "qwen": 540.407752,
+        "total": 582.690546
+      },
+      "match": {
+        "top5": [
+          "Immune_system/0",
+          "Immune_system/4",
+          "Immune_system/3",
+          "Immune_system/2",
+          "Black_Death/2"
+        ],
+        "doc": "Immune_system/0",
+        "span": [
+          135,
+          171
+        ],
+        "prompt_sha256": "aa3aff28e2e25bd570fd4c40487e60e06709618751793219dbadfb467254c2ca",
+        "tokens": 210,
+        "output_sha256": "8b8c9b701e7041254238af7c3bd378367d04632f045b0325577b2526ff7ed2fa",
+        "answer_sha256": "6c940bc4cd09bb4167003291ace17f2b3ba0df657987f43e03227f4875189d2b",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.101967,
+        "features": 25.429847,
+        "reader": 1.416374,
+        "rank": 0.730364,
+        "qwen": 492.95684,
+        "total": 529.635392
+      },
+      "max_abs_logit_error": 1.33514404296875e-05
+    },
+    {
+      "qid": "57284b904b864d19001648e3",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.829165,
+        "features": 28.0717,
+        "reader": 1.361597,
+        "rank": 0.693032,
+        "qwen": 500.44723,
+        "total": 541.402724
+      },
+      "match": {
+        "top5": [
+          "University_of_Chicago/0",
+          "Geology/0",
+          "Harvard_University/0",
+          "University_of_Chicago/1",
+          "Southern_California/0"
+        ],
+        "doc": "University_of_Chicago/0",
+        "span": [
+          313,
+          341
+        ],
+        "prompt_sha256": "0d6ef3ec13bed6815b98c428d15bb434d88d98ba6afd4d2c95d2605081796e62",
+        "tokens": 264,
+        "output_sha256": "12ca55b40d2caeac4f1abe437649dea12e05aa032bbb725d2ba5b55abbe575d2",
+        "answer_sha256": "4037da97a607275f5970ab75cbc898ba956cd14d8ca5bc002e50c53ff6a98c63",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.157733,
+        "features": 26.723462,
+        "reader": 7.062645,
+        "rank": 0.808179,
+        "qwen": 506.647469,
+        "total": 550.399488
+      },
+      "max_abs_logit_error": 1.33514404296875e-05
+    },
+    {
+      "qid": "5726534d708984140094c271",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 9.86093,
+        "features": 26.478227,
+        "reader": 6.380411,
+        "rank": 0.669729,
+        "qwen": 498.160365,
+        "total": 541.549662
+      },
+      "match": {
+        "top5": [
+          "Black_Death/2",
+          "Black_Death/0",
+          "Black_Death/1",
+          "Nikola_Tesla/0",
+          "Oxygen/3"
+        ],
+        "doc": "Black_Death/2",
+        "span": [
+          904,
+          918
+        ],
+        "prompt_sha256": "da55835839e3ba7b583a3ecdd6ed6cb9ce8cfe4ad9e65f61de36199069ad1253",
+        "tokens": 252,
+        "output_sha256": "8f6898aa44ebafb30d0311a4e8b6121db90a485061d41d5ad39901aa7994afe3",
+        "answer_sha256": "74db5a531f8761fda892e256a800da7d54ce06e1335a151cddd9c0c5e9d80c33",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.352604,
+        "features": 24.913189,
+        "reader": 1.388145,
+        "rank": 0.704265,
+        "qwen": 523.632288,
+        "total": 559.990491
+      },
+      "max_abs_logit_error": 6.67572021484375e-06
+    },
+    {
+      "qid": "573380e0d058e614000b5bea",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 11.854626,
+        "features": 27.521769,
+        "reader": 1.305081,
+        "rank": 0.700381,
+        "qwen": 492.474862,
+        "total": 533.856719
+      },
+      "match": {
+        "top5": [
+          "Warsaw/3",
+          "Warsaw/1",
+          "Prime_number/4",
+          "Rhine/2",
+          "Warsaw/4"
+        ],
+        "doc": "Warsaw/3",
+        "span": [
+          394,
+          410
+        ],
+        "prompt_sha256": "14dc8864f545c5c5067ea2ee9040b1a1e6834fb1531966b0bee174b6e170b7e8",
+        "tokens": 223,
+        "output_sha256": "1a33f74209f02a30badec74c9d000eebd0749d4b91b77308926bb841726f4489",
+        "answer_sha256": "121b66f0b3f95565a05e210ed351c435a27b9e5e6a91b47d141bc8fe840e0d22",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.443447,
+        "features": 25.483428,
+        "reader": 6.640457,
+        "rank": 0.703405,
+        "qwen": 656.555546,
+        "total": 698.826283
+      },
+      "max_abs_logit_error": 8.58306884765625e-06
+    },
+    {
+      "qid": "5726eb8bf1498d1400e8efe2",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 13.859069,
+        "features": 37.973606,
+        "reader": 7.365524,
+        "rank": 0.742199,
+        "qwen": 670.494423,
+        "total": 730.434821
+      },
+      "match": {
+        "top5": [
+          "Immune_system/0",
+          "Immune_system/4",
+          "Immune_system/2",
+          "Immune_system/1",
+          "Immune_system/3"
+        ],
+        "doc": "Immune_system/0",
+        "span": [
+          54,
+          108
+        ],
+        "prompt_sha256": "22513c90cffa70342ec81db1b67f63de6bbcb0841b75cbb0d58c917a55bcc7b2",
+        "tokens": 206,
+        "output_sha256": "7656cff4d984e18411433ebda86a2ee8ad4bc7164edf59d411f85b6ee70ad7a3",
+        "answer_sha256": "27f2fbaa064d92ca070f0076de2b7e47b9887c3e80067fa9da32d8cc30f5c047",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 11.580415,
+        "features": 34.642214,
+        "reader": 1.602814,
+        "rank": 0.827888,
+        "qwen": 690.162723,
+        "total": 738.816054
+      },
+      "max_abs_logit_error": 7.152557373046875e-06
+    },
+    {
+      "qid": "572a03086aef0514001551a3",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 13.149249,
+        "features": 36.352604,
+        "reader": 1.415727,
+        "rank": 0.802541,
+        "qwen": 634.966899,
+        "total": 686.68702
+      },
+      "match": {
+        "top5": [
+          "Immune_system/1",
+          "Immune_system/2",
+          "Pharmacy/4",
+          "Pharmacy/1",
+          "Pharmacy/3"
+        ],
+        "doc": "Immune_system/1",
+        "span": [
+          420,
+          474
+        ],
+        "prompt_sha256": "04ae1d050d6fc86a53da786dccdb5bdd4ff1ad27fd2620bf2f8cdb879d0f0473",
+        "tokens": 274,
+        "output_sha256": "1ddbbff8148be22c4858ae611dd441b8a7cd04f86f4bc023aaef8c0bb012f2df",
+        "answer_sha256": "db317e252264c15f70130e13d94d2ea1067e22fb6f9fabdd7e1e34f862498cf7",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 14.95379,
+        "features": 54.360809,
+        "reader": 19.6411,
+        "rank": 0.83504,
+        "qwen": 785.60977,
+        "total": 875.400509
+      },
+      "max_abs_logit_error": 9.715557098388672e-06
+    },
+    {
+      "qid": "57268e2bf1498d1400e8e3b1",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 13.013622,
+        "features": 54.595368,
+        "reader": 15.565992,
+        "rank": 0.737863,
+        "qwen": 664.324044,
+        "total": 748.236889
+      },
+      "match": {
+        "top5": [
+          "European_Union_law/0",
+          "French_and_Indian_War/0",
+          "Civil_disobedience/0",
+          "Imperialism/3",
+          "European_Union_law/4"
+        ],
+        "doc": "European_Union_law/0",
+        "span": [
+          331,
+          353
+        ],
+        "prompt_sha256": "ea7d2701c26c4d32d15e7209be10faf9c1b2988a683edeb82a0ef8a8a168884e",
+        "tokens": 268,
+        "output_sha256": "6e3ce2e7c7aadc280b9153177be1e49879fa654e7da5fbd10d6d6b9c58d569d5",
+        "answer_sha256": "39d7616491122885e1202c8aa38d4a306d8412039627b554c8a96e6d564cbebf",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 11.784134,
+        "features": 52.345242,
+        "reader": 3.584873,
+        "rank": 0.766652,
+        "qwen": 699.573965,
+        "total": 768.054866
+      },
+      "max_abs_logit_error": 9.5367431640625e-06
+    },
+    {
+      "qid": "5726449f1125e71900ae192a",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 15.059335,
+        "features": 48.910785,
+        "reader": 3.613126,
+        "rank": 0.729511,
+        "qwen": 529.495721,
+        "total": 597.808478
+      },
+      "match": {
+        "top5": [
+          "Ctenophora/0",
+          "Ctenophora/1",
+          "Immune_system/0",
+          "Chloroplast/1",
+          "Chloroplast/4"
+        ],
+        "doc": "Ctenophora/1",
+        "span": [
+          934,
+          951
+        ],
+        "prompt_sha256": "ffe91a1490960dd510d8f88057f42eb9abf215db4da633a5c2cf912ea4f49e7b",
+        "tokens": 209,
+        "output_sha256": "422fa3a2379876c4a279b382a894c4634614b62fc099c46be8a982cf8de44e33",
+        "answer_sha256": "7d4884592b056d36f8ca26c5adf0490abb099f4ab186d92d955f3e09ad5a529b",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.100865,
+        "features": 25.762219,
+        "reader": 6.462781,
+        "rank": 0.747149,
+        "qwen": 519.580445,
+        "total": 561.653459
+      },
+      "max_abs_logit_error": 1.0132789611816406e-05
+    },
+    {
+      "qid": "57114667a58dae1900cd6d81",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 11.010071,
+        "features": 25.589471,
+        "reader": 6.898514,
+        "rank": 0.701049,
+        "qwen": 494.858177,
+        "total": 539.057282
+      },
+      "match": {
+        "top5": [
+          "Steam_engine/1",
+          "Steam_engine/3",
+          "Oxygen/1",
+          "Intergovernmental_Panel_on_Climate_Change/3",
+          "Apollo_program/3"
+        ],
+        "doc": "Steam_engine/1",
+        "span": [
+          363,
+          374
+        ],
+        "prompt_sha256": "50abbab8bc75b91326ea3178454b647e5f650d91360fb8715d3a694d5663b00e",
+        "tokens": 247,
+        "output_sha256": "86fcc27523cb2737d8376db800f2a6de633df8f1ca1f8af1804fa668a053c670",
+        "answer_sha256": "e1fa98015568e54976828ac9d0b2bd42e00e14f4353c04edf2211d7740d9acc4",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.560982,
+        "features": 24.569431,
+        "reader": 1.419999,
+        "rank": 0.791859,
+        "qwen": 552.445051,
+        "total": 588.787322
+      },
+      "max_abs_logit_error": 9.47713851928711e-06
+    },
+    {
+      "qid": "56dfa0d84a1a83140091ebb8",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.968322,
+        "features": 23.109294,
+        "reader": 1.356006,
+        "rank": 0.680059,
+        "qwen": 482.89285,
+        "total": 518.006531
+      },
+      "match": {
+        "top5": [
+          "Nikola_Tesla/0",
+          "Nikola_Tesla/4",
+          "Nikola_Tesla/1",
+          "Nikola_Tesla/2",
+          "Genghis_Khan/1"
+        ],
+        "doc": "Nikola_Tesla/0",
+        "span": [
+          523,
+          534
+        ],
+        "prompt_sha256": "87eb2cd6acf3a114e3380ba6d45d363d9580d52e63c0c4559b09f1fe8e7d9a31",
+        "tokens": 226,
+        "output_sha256": "2b4351ad68291ce4ca63d4448d9c4f726bbb60c8b84e615b8ec18ff8d52c6021",
+        "answer_sha256": "a74bfa85454b48d59010e1a805709b78e67fa645ff226cb5bc831f3341a77cf2",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.056342,
+        "features": 21.928642,
+        "reader": 6.329638,
+        "rank": 0.638098,
+        "qwen": 527.365556,
+        "total": 565.318276
+      },
+      "max_abs_logit_error": 1.0013580322265625e-05
+    },
+    {
+      "qid": "56f84485aef2371900625f74",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.02313,
+        "features": 21.976436,
+        "reader": 7.216622,
+        "rank": 0.79724,
+        "qwen": 479.492908,
+        "total": 519.506336
+      },
+      "match": {
+        "top5": [
+          "Martin_Luther/1",
+          "Martin_Luther/0",
+          "Martin_Luther/3",
+          "Martin_Luther/2",
+          "Martin_Luther/4"
+        ],
+        "doc": "Martin_Luther/1",
+        "span": [
+          552,
+          592
+        ],
+        "prompt_sha256": "7deb3d173eb439ab498199d767c0d1f2638fe8bcd60099d385687c0dc637ad54",
+        "tokens": 276,
+        "output_sha256": "a44df2d24290cd9394b8c51fdfe9805f7254761af3e18bf9ea107b40fba13749",
+        "answer_sha256": "0863296c37a3ad110be7ae044c212ade22bf4227157bb541719f07d49758e019",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.384264,
+        "features": 20.692455,
+        "reader": 1.253385,
+        "rank": 0.628576,
+        "qwen": 514.546355,
+        "total": 546.505035
+      },
+      "max_abs_logit_error": 9.5367431640625e-06
+    },
+    {
+      "qid": "572669a9dd62a815002e8418",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.452717,
+        "features": 26.243492,
+        "reader": 1.376131,
+        "rank": 0.66145,
+        "qwen": 493.149406,
+        "total": 531.883196
+      },
+      "match": {
+        "top5": [
+          "Geology/1",
+          "Force/2",
+          "Immune_system/4",
+          "Intergovernmental_Panel_on_Climate_Change/1",
+          "Intergovernmental_Panel_on_Climate_Change/4"
+        ],
+        "doc": "Geology/1",
+        "span": [
+          544,
+          573
+        ],
+        "prompt_sha256": "ff0610090627eef497660b7fc1e8f97c2a5c68b8379e8d793cf1b429c5601059",
+        "tokens": 257,
+        "output_sha256": "93798de344f67323413dddc9de8e9cd05bdb9fa891c7ab884d9afe03e491e827",
+        "answer_sha256": "67087eabc269f5d135849d6f3edad27c9aca1b9b76a47eed8ccfb1faf25bbe14",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.131734,
+        "features": 26.268502,
+        "reader": 6.611362,
+        "rank": 0.72726,
+        "qwen": 551.370596,
+        "total": 594.109454
+      },
+      "max_abs_logit_error": 5.7220458984375e-06
+    },
+    {
+      "qid": "572957ad1d046914007792da",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 11.505178,
+        "features": 25.280471,
+        "reader": 6.809518,
+        "rank": 0.75801,
+        "qwen": 518.406213,
+        "total": 562.75939
+      },
+      "match": {
+        "top5": [
+          "Chloroplast/0",
+          "Chloroplast/4",
+          "Chloroplast/1",
+          "Ctenophora/1",
+          "Ctenophora/3"
+        ],
+        "doc": "Chloroplast/0",
+        "span": [
+          652,
+          682
+        ],
+        "prompt_sha256": "fa7cfa8ce2f86810ff6c44f84fedee7f09f5c52197d2c0bf68938a4600840cef",
+        "tokens": 255,
+        "output_sha256": "d876309b134cb42a738a649b81705576ec4ddc88e4b90a0c7887c13cd9de091a",
+        "answer_sha256": "9c4fce42fea670f665247fe64ae32c0e80fcc297c527b8da8032ccf4eca14191",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.723653,
+        "features": 23.699563,
+        "reader": 1.373156,
+        "rank": 0.730959,
+        "qwen": 529.234873,
+        "total": 564.762204
+      },
+      "max_abs_logit_error": 5.0067901611328125e-06
+    },
+    {
+      "qid": "57309921396df919000961f6",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.411066,
+        "features": 27.152861,
+        "reader": 1.382822,
+        "rank": 0.694932,
+        "qwen": 526.765557,
+        "total": 566.407238
+      },
+      "match": {
+        "top5": [
+          "United_Methodist_Church/0",
+          "United_Methodist_Church/2",
+          "United_Methodist_Church/1",
+          "United_Methodist_Church/3",
+          "United_Methodist_Church/4"
+        ],
+        "doc": "United_Methodist_Church/0",
+        "span": [
+          76,
+          97
+        ],
+        "prompt_sha256": "218796fcf1177a4f430bb7e79fec33524c9a4161a8d89e3bc18c296f77bf98c8",
+        "tokens": 214,
+        "output_sha256": "fd3777328bb4850428d299b7c17462f9ba3bd4bc8c33ed5f73de7549c8f0e88b",
+        "answer_sha256": "e4b1dc47ccaf98bbc83acf74aa12d03a6b370a4dc1b5f04ed5363cc0203d59ce",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 14.739834,
+        "features": 36.399946,
+        "reader": 6.483139,
+        "rank": 0.692361,
+        "qwen": 488.839252,
+        "total": 547.154532
+      },
+      "max_abs_logit_error": 9.5367431640625e-06
+    },
+    {
+      "qid": "57275409708984140094dc35",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 13.531057,
+        "features": 28.62336,
+        "reader": 7.201308,
+        "rank": 0.727397,
+        "qwen": 522.454575,
+        "total": 572.537697
+      },
+      "match": {
+        "top5": [
+          "Private_school/3",
+          "Private_school/2",
+          "Private_school/4",
+          "Private_school/1",
+          "University_of_Chicago/2"
+        ],
+        "doc": "Private_school/3",
+        "span": [
+          584,
+          606
+        ],
+        "prompt_sha256": "4dff582edfa1028ea3b8020bdaf6ab72cb963dce2563f7e10cfdb18b1db44514",
+        "tokens": 229,
+        "output_sha256": "e86c2b46dc36c95b1ab1672d06bd6b757aab7001a51e5ae0eaed821a1609ee0f",
+        "answer_sha256": "f402436c60f85e257c118ac801d28e484618e8099426c74efb392f6cf4673f6a",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 10.178805,
+        "features": 28.936507,
+        "reader": 1.495597,
+        "rank": 0.756981,
+        "qwen": 514.436491,
+        "total": 555.804381
+      },
+      "max_abs_logit_error": 7.152557373046875e-06
+    },
+    {
+      "qid": "57273f27dd62a815002e9a0b",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.545262,
+        "features": 24.330456,
+        "reader": 1.467616,
+        "rank": 0.728184,
+        "qwen": 525.438728,
+        "total": 561.510246
+      },
+      "match": {
+        "top5": [
+          "Construction/2",
+          "Private_school/0",
+          "Warsaw/3",
+          "Ctenophora/4",
+          "Computational_complexity_theory/4"
+        ],
+        "doc": "Construction/2",
+        "span": [
+          474,
+          519
+        ],
+        "prompt_sha256": "1e344e642ab031dbdf6820707dbcd0442d4c44c60931506ca0afce5626d2a468",
+        "tokens": 223,
+        "output_sha256": "7d74fcbb85175b7405628d8449d5e1a7431b353f9fabe8e56a66e90d175dff54",
+        "answer_sha256": "18aab1a2d8da2bb810a961734c15e9e4253ed7d92e669282b9fdc4d1e3a342bd",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 8.759687,
+        "features": 23.349638,
+        "reader": 6.312354,
+        "rank": 0.691471,
+        "qwen": 529.924931,
+        "total": 569.038081
+      },
+      "max_abs_logit_error": 5.0067901611328125e-06
+    },
+    {
+      "qid": "56e7796637bdd419002c3ffe",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 11.087813,
+        "features": 23.707175,
+        "reader": 6.237044,
+        "rank": 0.720952,
+        "qwen": 688.90496,
+        "total": 730.657944
+      },
+      "match": {
+        "top5": [
+          "Teacher/2",
+          "Teacher/1",
+          "Pharmacy/2",
+          "Pharmacy/0",
+          "Private_school/4"
+        ],
+        "doc": "Teacher/2",
+        "span": [
+          268,
+          281
+        ],
+        "prompt_sha256": "0a826738f72100cfd7c4e8a4e4902143185dd571d17a8b9a70716ced8c1f411d",
+        "tokens": 219,
+        "output_sha256": "2641d899b1550e997dd04e30334b16cf28801a3786d9d50578c69f4f797d381c",
+        "answer_sha256": "eaf57348f281745d7ebf721d19e3d6b47bb87de24ffb7b992c22f2b0fe13eb38",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 12.01715,
+        "features": 49.71387,
+        "reader": 1.458526,
+        "rank": 4.856164,
+        "qwen": 699.310086,
+        "total": 767.355796
+      },
+      "max_abs_logit_error": 2.014636993408203e-05
+    },
+    {
+      "qid": "572f6a0ba23a5019007fc5eb",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 12.907373,
+        "features": 47.412414,
+        "reader": 4.547004,
+        "rank": 0.741417,
+        "qwen": 627.913153,
+        "total": 693.521361
+      },
+      "match": {
+        "top5": [
+          "Rhine/0",
+          "Force/1",
+          "Super_Bowl_50/1",
+          "Harvard_University/4",
+          "Intergovernmental_Panel_on_Climate_Change/4"
+        ],
+        "doc": "Rhine/0",
+        "span": [
+          0,
+          12
+        ],
+        "prompt_sha256": "ae639c500edc3e604113f95925855085b82d2fec9412d436cc708c11a190c708",
+        "tokens": 157,
+        "output_sha256": "db7020afd55b8bd2a976999a45904a7faf572faccc05c6a233c2f732e0cba850",
+        "answer_sha256": "d5be05c0518233f766c2ac06a4c148624d512304b584cbaf13a4827c0e85f174",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 12.120334,
+        "features": 51.897556,
+        "reader": 16.241746,
+        "rank": 0.809767,
+        "qwen": 807.305608,
+        "total": 888.375011
+      },
+      "max_abs_logit_error": 8.657574653625488e-06
+    },
+    {
+      "qid": "5726472bdd62a815002e8044",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 18.008377,
+        "features": 43.185704,
+        "reader": 8.870099,
+        "rank": 0.716336,
+        "qwen": 656.58463,
+        "total": 727.365146
+      },
+      "match": {
+        "top5": [
+          "Packet_switching/4",
+          "Packet_switching/3",
+          "Packet_switching/1",
+          "Packet_switching/2",
+          "American_Broadcasting_Company/0"
+        ],
+        "doc": "Packet_switching/4",
+        "span": [
+          16,
+          156
+        ],
+        "prompt_sha256": "ca93ba163d9762d9261947870533a54801597647133126141ca1e2e2123fdab9",
+        "tokens": 219,
+        "output_sha256": "00f16f86ecfa2020268831c3f32dfe95ef9c49424ced7ead1a555ec151b06cad",
+        "answer_sha256": "7869f967d0d780f6135d6df9394470ac7d79450771196ced5c1550935e583695",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 11.499544,
+        "features": 32.732243,
+        "reader": 1.549799,
+        "rank": 0.768567,
+        "qwen": 630.652626,
+        "total": 677.202779
+      },
+      "max_abs_logit_error": 7.152557373046875e-06
+    },
+    {
+      "qid": "57263c78ec44d21400f3dc7c",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 12.641205,
+        "features": 35.899912,
+        "reader": 1.735001,
+        "rank": 0.696306,
+        "qwen": 707.004694,
+        "total": 757.977118
+      },
+      "match": {
+        "top5": [
+          "Packet_switching/1",
+          "Packet_switching/2",
+          "Packet_switching/3",
+          "Packet_switching/4",
+          "Steam_engine/4"
+        ],
+        "doc": "Packet_switching/3",
+        "span": [
+          781,
+          800
+        ],
+        "prompt_sha256": "d4ac2d2c140c3465c48a345ef80e88cf15da2feb42c57ecbe83d5a91b62efd71",
+        "tokens": 268,
+        "output_sha256": "f1b2c8d8634dea24b43490e0e8e479c4d8f605e0d5ce1369dc39fe2af59f897b",
+        "answer_sha256": "3f417865bf0f3c75742f105d3c22f72b74bcc096c5c325ccb6e2bc801f4255a0",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 12.208399,
+        "features": 36.310633,
+        "reader": 6.959315,
+        "rank": 0.772768,
+        "qwen": 544.175375,
+        "total": 600.42649
+      },
+      "max_abs_logit_error": 6.198883056640625e-06
+    },
+    {
+      "qid": "5727d0f73acd2414000ded13",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 11.611321,
+        "features": 23.728475,
+        "reader": 6.42499,
+        "rank": 0.606961,
+        "qwen": 501.455503,
+        "total": 543.82725
+      },
+      "match": {
+        "top5": [
+          "Harvard_University/2",
+          "Warsaw/4",
+          "Private_school/2",
+          "1973_oil_crisis/1",
+          "Economic_inequality/0"
+        ],
+        "doc": "Warsaw/4",
+        "span": [
+          494,
+          513
+        ],
+        "prompt_sha256": "3033ccad8030e3388edbf0ecf2da4fe3a0a324f2519e0691f400283bd3e06aa2",
+        "tokens": 246,
+        "output_sha256": "d0aa2ecbfcb49c653fb0c8bb39e9cc7c88bd67e0b2a89061c7282a62d3d8ebaa",
+        "answer_sha256": "c8298fc6a3602c71dd34cd5ada6d271f2a37df281e6262a7dff0a5085bc00fe7",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.397684,
+        "features": 24.363576,
+        "reader": 1.441386,
+        "rank": 0.717204,
+        "qwen": 530.173153,
+        "total": 566.093003
+      },
+      "max_abs_logit_error": 6.9141387939453125e-06
+    },
+    {
+      "qid": "5725cc38ec44d21400f3d5bf",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.211269,
+        "features": 27.02124,
+        "reader": 1.398239,
+        "rank": 0.711299,
+        "qwen": 479.8762,
+        "total": 519.218247
+      },
+      "match": {
+        "top5": [
+          "European_Union_law/0",
+          "Victoria_(Australia)/1",
+          "Victoria_(Australia)/4",
+          "European_Union_law/4",
+          "European_Union_law/2"
+        ],
+        "doc": "European_Union_law/0",
+        "span": [
+          331,
+          353
+        ],
+        "prompt_sha256": "e1e058278b063ecbc6fc0e4d20607052b53bfa3bbc033e25726476ab73bdc233",
+        "tokens": 283,
+        "output_sha256": "f0371f833cb27fc83eac624dcd92b7493a7a30f7a3cfb3ecff8a68331204b106",
+        "answer_sha256": "2ee7c5f43d39f018037d8ddb92b94519ae91ffce92a9adc064ea79f1c95c8161",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.26359,
+        "features": 25.782543,
+        "reader": 6.303427,
+        "rank": 0.646507,
+        "qwen": 508.981047,
+        "total": 550.977114
+      },
+      "max_abs_logit_error": 1.1920928955078125e-05
+    },
+    {
+      "qid": "57290b21af94a219006a9fd0",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.250932,
+        "features": 25.368445,
+        "reader": 6.834434,
+        "rank": 0.741503,
+        "qwen": 490.872231,
+        "total": 534.067545
+      },
+      "match": {
+        "top5": [
+          "Kenya/0",
+          "Immune_system/4",
+          "Computational_complexity_theory/1",
+          "Prime_number/1",
+          "Force/3"
+        ],
+        "doc": "Kenya/0",
+        "span": [
+          290,
+          306
+        ],
+        "prompt_sha256": "a3f0464c82d05a6723b46e680cdc07398ff01c1913602ec3fe00fec09c275762",
+        "tokens": 237,
+        "output_sha256": "074f63849658adee1ac774b2e24a3b0f5ed88c0b7d6f2941637ab5e31483fbaa",
+        "answer_sha256": "1b7fc4090a36f1d46812d94e47480b9c4400b2b979eee2087f6f90ad5c1cbeec",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.074616,
+        "features": 22.694536,
+        "reader": 1.353941,
+        "rank": 0.692704,
+        "qwen": 517.225083,
+        "total": 551.04088
+      },
+      "max_abs_logit_error": 9.059906005859375e-06
+    },
+    {
+      "qid": "56bec6ac3aeaaa14008c93fe",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.741715,
+        "features": 22.548896,
+        "reader": 1.321824,
+        "rank": 0.648825,
+        "qwen": 469.390165,
+        "total": 503.651425
+      },
+      "match": {
+        "top5": [
+          "Super_Bowl_50/3",
+          "Doctor_Who/3",
+          "American_Broadcasting_Company/1",
+          "Newcastle_upon_Tyne/2",
+          "Warsaw/0"
+        ],
+        "doc": "Super_Bowl_50/3",
+        "span": [
+          71,
+          91
+        ],
+        "prompt_sha256": "f44ed4d57a9e627a6e8689ed08b82b2f2c0cd6fcbc38eeb61fae62d0e44943a1",
+        "tokens": 138,
+        "output_sha256": "998f22559ea80fa8574d52901acd08175cac1c5077702739fb6ec2ee7d538755",
+        "answer_sha256": "7d2d363f09045a667d141067cd938eaa9d442df564b745a1256e583e744c76a7",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.061045,
+        "features": 21.960785,
+        "reader": 6.5416,
+        "rank": 0.695535,
+        "qwen": 504.227626,
+        "total": 542.486591
+      },
+      "max_abs_logit_error": 7.510185241699219e-06
+    },
+    {
+      "qid": "5728349dff5b5019007d9f02",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 11.223181,
+        "features": 25.723687,
+        "reader": 6.704469,
+        "rank": 0.682842,
+        "qwen": 486.52169,
+        "total": 530.855869
+      },
+      "match": {
+        "top5": [
+          "Amazon_rainforest/0",
+          "Amazon_rainforest/4",
+          "Amazon_rainforest/2",
+          "Amazon_rainforest/1",
+          "Amazon_rainforest/3"
+        ],
+        "doc": "Amazon_rainforest/0",
+        "span": [
+          325,
+          340
+        ],
+        "prompt_sha256": "b41f44f4bd13e43cacb96e17ef349c06b0e3e64814f9d2f9796b1fca55f06b17",
+        "tokens": 296,
+        "output_sha256": "0d141d31ef6435b52c98bf537c7fa20263cbdf221432ea7af61f038b0833ab36",
+        "answer_sha256": "750b6a71b0d5b84a4295b6f80709a71a8799dc641291d73ab8296b14a023564d",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.071222,
+        "features": 24.689507,
+        "reader": 1.359808,
+        "rank": 0.637726,
+        "qwen": 539.453698,
+        "total": 575.211961
+      },
+      "max_abs_logit_error": 6.705522537231445e-06
+    },
+    {
+      "qid": "56e181d9e3433e1400422fa1",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 11.308441,
+        "features": 22.007929,
+        "reader": 1.421709,
+        "rank": 0.660841,
+        "qwen": 483.695101,
+        "total": 519.094021
+      },
+      "match": {
+        "top5": [
+          "Computational_complexity_theory/1",
+          "Computational_complexity_theory/2",
+          "Computational_complexity_theory/0",
+          "Computational_complexity_theory/3",
+          "Geology/2"
+        ],
+        "doc": "Computational_complexity_theory/1",
+        "span": [
+          219,
+          246
+        ],
+        "prompt_sha256": "263fbff2cce36de56f8b62b1fbb2a79f6606ad047fbd3eda3de8402b6266c52c",
+        "tokens": 233,
+        "output_sha256": "6b3944e6d96fcf4548d84b23864aeff9979761facf0948924d14f3c69dab33e2",
+        "answer_sha256": "4f00f317849b13a1b9127f4d0c28052ac35ef86eaeddec4c1c859619abdaa372",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.054843,
+        "features": 21.201677,
+        "reader": 6.325443,
+        "rank": 0.667876,
+        "qwen": 499.309519,
+        "total": 536.559358
+      },
+      "max_abs_logit_error": 9.894371032714844e-06
+    },
+    {
+      "qid": "57296f293f37b319004783a3",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.795388,
+        "features": 25.210494,
+        "reader": 6.79291,
+        "rank": 0.773535,
+        "qwen": 509.34087,
+        "total": 552.913197
+      },
+      "match": {
+        "top5": [
+          "Prime_number/3",
+          "Prime_number/0",
+          "Prime_number/1",
+          "Computational_complexity_theory/2",
+          "Prime_number/4"
+        ],
+        "doc": "Prime_number/0",
+        "span": [
+          185,
+          201
+        ],
+        "prompt_sha256": "5c257295b2e95485208bf8888c324af5f306068a499da95cfc983f9d7de85069",
+        "tokens": 210,
+        "output_sha256": "29f091d7271aa990bdf4a61e10d3f464d8111abf467a4b1988654ddc699b8e5d",
+        "answer_sha256": "4626c26d394e42ce25b23c08ff7be01fc6f770031a3b1d822672307fdd074b6b",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 8.936289,
+        "features": 23.248015,
+        "reader": 1.338112,
+        "rank": 0.656697,
+        "qwen": 515.630265,
+        "total": 549.809378
+      },
+      "max_abs_logit_error": 1.049041748046875e-05
+    },
+    {
+      "qid": "56beca913aeaaa14008c9471",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.34063,
+        "features": 25.900684,
+        "reader": 1.434441,
+        "rank": 0.686043,
+        "qwen": 498.166221,
+        "total": 535.528019
+      },
+      "match": {
+        "top5": [
+          "French_and_Indian_War/3",
+          "Super_Bowl_50/4",
+          "French_and_Indian_War/2",
+          "Apollo_program/1",
+          "Apollo_program/0"
+        ],
+        "doc": "Super_Bowl_50/4",
+        "span": [
+          861,
+          887
+        ],
+        "prompt_sha256": "064f70eae4b6d0a490ec57598fdf7308522f8c61006271dd4e978171a3affeb3",
+        "tokens": 252,
+        "output_sha256": "0878a0b60699661f5d8eac3aadf3b9667a7b47e4af336684813bea278e51f08a",
+        "answer_sha256": "21085a600ff1ec4c9c1cd0e841474e6effb1ddfeaa6c363a6e1cb72af086912a",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.250249,
+        "features": 25.763565,
+        "reader": 6.619743,
+        "rank": 0.748802,
+        "qwen": 515.196526,
+        "total": 557.578885
+      },
+      "max_abs_logit_error": 3.814697265625e-06
+    },
+    {
+      "qid": "5733a32bd058e614000b5f36",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 9.565684,
+        "features": 22.695746,
+        "reader": 6.312128,
+        "rank": 0.643456,
+        "qwen": 510.971112,
+        "total": 550.188126
+      },
+      "match": {
+        "top5": [
+          "Warsaw/1",
+          "Southern_California/4",
+          "Intergovernmental_Panel_on_Climate_Change/4",
+          "Black_Death/2",
+          "Harvard_University/2"
+        ],
+        "doc": "Warsaw/1",
+        "span": [
+          402,
+          450
+        ],
+        "prompt_sha256": "e6de2b7fc7922b9515ade89565f2cbadfbc23f59facc3071644576f02ed3d9d6",
+        "tokens": 251,
+        "output_sha256": "6dce5754eab287069fc2c1e867f6c159ee13543d5b7a9fca903cddcab1d5d65f",
+        "answer_sha256": "6b72ddb5f4d3b7435811421867c09f724d5ae3937dd8322dc905d07a79f1d4e2",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.09069,
+        "features": 23.436245,
+        "reader": 1.385962,
+        "rank": 0.727998,
+        "qwen": 693.902102,
+        "total": 728.542997
+      },
+      "max_abs_logit_error": 2.1219253540039062e-05
+    },
+    {
+      "qid": "57263ea0271a42140099d7c5",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 12.672543,
+        "features": 49.825074,
+        "reader": 1.59617,
+        "rank": 0.72359,
+        "qwen": 647.038035,
+        "total": 711.855412
+      },
+      "match": {
+        "top5": [
+          "Packet_switching/2",
+          "Packet_switching/1",
+          "Packet_switching/3",
+          "American_Broadcasting_Company/3",
+          "Newcastle_upon_Tyne/3"
+        ],
+        "doc": "Packet_switching/2",
+        "span": [
+          344,
+          355
+        ],
+        "prompt_sha256": "04becf2e795c1382a63e779a54a530aa4777d53bf0b995b520d678e11ffeb3b5",
+        "tokens": 260,
+        "output_sha256": "7647d89a935c0d2df77101d51dbf090e0a6005268deadf0b59a6ef41b9ec601d",
+        "answer_sha256": "d787232a4520e72d5379ab9a4226fff73a3a125cd88a74cfbb950a37c6876891",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 11.917997,
+        "features": 50.431191,
+        "reader": 13.491946,
+        "rank": 2.789776,
+        "qwen": 639.902213,
+        "total": 718.533123
+      },
+      "max_abs_logit_error": 6.67572021484375e-06
+    },
+    {
+      "qid": "572a005f1d046914007796bb",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 12.424831,
+        "features": 62.795471,
+        "reader": 19.353671,
+        "rank": 1.987652,
+        "qwen": 714.900803,
+        "total": 811.462428
+      },
+      "match": {
+        "top5": [
+          "Amazon_rainforest/2",
+          "Amazon_rainforest/1",
+          "Amazon_rainforest/0",
+          "Amazon_rainforest/4",
+          "Amazon_rainforest/3"
+        ],
+        "doc": "Amazon_rainforest/2",
+        "span": [
+          551,
+          587
+        ],
+        "prompt_sha256": "2e322b1a972ff7a37c796ec3b528f2ba5808eab378d6913628103dd2bfac9633",
+        "tokens": 270,
+        "output_sha256": "74638f5dfd37f896b33d0bc16de46a799ec2517308aac3f764a8f86a568631b1",
+        "answer_sha256": "ec48cada78b26518c48def9722b4d2ed92602019e268a69a19876a27381b75e2",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 15.831032,
+        "features": 42.783021,
+        "reader": 2.006468,
+        "rank": 0.986833,
+        "qwen": 729.875821,
+        "total": 791.483175
+      },
+      "max_abs_logit_error": 6.4373016357421875e-06
+    },
+    {
+      "qid": "5706143575f01819005e7950",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 12.851619,
+        "features": 46.691379,
+        "reader": 3.919713,
+        "rank": 0.808219,
+        "qwen": 637.278158,
+        "total": 701.549088
+      },
+      "match": {
+        "top5": [
+          "Southern_California/3",
+          "Southern_California/4",
+          "Kenya/4",
+          "Super_Bowl_50/0",
+          "Super_Bowl_50/1"
+        ],
+        "doc": "Southern_California/4",
+        "span": [
+          318,
+          329
+        ],
+        "prompt_sha256": "18cd8b005363539dffab3a1fe2a59b36f86c8a2f530bce2b32f4e8df81eebfb6",
+        "tokens": 183,
+        "output_sha256": "3054bbfb3669a67d736836ef1c11dd6261d8fbdffef7593e7e17cdef499de600",
+        "answer_sha256": "ad7a0b363be147a938b656304b25dc752b64a87066c715342122f56b2abc985f",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 14.902016,
+        "features": 45.861501,
+        "reader": 15.715616,
+        "rank": 0.74121,
+        "qwen": 676.665095,
+        "total": 753.885438
+      },
+      "max_abs_logit_error": 8.58306884765625e-06
+    },
+    {
+      "qid": "5726f1ec708984140094d6ad",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 13.224434,
+        "features": 42.66534,
+        "reader": 6.798997,
+        "rank": 0.724241,
+        "qwen": 515.109285,
+        "total": 578.522297
+      },
+      "match": {
+        "top5": [
+          "Victoria_and_Albert_Museum/3",
+          "Victoria_and_Albert_Museum/0",
+          "Victoria_and_Albert_Museum/1",
+          "Victoria_and_Albert_Museum/2",
+          "Victoria_and_Albert_Museum/4"
+        ],
+        "doc": "Victoria_and_Albert_Museum/3",
+        "span": [
+          748,
+          792
+        ],
+        "prompt_sha256": "d4d0d9d7258e06307db4fce6bef7dd6e140a397245e8617991e700cbf4bb395e",
+        "tokens": 248,
+        "output_sha256": "75b202035cdcb753e79ddeac47786316e0555d9031d3006f8843299155fab4f8",
+        "answer_sha256": "f1e5dc88754a8af1b8ed21867af58b674c8d1d84e3e957f934c8ccc14e4efeac",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.266492,
+        "features": 31.70819,
+        "reader": 1.430652,
+        "rank": 0.724343,
+        "qwen": 493.489023,
+        "total": 536.6187
+      },
+      "max_abs_logit_error": 5.0067901611328125e-06
+    },
+    {
+      "qid": "572968cf1d046914007793cc",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.823946,
+        "features": 23.86022,
+        "reader": 1.508131,
+        "rank": 0.74619,
+        "qwen": 509.682873,
+        "total": 545.62136
+      },
+      "match": {
+        "top5": [
+          "Chloroplast/2",
+          "Chloroplast/1",
+          "Chloroplast/3",
+          "Chloroplast/4",
+          "Chloroplast/0"
+        ],
+        "doc": "Chloroplast/2",
+        "span": [
+          275,
+          312
+        ],
+        "prompt_sha256": "f4242edff4e68787a3f2c73d8aadb3e4ee801e247d10bb3a973620a47975a353",
+        "tokens": 279,
+        "output_sha256": "56a2a8b7511e3fbbcec1c81186ba2705110951aeb3495ce4557d59959d3730ac",
+        "answer_sha256": "459326cc54959c7255a20e2cda8723300349e37958912b2f0ce9d42d2d558748",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 8.983437,
+        "features": 21.733114,
+        "reader": 6.434189,
+        "rank": 0.697472,
+        "qwen": 492.471911,
+        "total": 530.320123
+      },
+      "max_abs_logit_error": 6.67572021484375e-06
+    },
+    {
+      "qid": "572683f95951b619008f7525",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.627103,
+        "features": 24.624708,
+        "reader": 6.7079,
+        "rank": 0.654176,
+        "qwen": 532.212644,
+        "total": 574.826531
+      },
+      "match": {
+        "top5": [
+          "Geology/3",
+          "Geology/4",
+          "Geology/1",
+          "Geology/0",
+          "Ctenophora/1"
+        ],
+        "doc": "Geology/3",
+        "span": [
+          125,
+          134
+        ],
+        "prompt_sha256": "321e234d31581aa08cb33b6be488b9dcbe7c44e618c22a45fe74a9ad881d9ef5",
+        "tokens": 237,
+        "output_sha256": "7f5f9607156600f653578fbf64e56070182f65d704dc68960b018a3954bc0708",
+        "answer_sha256": "93254010272988b176da8a0f2aa465b7f454e65fd3c10212afd3c2d6739b8f18",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.304356,
+        "features": 25.067006,
+        "reader": 1.376768,
+        "rank": 0.675019,
+        "qwen": 483.065026,
+        "total": 519.488175
+      },
+      "max_abs_logit_error": 6.198883056640625e-06
+    },
+    {
+      "qid": "572651f9f1498d1400e8dbf0",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.768889,
+        "features": 26.872713,
+        "reader": 1.343786,
+        "rank": 0.670024,
+        "qwen": 550.673105,
+        "total": 589.328517
+      },
+      "match": {
+        "top5": [
+          "Scottish_Parliament/1",
+          "European_Union_law/1",
+          "Victoria_(Australia)/0",
+          "Scottish_Parliament/2",
+          "Harvard_University/4"
+        ],
+        "doc": "Scottish_Parliament/1",
+        "span": [
+          511,
+          530
+        ],
+        "prompt_sha256": "f7abfaeb44b3e5f4831879e55d3e9175bb9594e1f7e07f5e97153648c6af999d",
+        "tokens": 210,
+        "output_sha256": "87af997cb3473ecda644b2467187f11be7a973634abeb677604052bdf31f8c8d",
+        "answer_sha256": "d630cdce2eaa7fa13a0efe5187e3747bdd7324bc62df315ff058846c63d9ac43",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.208312,
+        "features": 26.124409,
+        "reader": 6.775279,
+        "rank": 0.763842,
+        "qwen": 508.739105,
+        "total": 551.610947
+      },
+      "max_abs_logit_error": 6.67572021484375e-06
+    },
+    {
+      "qid": "57373d0cc3c5551400e51e87",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 16.730037,
+        "features": 37.088034,
+        "reader": 6.968493,
+        "rank": 0.729649,
+        "qwen": 517.093897,
+        "total": 578.61011
+      },
+      "match": {
+        "top5": [
+          "Force/0",
+          "Geology/0",
+          "Geology/3",
+          "Black_Death/0",
+          "Geology/4"
+        ],
+        "doc": "Force/0",
+        "span": [
+          152,
+          167
+        ],
+        "prompt_sha256": "54c0350733fec3d3d302bfa317f99a46aacd2fbe774340831f6db920a17e7e6b",
+        "tokens": 209,
+        "output_sha256": "d9fbe9c187035dbb6455f42ad95cb47fff598d9a359520b8d8f8f5dd80f0e4d1",
+        "answer_sha256": "2b1aa63a7d2f6b4bec5c02ab910f4549e03d4430abfcdf50fcf2edfcaff793ec",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 8.84933,
+        "features": 25.831502,
+        "reader": 1.475996,
+        "rank": 0.723864,
+        "qwen": 525.819083,
+        "total": 562.699775
+      },
+      "max_abs_logit_error": 8.225440979003906e-06
+    },
+    {
+      "qid": "5729582b1d046914007792e6",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.83723,
+        "features": 22.293798,
+        "reader": 1.389921,
+        "rank": 0.661432,
+        "qwen": 470.607071,
+        "total": 504.789452
+      },
+      "match": {
+        "top5": [
+          "Chloroplast/1",
+          "Chloroplast/2",
+          "Chloroplast/4",
+          "Chloroplast/0",
+          "Chloroplast/3"
+        ],
+        "doc": "Chloroplast/2",
+        "span": [
+          275,
+          312
+        ],
+        "prompt_sha256": "5e36f7fe1a44db6efb72ae6284d272f6850fc70dd1e65148d23b4235c776b3a3",
+        "tokens": 273,
+        "output_sha256": "98a103112bc7fdbddd80a833a47ee0ef1d97fbb21f7728e07e62879f882dc271",
+        "answer_sha256": "0f889a2e317b7b18c07b7ac0b41d370326bae83d00441ca320e7ee0527dc7a8a",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 8.76488,
+        "features": 21.330332,
+        "reader": 6.062879,
+        "rank": 0.674316,
+        "qwen": 506.592764,
+        "total": 543.425171
+      },
+      "max_abs_logit_error": 7.3909759521484375e-06
+    },
+    {
+      "qid": "572ff673b2c2fd1400568669",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 12.360579,
+        "features": 26.757764,
+        "reader": 6.688791,
+        "rank": 0.730215,
+        "qwen": 487.037143,
+        "total": 533.574492
+      },
+      "match": {
+        "top5": [
+          "Rhine/1",
+          "Rhine/2",
+          "Ctenophora/3",
+          "Warsaw/3",
+          "Normans/0"
+        ],
+        "doc": "Rhine/1",
+        "span": [
+          463,
+          477
+        ],
+        "prompt_sha256": "c2abfabf33017b8339802ceb1ef7efe84298a439fd38b67b67790ceb73be0165",
+        "tokens": 184,
+        "output_sha256": "c11bc7a37d953f345e5045d785ce0f55c15269fdb1735e3610b261b56c19ec10",
+        "answer_sha256": "69df1582188ce5d732b214589183a1a3fd2ea3344f2535bd9dc6a5b06b47e26e",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 8.972578,
+        "features": 24.863457,
+        "reader": 1.399948,
+        "rank": 0.664556,
+        "qwen": 520.172695,
+        "total": 556.073234
+      },
+      "max_abs_logit_error": 9.059906005859375e-06
+    },
+    {
+      "qid": "5726241189a1e219009ac2df",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 11.498163,
+        "features": 27.187724,
+        "reader": 1.386105,
+        "rank": 0.690275,
+        "qwen": 493.359056,
+        "total": 534.121323
+      },
+      "match": {
+        "top5": [
+          "1973_oil_crisis/1",
+          "Economic_inequality/2",
+          "Economic_inequality/3",
+          "Economic_inequality/0",
+          "Economic_inequality/4"
+        ],
+        "doc": "1973_oil_crisis/1",
+        "span": [
+          194,
+          212
+        ],
+        "prompt_sha256": "926eab1823e5f32ab7b012f4b3930642eb6287e59eb43e4979d6d02013d41264",
+        "tokens": 229,
+        "output_sha256": "f6606689ca22d4c4bc7a5af2feb8062bc6ac09817c722f33647fa17a75a76030",
+        "answer_sha256": "d6572e3af62f2307ccec3beff8f07225b0e281d272e0e6ee9fe784d2e8d77799",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.527996,
+        "features": 23.894695,
+        "reader": 6.555711,
+        "rank": 0.63727,
+        "qwen": 524.476127,
+        "total": 565.091799
+      },
+      "max_abs_logit_error": 1.33514404296875e-05
+    },
+    {
+      "qid": "5726acc1f1498d1400e8e6cd",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.978135,
+        "features": 27.404043,
+        "reader": 6.788537,
+        "rank": 0.744623,
+        "qwen": 527.381447,
+        "total": 573.296785
+      },
+      "match": {
+        "top5": [
+          "Genghis_Khan/1",
+          "Genghis_Khan/0",
+          "Genghis_Khan/3",
+          "Genghis_Khan/2",
+          "Genghis_Khan/4"
+        ],
+        "doc": "Genghis_Khan/0",
+        "span": [
+          187,
+          217
+        ],
+        "prompt_sha256": "f81edd0b5dc8170c4bfe5175775009e0a46edf8acc0420e0a52f57d9760ca25d",
+        "tokens": 273,
+        "output_sha256": "859d33a50e1f2c3e771b4de2cdf21a83c6f97a14988b9ca662424ffc481b1414",
+        "answer_sha256": "99c4bedcdb62b2e657b5d52b9cabbd00e854988d19e3c319cf717837b2362cc9",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.465229,
+        "features": 25.687137,
+        "reader": 1.437294,
+        "rank": 0.704372,
+        "qwen": 517.113035,
+        "total": 554.407067
+      },
+      "max_abs_logit_error": 5.7220458984375e-06
+    },
+    {
+      "qid": "5726f4a0708984140094d6ea",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.445688,
+        "features": 30.904256,
+        "reader": 1.446414,
+        "rank": 0.691137,
+        "qwen": 713.658991,
+        "total": 757.146486
+      },
+      "match": {
+        "top5": [
+          "Victoria_and_Albert_Museum/4",
+          "Victoria_and_Albert_Museum/3",
+          "Victoria_and_Albert_Museum/0",
+          "University_of_Chicago/1",
+          "University_of_Chicago/0"
+        ],
+        "doc": "Victoria_and_Albert_Museum/4",
+        "span": [
+          0,
+          11
+        ],
+        "prompt_sha256": "554a8f3e4c2fc02c899a68d20be59a8f19e72dbb4739c6f3a298070eba9a1ae5",
+        "tokens": 166,
+        "output_sha256": "4da6da2bf07399485e53b204a932da65d04b418191e5acd2e2678f65696596d9",
+        "answer_sha256": "ec88f396b15e7850d47d69e50ff3df931ca819c6643f3675d6763c0c399d94d8",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 13.029323,
+        "features": 58.521004,
+        "reader": 16.124298,
+        "rank": 0.815957,
+        "qwen": 629.544447,
+        "total": 718.035029
+      },
+      "max_abs_logit_error": 5.841255187988281e-06
+    },
+    {
+      "qid": "56e77cee00c9c71400d771a9",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 12.964468,
+        "features": 50.984837,
+        "reader": 15.866161,
+        "rank": 0.767972,
+        "qwen": 673.47436,
+        "total": 754.057798
+      },
+      "match": {
+        "top5": [
+          "Teacher/3",
+          "Islamism/1",
+          "Private_school/1",
+          "Civil_disobedience/4",
+          "Yuan_dynasty/3"
+        ],
+        "doc": "Teacher/3",
+        "span": [
+          42,
+          46
+        ],
+        "prompt_sha256": "c5d300d82aa0bd7df2516828ea6a9b571d2bf8635f08e95f1fa8b8843113caa5",
+        "tokens": 155,
+        "output_sha256": "9cb75501f37f856e1c172e49b559b3a1547b360ddecb896deb25fa8c13a8d866",
+        "answer_sha256": "6d05be3ac59b3c7affcafbe25fa16f838054e8be4e48a7ac414ea3ff4eaa8a2f",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 13.683409,
+        "features": 34.923121,
+        "reader": 1.605287,
+        "rank": 0.716251,
+        "qwen": 752.355053,
+        "total": 803.283121
+      },
+      "max_abs_logit_error": 9.5367431640625e-06
+    },
+    {
+      "qid": "5725dc1638643c19005ace05",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 13.464066,
+        "features": 53.59636,
+        "reader": 3.576799,
+        "rank": 0.825456,
+        "qwen": 668.91058,
+        "total": 740.373261
+      },
+      "match": {
+        "top5": [
+          "Apollo_program/3",
+          "Oxygen/4",
+          "Steam_engine/0",
+          "Immune_system/4",
+          "Apollo_program/2"
+        ],
+        "doc": "Apollo_program/3",
+        "span": [
+          412,
+          423
+        ],
+        "prompt_sha256": "ad6767abc57cd3700b209a59b56ef4f1be4b4f0e6d8f14418bf63a4f86ddf9c6",
+        "tokens": 258,
+        "output_sha256": "25d3de487dcac102158085eb7e3b3d03718178280b3adc732f9154fddcc61196",
+        "answer_sha256": "a08eff870d42521c400c9390e119c4118f8e6370af893929f5cdc4cba484a61d",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 11.9832,
+        "features": 49.59157,
+        "reader": 15.689505,
+        "rank": 0.863503,
+        "qwen": 738.771322,
+        "total": 816.8991
+      },
+      "max_abs_logit_error": 9.8496675491333e-06
+    },
+    {
+      "qid": "572669a9dd62a815002e8417",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 14.131626,
+        "features": 59.84516,
+        "reader": 18.228502,
+        "rank": 0.752974,
+        "qwen": 624.080015,
+        "total": 717.038277
+      },
+      "match": {
+        "top5": [
+          "Geology/1",
+          "Force/1",
+          "European_Union_law/3",
+          "Economic_inequality/0",
+          "Pharmacy/1"
+        ],
+        "doc": "Geology/1",
+        "span": [
+          41,
+          94
+        ],
+        "prompt_sha256": "09f04dcdffee0782a454301e3fa699b2c32a87bd492c5c23b471eecdafe60fd7",
+        "tokens": 192,
+        "output_sha256": "c4cc9ff3504e1fbd06d8c686711ae5f881f76dfcb82f863e584f4782e9727fc0",
+        "answer_sha256": "9d24dd5a8d777fa0962fa70fa64083e69735040d11f3021b997231da6c4046c2",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.192076,
+        "features": 29.673163,
+        "reader": 1.587236,
+        "rank": 0.667451,
+        "qwen": 507.375951,
+        "total": 548.495877
+      },
+      "max_abs_logit_error": 5.245208740234375e-06
+    },
+    {
+      "qid": "56beb7953aeaaa14008c92af",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.542665,
+        "features": 27.630198,
+        "reader": 1.392435,
+        "rank": 0.624877,
+        "qwen": 501.015967,
+        "total": 541.206142
+      },
+      "match": {
+        "top5": [
+          "Super_Bowl_50/1",
+          "Super_Bowl_50/4",
+          "Super_Bowl_50/2",
+          "Super_Bowl_50/0",
+          "Apollo_program/2"
+        ],
+        "doc": "Super_Bowl_50/1",
+        "span": [
+          303,
+          312
+        ],
+        "prompt_sha256": "17c94579f2fd47e2bae1faaeec9b4f9d1f2d4c8d18ebdb43a12010969785f09a",
+        "tokens": 244,
+        "output_sha256": "1b11105a6cec77ff297837a9b6a0819b968a25e95a896d5236806fbb34306ae7",
+        "answer_sha256": "f4e08692f42fddafd8e22d409076f5b99ba75532d54983879725d2c114922712",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 8.897009,
+        "features": 24.93651,
+        "reader": 6.275275,
+        "rank": 0.622908,
+        "qwen": 504.966427,
+        "total": 545.698129
+      },
+      "max_abs_logit_error": 5.7220458984375e-06
+    },
+    {
+      "qid": "57264f18f1498d1400e8dbaf",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 9.855394,
+        "features": 26.189061,
+        "reader": 6.472963,
+        "rank": 0.760553,
+        "qwen": 504.360096,
+        "total": 547.638067
+      },
+      "match": {
+        "top5": [
+          "Black_Death/1",
+          "Black_Death/2",
+          "Black_Death/0",
+          "Black_Death/3",
+          "Ctenophora/3"
+        ],
+        "doc": "Black_Death/1",
+        "span": [
+          298,
+          318
+        ],
+        "prompt_sha256": "42cac2832a150f41083a64e5cceec3b429d874f9becf92b8b7efa55fef73814c",
+        "tokens": 269,
+        "output_sha256": "0968658c993d426ad22ec049739077efef9ad9a02d7c6a71723f98cf925d4178",
+        "answer_sha256": "161384841326cfdc90cff34e80502e3d2f2d569b3031d8af6c9cfe801b33dbd6",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 13.555735,
+        "features": 26.258824,
+        "reader": 1.432982,
+        "rank": 0.672545,
+        "qwen": 497.420995,
+        "total": 539.341081
+      },
+      "max_abs_logit_error": 6.67572021484375e-06
+    },
+    {
+      "qid": "56bec6ac3aeaaa14008c9401",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 12.792608,
+        "features": 27.445629,
+        "reader": 1.940064,
+        "rank": 0.778635,
+        "qwen": 542.640626,
+        "total": 585.597562
+      },
+      "match": {
+        "top5": [
+          "Super_Bowl_50/3",
+          "Martin_Luther/3",
+          "American_Broadcasting_Company/1",
+          "Harvard_University/4",
+          "Packet_switching/3"
+        ],
+        "doc": "Super_Bowl_50/3",
+        "span": [
+          0,
+          60
+        ],
+        "prompt_sha256": "5e977d99ad41e84557bf9282274c168d2813c7bfd9b0cfa62d3de7e2f02a8cd9",
+        "tokens": 166,
+        "output_sha256": "610ac351a6abede6854e63c266ea804b8f46f6d070582020a2a84e250b2fbda4",
+        "answer_sha256": "af4664a4dc4484806a1f90ce01d8877299e42501cb680f8f243a6bfa37995a93",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 10.27455,
+        "features": 25.86019,
+        "reader": 6.513585,
+        "rank": 0.725525,
+        "qwen": 492.323937,
+        "total": 535.697787
+      },
+      "max_abs_logit_error": 9.5367431640625e-06
+    },
+    {
+      "qid": "5726e08e5951b619008f8110",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.0386,
+        "features": 24.670535,
+        "reader": 6.432874,
+        "rank": 0.651065,
+        "qwen": 497.663093,
+        "total": 539.456167
+      },
+      "match": {
+        "top5": [
+          "Pharmacy/0",
+          "Pharmacy/2",
+          "Pharmacy/4",
+          "Pharmacy/3",
+          "Pharmacy/1"
+        ],
+        "doc": "Pharmacy/2",
+        "span": [
+          232,
+          314
+        ],
+        "prompt_sha256": "5d9105e4db80c38c1a2888ea5e727c461a1a853a5e3184af88a9bd8cbf3dcd70",
+        "tokens": 263,
+        "output_sha256": "157dab2947629ab2ec98b0701afb403cdfe320f6ae1432363faf944f649f51dc",
+        "answer_sha256": "9b20a7a5d6ed72de5445b8b576c9b9bee18ae68ccfdd8e98fcacbdfe6e588f2b",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.256164,
+        "features": 24.589746,
+        "reader": 1.362984,
+        "rank": 0.655454,
+        "qwen": 495.143412,
+        "total": 531.00776
+      },
+      "max_abs_logit_error": 6.67572021484375e-06
+    },
+    {
+      "qid": "5726e37ef1498d1400e8eeda",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.634245,
+        "features": 25.251236,
+        "reader": 1.41984,
+        "rank": 0.723256,
+        "qwen": 501.127591,
+        "total": 539.156168
+      },
+      "match": {
+        "top5": [
+          "Victoria_and_Albert_Museum/2",
+          "Victoria_and_Albert_Museum/1",
+          "Apollo_program/1",
+          "Islamism/1",
+          "American_Broadcasting_Company/1"
+        ],
+        "doc": "Victoria_and_Albert_Museum/2",
+        "span": [
+          348,
+          372
+        ],
+        "prompt_sha256": "be7ae5b4684c6d3736417ff0fcf583e5cb6e7c743d110dc7030c0cc85b32ffc0",
+        "tokens": 256,
+        "output_sha256": "767b19cf529b3e6afc733f9ee6f7a6b6dccaf9bf3e9b1adde379b227b8753024",
+        "answer_sha256": "6f3e9aa3b4ae0e5671ac4a69f58ba5b7fbe8361a94384a4b561c252dff8ba42c",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 11.496807,
+        "features": 26.538112,
+        "reader": 6.857588,
+        "rank": 0.701459,
+        "qwen": 484.052408,
+        "total": 529.646374
+      },
+      "max_abs_logit_error": 1.049041748046875e-05
+    },
+    {
+      "qid": "56d704430d65d214001982de",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 9.599762,
+        "features": 23.972303,
+        "reader": 6.532314,
+        "rank": 0.676677,
+        "qwen": 536.708975,
+        "total": 577.490031
+      },
+      "match": {
+        "top5": [
+          "Super_Bowl_50/2",
+          "Super_Bowl_50/1",
+          "Super_Bowl_50/0",
+          "Super_Bowl_50/4",
+          "Southern_California/4"
+        ],
+        "doc": "Super_Bowl_50/2",
+        "span": [
+          209,
+          219
+        ],
+        "prompt_sha256": "cbe8b1df6499a7dbe961421cc23549967360915b0b53f928c3efa947d113d772",
+        "tokens": 224,
+        "output_sha256": "ad1af9e0d3ac30c376d072a6d901df1e56f4274384b313dfed02092e5b0830b1",
+        "answer_sha256": "386e80d9f5e2eefd13d4a3a69f55200e588a9adbe096ab68dbefc53e65faa064",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.117547,
+        "features": 24.010489,
+        "reader": 1.293088,
+        "rank": 0.667178,
+        "qwen": 479.484641,
+        "total": 514.572943
+      },
+      "max_abs_logit_error": 1.1801719665527344e-05
+    },
+    {
+      "qid": "56dfa0d84a1a83140091ebb7",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.705961,
+        "features": 19.282179,
+        "reader": 1.369251,
+        "rank": 0.667193,
+        "qwen": 507.842325,
+        "total": 538.866909
+      },
+      "match": {
+        "top5": [
+          "Nikola_Tesla/0",
+          "Nikola_Tesla/4",
+          "Nikola_Tesla/3",
+          "Nikola_Tesla/1",
+          "Nikola_Tesla/2"
+        ],
+        "doc": "Nikola_Tesla/0",
+        "span": [
+          434,
+          452
+        ],
+        "prompt_sha256": "dd99876889e3fbbdb0dd03167883a62894ad2b088b1fe2a9ca6f7fe413b97071",
+        "tokens": 242,
+        "output_sha256": "d992bf25b21cf0eb6e9669929415697f0907b008a7138b059b483cf6bda6365a",
+        "answer_sha256": "80a5363d7af8693fc811b37a925fe52028796f9b3e5b0720f3e9ebcbea2c8676",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.150675,
+        "features": 19.774273,
+        "reader": 6.476807,
+        "rank": 0.691332,
+        "qwen": 519.351419,
+        "total": 555.444506
+      },
+      "max_abs_logit_error": 8.106231689453125e-06
+    },
+    {
+      "qid": "5727f3193acd2414000df0a6",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 18.585593,
+        "features": 30.503273,
+        "reader": 6.519031,
+        "rank": 0.676695,
+        "qwen": 527.984045,
+        "total": 584.268637
+      },
+      "match": {
+        "top5": [
+          "Doctor_Who/0",
+          "Doctor_Who/1",
+          "Doctor_Who/2",
+          "Doctor_Who/4",
+          "Yuan_dynasty/3"
+        ],
+        "doc": "Doctor_Who/0",
+        "span": [
+          716,
+          745
+        ],
+        "prompt_sha256": "dd1ca825d97efc5b2bd448a40ac1748df4d0f89091f79c379a67581bd7b4f632",
+        "tokens": 193,
+        "output_sha256": "0ccddcc9b241b80fb96a251be1d9bcb67303b55aa6f71d32f3c5a82a788b3e6f",
+        "answer_sha256": "25cca05396fa4b7fc4b2ec0260035dd5c44f531220ddf7a3851e942a43165cc2",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 10.228254,
+        "features": 28.297533,
+        "reader": 1.420357,
+        "rank": 0.738661,
+        "qwen": 502.544398,
+        "total": 543.229203
+      },
+      "max_abs_logit_error": 4.291534423828125e-06
+    },
+    {
+      "qid": "57096b66200fba1400367fa9",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.019193,
+        "features": 27.323584,
+        "reader": 1.474531,
+        "rank": 0.709387,
+        "qwen": 483.739509,
+        "total": 522.266204
+      },
+      "match": {
+        "top5": [
+          "Sky_(United_Kingdom)/2",
+          "Sky_(United_Kingdom)/1",
+          "Packet_switching/3",
+          "American_Broadcasting_Company/1",
+          "Newcastle_upon_Tyne/3"
+        ],
+        "doc": "Sky_(United_Kingdom)/2",
+        "span": [
+          444,
+          530
+        ],
+        "prompt_sha256": "3603a084751bdc0b0662aa22ed79af000cd0680752eef9049975cc046120304a",
+        "tokens": 273,
+        "output_sha256": "df46e7c4b3c90a9f3f1ae946ac088503c2c11f7b284f4975d0e0eae8c915711c",
+        "answer_sha256": "16cd865cbcd15362f7512a2229ee81431f5533381fb7b9fb84effe3157e25198",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 8.821173,
+        "features": 27.685981,
+        "reader": 10.512234,
+        "rank": 0.706258,
+        "qwen": 729.55109,
+        "total": 777.276736
+      },
+      "max_abs_logit_error": 5.0067901611328125e-06
+    },
+    {
+      "qid": "570d2f5bfed7b91900d45cd1",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 12.485719,
+        "features": 36.270465,
+        "reader": 6.933979,
+        "rank": 0.717571,
+        "qwen": 684.267439,
+        "total": 740.675173
+      },
+      "match": {
+        "top5": [
+          "Victoria_(Australia)/1",
+          "Victoria_(Australia)/0",
+          "European_Union_law/1",
+          "Scottish_Parliament/4",
+          "Victoria_(Australia)/4"
+        ],
+        "doc": "Victoria_(Australia)/1",
+        "span": [
+          37,
+          48
+        ],
+        "prompt_sha256": "d5a1437e546fccf6e7a51c6103d873931e9b7f025ff05c1efced09fcc70eb816",
+        "tokens": 184,
+        "output_sha256": "45322cd19ab74dceb786363846c34f204bfd2778be058118c51e4462ee3cc162",
+        "answer_sha256": "0cb84e2bef76b32623911805ebd6c5cd9bc7969a012a4fca32369714ebb069bc",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 15.392419,
+        "features": 44.242303,
+        "reader": 1.552269,
+        "rank": 0.75028,
+        "qwen": 623.961924,
+        "total": 685.899195
+      },
+      "max_abs_logit_error": 7.152557373046875e-06
+    },
+    {
+      "qid": "5729a26d6aef05140015505d",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 12.709057,
+        "features": 37.016877,
+        "reader": 1.487736,
+        "rank": 0.711779,
+        "qwen": 745.558276,
+        "total": 797.483725
+      },
+      "match": {
+        "top5": [
+          "Prime_number/3",
+          "Prime_number/0",
+          "Prime_number/4",
+          "Prime_number/1",
+          "Prime_number/2"
+        ],
+        "doc": "Prime_number/3",
+        "span": [
+          597,
+          629
+        ],
+        "prompt_sha256": "9e945a9c8cfba05adcf6346675d16d055d8ad02acedbd698acd0c35804b11c3b",
+        "tokens": 241,
+        "output_sha256": "2d3062bc0e48ab1aa95a551a1ed83e49ad0df5cbf79aa95d3cb221adcae3dd58",
+        "answer_sha256": "ca87e43631566f5e106c31cfe1a274a2d5ceb545a25a9ee26504bbf30f807a68",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 17.237792,
+        "features": 40.624715,
+        "reader": 7.945658,
+        "rank": 0.74089,
+        "qwen": 696.24728,
+        "total": 762.796335
+      },
+      "max_abs_logit_error": 5.245208740234375e-06
+    },
+    {
+      "qid": "57111713a58dae1900cd6c02",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 15.397304,
+        "features": 54.486667,
+        "reader": 16.2514,
+        "rank": 0.748709,
+        "qwen": 634.90844,
+        "total": 721.79252
+      },
+      "match": {
+        "top5": [
+          "Huguenot/3",
+          "Huguenot/4",
+          "Huguenot/0",
+          "Huguenot/1",
+          "Huguenot/2"
+        ],
+        "doc": "Huguenot/3",
+        "span": [
+          634,
+          645
+        ],
+        "prompt_sha256": "615c717cf43b9d5c14d136bcf81370f4a0d775ace2453fb646cf8a4f0678acf3",
+        "tokens": 198,
+        "output_sha256": "7ba501ad141225b95a1bf1d18a8e2dbc129cf0dea2630551ce20c93ea345a2e1",
+        "answer_sha256": "1528440871b638bc7a9885ed14f1c1af43ab122d42524def9691eb4f5bdc39fa",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 12.229176,
+        "features": 48.550458,
+        "reader": 3.627659,
+        "rank": 0.767726,
+        "qwen": 657.634645,
+        "total": 722.809664
+      },
+      "max_abs_logit_error": 5.4836273193359375e-06
+    },
+    {
+      "qid": "56e0d6cf231d4119001ac422",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.466194,
+        "features": 27.788736,
+        "reader": 1.607934,
+        "rank": 0.700585,
+        "qwen": 499.695295,
+        "total": 539.258744
+      },
+      "match": {
+        "top5": [
+          "Nikola_Tesla/1",
+          "University_of_Chicago/3",
+          "Packet_switching/3",
+          "Construction/3",
+          "Warsaw/4"
+        ],
+        "doc": "Nikola_Tesla/1",
+        "span": [
+          236,
+          276
+        ],
+        "prompt_sha256": "677dec47ffe59c030cfb8656b8395dc286c7fd37083fc7bb1a634a137df3c6e7",
+        "tokens": 226,
+        "output_sha256": "70df72afe2b777167737860c382b57f4904d842698e7737eca1f08ff799d9036",
+        "answer_sha256": "56af12a34198fa63eb3040ceed970129cbf7bce734619022cef6639b14aae59e",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.129697,
+        "features": 26.014738,
+        "reader": 6.650755,
+        "rank": 0.670402,
+        "qwen": 512.380783,
+        "total": 554.846375
+      },
+      "max_abs_logit_error": 5.7220458984375e-06
+    },
+    {
+      "qid": "57273dccdd62a815002e99fb",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.95798,
+        "features": 30.373994,
+        "reader": 6.957965,
+        "rank": 0.722838,
+        "qwen": 482.634177,
+        "total": 531.646954
+      },
+      "match": {
+        "top5": [
+          "Genghis_Khan/3",
+          "Genghis_Khan/2",
+          "Genghis_Khan/4",
+          "Rhine/2",
+          "Genghis_Khan/1"
+        ],
+        "doc": "Genghis_Khan/3",
+        "span": [
+          165,
+          184
+        ],
+        "prompt_sha256": "e4eb4c395de36e3c9dc4965b855a9ca726f3d01d2a60adf62c9849efc0c43844",
+        "tokens": 242,
+        "output_sha256": "3dc72384cf7548c2dc1124496cf2a4ffefd4195b91628775c94b4c2729966c55",
+        "answer_sha256": "55c531cd1593c60ff53b87db92a6165363dc1a3106794a5d1a4f5e5a068f3b25",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 8.938147,
+        "features": 32.611379,
+        "reader": 2.024549,
+        "rank": 0.739018,
+        "qwen": 510.502369,
+        "total": 554.815462
+      },
+      "max_abs_logit_error": 5.245208740234375e-06
+    },
+    {
+      "qid": "5706149552bb891400689880",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.025381,
+        "features": 23.250352,
+        "reader": 1.331179,
+        "rank": 0.643168,
+        "qwen": 501.716864,
+        "total": 535.966944
+      },
+      "match": {
+        "top5": [
+          "Southern_California/4",
+          "Southern_California/3",
+          "Super_Bowl_50/1",
+          "Super_Bowl_50/0",
+          "Super_Bowl_50/4"
+        ],
+        "doc": "Southern_California/4",
+        "span": [
+          224,
+          229
+        ],
+        "prompt_sha256": "8ffa44c2c57d95320e45421c248d6a7036408fee1416b126b9fd1e66177d06fa",
+        "tokens": 202,
+        "output_sha256": "701f9d2ffa26f4a7479fbda30a2fa903e8b358103ada7b3342906b4146c4ae59",
+        "answer_sha256": "84173395b1b219a8c8dadbc3c7cd422940dd2456a54794db46d96992600152fa",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 16.046238,
+        "features": 25.864798,
+        "reader": 6.293996,
+        "rank": 0.682729,
+        "qwen": 477.335322,
+        "total": 526.223083
+      },
+      "max_abs_logit_error": 1.537799835205078e-05
+    },
+    {
+      "qid": "572a1a5c6aef051400155288",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 9.911557,
+        "features": 25.660671,
+        "reader": 6.704707,
+        "rank": 0.752257,
+        "qwen": 502.973288,
+        "total": 546.00248
+      },
+      "match": {
+        "top5": [
+          "Economic_inequality/4",
+          "Economic_inequality/0",
+          "Economic_inequality/1",
+          "1973_oil_crisis/1",
+          "Economic_inequality/3"
+        ],
+        "doc": "Economic_inequality/4",
+        "span": [
+          764,
+          776
+        ],
+        "prompt_sha256": "ad9ee9d62d86b1a9c2f685e651272644570c732faebb9bd74bf396e93b590d96",
+        "tokens": 236,
+        "output_sha256": "317c67e2dc01090babc8c7fb4579a2cf8c5cc33853fdb842a0641cc4794e117a",
+        "answer_sha256": "8623ed602a9ad06672dda4dade530519bf3ca8ba4a1509e8ebf4ac8b9b5cbde4",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.078877,
+        "features": 25.445775,
+        "reader": 1.439246,
+        "rank": 0.715513,
+        "qwen": 503.088871,
+        "total": 539.768282
+      },
+      "max_abs_logit_error": 4.76837158203125e-06
+    },
+    {
+      "qid": "57097d63ed30961900e841fc",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.019373,
+        "features": 25.614039,
+        "reader": 1.405894,
+        "rank": 0.732426,
+        "qwen": 493.850624,
+        "total": 531.622356
+      },
+      "match": {
+        "top5": [
+          "Sky_(United_Kingdom)/4",
+          "Sky_(United_Kingdom)/2",
+          "Sky_(United_Kingdom)/3",
+          "Sky_(United_Kingdom)/0",
+          "Sky_(United_Kingdom)/1"
+        ],
+        "doc": "Sky_(United_Kingdom)/4",
+        "span": [
+          90,
+          102
+        ],
+        "prompt_sha256": "baa5dcd238b5381bb9a128aab4439d5686ea0897cdf5ca22156eb906791c41bb",
+        "tokens": 179,
+        "output_sha256": "c6a17a260e352de8f4b67ecf788f4f42ff1e7464697e13f533667c916625cd65",
+        "answer_sha256": "bad80d2c0012740c101c61360cf1aeb3354e00c80a30f568aa3be23fabd59ddf",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.275803,
+        "features": 25.048734,
+        "reader": 6.535045,
+        "rank": 0.724439,
+        "qwen": 523.522685,
+        "total": 565.106706
+      },
+      "max_abs_logit_error": 6.198883056640625e-06
+    },
+    {
+      "qid": "56beb7953aeaaa14008c92ad",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 9.126967,
+        "features": 23.245788,
+        "reader": 6.836617,
+        "rank": 0.723957,
+        "qwen": 554.423059,
+        "total": 594.356388
+      },
+      "match": {
+        "top5": [
+          "Super_Bowl_50/1",
+          "Super_Bowl_50/2",
+          "Southern_California/4",
+          "Warsaw/1",
+          "Super_Bowl_50/4"
+        ],
+        "doc": "Super_Bowl_50/2",
+        "span": [
+          209,
+          219
+        ],
+        "prompt_sha256": "9a657ac06c65c7efaf13f8282a23426cc68004e9e3c9adf338a739f1a492c49a",
+        "tokens": 216,
+        "output_sha256": "b8889edc61ffd0c576e54bf486feafba7117331d13461214c9628e2415b4bf3d",
+        "answer_sha256": "8e4a5f64d2f30b522f396815a72578178f0df384d3ff0d5d66768a252efb5719",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.925579,
+        "features": 24.248562,
+        "reader": 1.456977,
+        "rank": 0.683674,
+        "qwen": 542.006503,
+        "total": 578.321295
+      },
+      "max_abs_logit_error": 2.0503997802734375e-05
+    },
+    {
+      "qid": "5725c337271a42140099d165",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.865927,
+        "features": 28.709771,
+        "reader": 1.47318,
+        "rank": 0.740043,
+        "qwen": 539.562827,
+        "total": 580.351748
+      },
+      "match": {
+        "top5": [
+          "Ctenophora/0",
+          "Ctenophora/2",
+          "Ctenophora/3",
+          "Ctenophora/4",
+          "Ctenophora/1"
+        ],
+        "doc": "Ctenophora/0",
+        "span": [
+          506,
+          514
+        ],
+        "prompt_sha256": "0ba0418bf6925e9a37ad9a525d2190830a90b8fa4cae028917666b00c8eacad2",
+        "tokens": 257,
+        "output_sha256": "94e013a0b9fd808b18f07b782ba7c11a2ae49a05c137275dd234875b35d37197",
+        "answer_sha256": "515a1d3e278c561e60255f78ca1210918ef9c5c0c5eb2fe535ac1abd85b18e61",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.040119,
+        "features": 26.441915,
+        "reader": 6.67005,
+        "rank": 0.769191,
+        "qwen": 491.320275,
+        "total": 534.24155
+      },
+      "max_abs_logit_error": 4.76837158203125e-06
+    },
+    {
+      "qid": "5725f00938643c19005aced9",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 11.372965,
+        "features": 27.359545,
+        "reader": 8.217648,
+        "rank": 0.748065,
+        "qwen": 494.655438,
+        "total": 542.353661
+      },
+      "match": {
+        "top5": [
+          "Fresno,_California/1",
+          "Fresno,_California/0",
+          "Jacksonville,_Florida/3",
+          "Huguenot/1",
+          "Islamism/1"
+        ],
+        "doc": "Fresno,_California/1",
+        "span": [
+          395,
+          426
+        ],
+        "prompt_sha256": "bce56de75a1e672a54d316756070166b8ae68f6d78b05451e385add2fe6e5647",
+        "tokens": 293,
+        "output_sha256": "8549a4db924cb0e1db177b2ebf9af4f1974e5e76120751b700100c64d0a5050b",
+        "answer_sha256": "6beb7920874ce48ac29be7fddcad8cc15ba850662a4e3eb38e10f515e4884cc7",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 8.93236,
+        "features": 24.007047,
+        "reader": 1.406718,
+        "rank": 0.69615,
+        "qwen": 527.437253,
+        "total": 562.479528
+      },
+      "max_abs_logit_error": 9.059906005859375e-06
+    },
+    {
+      "qid": "571cb27fdd7acb1400e4c132",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.054581,
+        "features": 24.47993,
+        "reader": 1.310316,
+        "rank": 0.638726,
+        "qwen": 486.631027,
+        "total": 523.11458
+      },
+      "match": {
+        "top5": [
+          "Oxygen/2",
+          "Oxygen/3",
+          "Oxygen/0",
+          "Oxygen/4",
+          "Oxygen/1"
+        ],
+        "doc": "Oxygen/2",
+        "span": [
+          680,
+          727
+        ],
+        "prompt_sha256": "3150440618795c7052ee163b5f8350c917e87ef643cf5eed2cd8b1d9d4c4ab1f",
+        "tokens": 261,
+        "output_sha256": "6eea5761bc7c030629aced860b85085b1bbd4c575df78e4e1ab1c31d779d2190",
+        "answer_sha256": "8b2610ccbf4b2ac51fcbb5a4eee26d6c6cb903d7f5ddc20aef7f45a3e676af87",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.127707,
+        "features": 23.589333,
+        "reader": 6.428141,
+        "rank": 0.668483,
+        "qwen": 526.749955,
+        "total": 566.563619
+      },
+      "max_abs_logit_error": 4.76837158203125e-06
+    },
+    {
+      "qid": "57263c78ec44d21400f3dc7e",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 17.40599,
+        "features": 41.939944,
+        "reader": 8.710369,
+        "rank": 0.982589,
+        "qwen": 747.745244,
+        "total": 816.784136
+      },
+      "match": {
+        "top5": [
+          "Packet_switching/1",
+          "Packet_switching/4",
+          "Packet_switching/2",
+          "Packet_switching/3",
+          "Packet_switching/0"
+        ],
+        "doc": "Packet_switching/3",
+        "span": [
+          781,
+          800
+        ],
+        "prompt_sha256": "cc9509e34bf598002dcff734bd7d500a23b3579b1e4fc0e15cec66852a711186",
+        "tokens": 258,
+        "output_sha256": "0c8e9e31d89f5bd5696ab1bd950ddb8fc819e45da550b3cdce7df929f24f997c",
+        "answer_sha256": "b73d77a0deb6ef54396d55b214caaeb64005af57837e53a108d1ae9abea81477",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 12.613678,
+        "features": 49.13118,
+        "reader": 3.718844,
+        "rank": 0.770473,
+        "qwen": 691.021743,
+        "total": 757.255918
+      },
+      "max_abs_logit_error": 6.67572021484375e-06
+    },
+    {
+      "qid": "57309921396df919000961f7",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 12.847468,
+        "features": 59.066963,
+        "reader": 1.468662,
+        "rank": 2.781279,
+        "qwen": 630.936902,
+        "total": 707.101274
+      },
+      "match": {
+        "top5": [
+          "United_Methodist_Church/0",
+          "United_Methodist_Church/1",
+          "United_Methodist_Church/2",
+          "United_Methodist_Church/3",
+          "United_Methodist_Church/4"
+        ],
+        "doc": "United_Methodist_Church/0",
+        "span": [
+          76,
+          97
+        ],
+        "prompt_sha256": "643c65434927f913877de8bfa20f795bc4ac0b68e167bf2c29d6a1fea118412b",
+        "tokens": 215,
+        "output_sha256": "099bf9fad0e26dc9cc14e1012368a36579c191b44ac4f4489e749455affbf67e",
+        "answer_sha256": "2d3b81142e38c0315ccb1bec7c45f017c4f179507eed52195cea47d068797a2c",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 24.608154,
+        "features": 37.176737,
+        "reader": 8.2152,
+        "rank": 0.68865,
+        "qwen": 771.89023,
+        "total": 842.578971
+      },
+      "max_abs_logit_error": 8.58306884765625e-06
+    },
+    {
+      "qid": "572f6a0ba23a5019007fc5ed",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 14.369818,
+        "features": 54.301331,
+        "reader": 16.562355,
+        "rank": 0.830191,
+        "qwen": 641.942821,
+        "total": 728.006516
+      },
+      "match": {
+        "top5": [
+          "Rhine/0",
+          "Rhine/1",
+          "Rhine/4",
+          "Rhine/2",
+          "Rhine/3"
+        ],
+        "doc": "Rhine/0",
+        "span": [
+          84,
+          103
+        ],
+        "prompt_sha256": "bb10ae97597852cd9cf67d670ef86be604f29e91a9ec785a3d2f48ed06b9c21d",
+        "tokens": 187,
+        "output_sha256": "ae0898810bacafee8a661624d45ee2a5a2b402b7bea2024bb1f1c22ef1a7c113",
+        "answer_sha256": "63152fb08f839e94b640d6cc51b7317045f46c99bcb1bc98b6568930c3a187bb",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 13.388061,
+        "features": 46.416747,
+        "reader": 3.60905,
+        "rank": 0.783281,
+        "qwen": 699.296717,
+        "total": 763.493856
+      },
+      "max_abs_logit_error": 5.7220458984375e-06
+    },
+    {
+      "qid": "5726534d708984140094c26f",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 13.586054,
+        "features": 42.438674,
+        "reader": 1.570572,
+        "rank": 0.776117,
+        "qwen": 652.356122,
+        "total": 710.727539
+      },
+      "match": {
+        "top5": [
+          "Black_Death/2",
+          "Black_Death/0",
+          "Black_Death/1",
+          "Immune_system/0",
+          "Black_Death/4"
+        ],
+        "doc": "Black_Death/2",
+        "span": [
+          236,
+          250
+        ],
+        "prompt_sha256": "e2e71b68aa1493e22f8c2a515cfd63cd81ac6b135ff5ebd77f43b9b833441e01",
+        "tokens": 261,
+        "output_sha256": "f5211288644d45d48f05100482c3e4945b00f9fb1baca415cbd33fc5a61b5e64",
+        "answer_sha256": "57d5d87604db0c82052fac2d82073c3c839560f7551fe26ec0e8f2c612290c4d",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.534636,
+        "features": 27.642379,
+        "reader": 6.693202,
+        "rank": 0.758554,
+        "qwen": 515.282224,
+        "total": 559.910995
+      },
+      "max_abs_logit_error": 4.76837158203125e-06
+    },
+    {
+      "qid": "572fffb404bcaa1900d76fef",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.602428,
+        "features": 26.094646,
+        "reader": 6.46052,
+        "rank": 0.687696,
+        "qwen": 524.813284,
+        "total": 568.658574
+      },
+      "match": {
+        "top5": [
+          "Rhine/3",
+          "Rhine/2",
+          "Black_Death/3",
+          "European_Union_law/0",
+          "Intergovernmental_Panel_on_Climate_Change/2"
+        ],
+        "doc": "Rhine/3",
+        "span": [
+          0,
+          84
+        ],
+        "prompt_sha256": "358e7d021eab011aca4d307cdf7c1ba3344a35883cab6fd8a553ed95fcb5e78e",
+        "tokens": 244,
+        "output_sha256": "59650237905e952fc2879141d13b543475c4bb5ea5efad2895309cd237649e28",
+        "answer_sha256": "0d5602964c3382ba542551b6922b27cc9ab0f8b3a59d48541c467c240ac3d982",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.407321,
+        "features": 26.794494,
+        "reader": 1.667904,
+        "rank": 0.731128,
+        "qwen": 543.588995,
+        "total": 582.189842
+      },
+      "max_abs_logit_error": 9.059906005859375e-06
+    },
+    {
+      "qid": "56f8ca289b226e1400dd1009",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.140838,
+        "features": 22.318237,
+        "reader": 1.36588,
+        "rank": 0.668742,
+        "qwen": 487.582869,
+        "total": 522.076566
+      },
+      "match": {
+        "top5": [
+          "Martin_Luther/4",
+          "Martin_Luther/3",
+          "Martin_Luther/2",
+          "American_Broadcasting_Company/1",
+          "Martin_Luther/0"
+        ],
+        "doc": "Martin_Luther/4",
+        "span": [
+          135,
+          148
+        ],
+        "prompt_sha256": "4e1eeebe67459e289aae4533805bf3a8dcb06c8ce5cf82e4e1d41c4f6c8cce03",
+        "tokens": 140,
+        "output_sha256": "0c8941a1309bb244fd1e1b446f960c5ea3ce107c2d78bd65253d41585ed111e2",
+        "answer_sha256": "1c41a1ce7b3acbb6892fedd9e9694e747ec981dcf5cce0e0651737d81fa14292",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.411485,
+        "features": 22.463859,
+        "reader": 20.160565,
+        "rank": 0.905073,
+        "qwen": 492.475166,
+        "total": 545.416148
+      },
+      "max_abs_logit_error": 6.198883056640625e-06
+    },
+    {
+      "qid": "57276166dd62a815002e9bda",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.389793,
+        "features": 25.320649,
+        "reader": 6.616758,
+        "rank": 0.734799,
+        "qwen": 552.724422,
+        "total": 595.786421
+      },
+      "match": {
+        "top5": [
+          "American_Broadcasting_Company/4",
+          "American_Broadcasting_Company/1",
+          "American_Broadcasting_Company/3",
+          "American_Broadcasting_Company/2",
+          "American_Broadcasting_Company/0"
+        ],
+        "doc": "American_Broadcasting_Company/4",
+        "span": [
+          776,
+          787
+        ],
+        "prompt_sha256": "151287e05cea04749677d22900e2e227dd085267ce38a265a11ae48e25ff0329",
+        "tokens": 268,
+        "output_sha256": "944db366b4120565d60127f6924babe51dbe44ee9c56ad31158815eb8afb74a5",
+        "answer_sha256": "453c42288651f3d4c6e1b7ea41594146c307dac0de45ee97a4d9c6f75cee56be",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 10.411228,
+        "features": 26.270271,
+        "reader": 1.387736,
+        "rank": 0.638933,
+        "qwen": 526.729991,
+        "total": 565.438159
+      },
+      "max_abs_logit_error": 5.7220458984375e-06
+    },
+    {
+      "qid": "5725c337271a42140099d163",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.065064,
+        "features": 25.664532,
+        "reader": 1.408747,
+        "rank": 0.644302,
+        "qwen": 553.656248,
+        "total": 590.438893
+      },
+      "match": {
+        "top5": [
+          "Ctenophora/3",
+          "Ctenophora/0",
+          "Ctenophora/2",
+          "Ctenophora/4",
+          "Ctenophora/1"
+        ],
+        "doc": "Ctenophora/0",
+        "span": [
+          400,
+          413
+        ],
+        "prompt_sha256": "a398240001664f463e8d2fdd47cf437c0a99744f13af5cdb406223e6a412c34e",
+        "tokens": 257,
+        "output_sha256": "be8ab2d178be553382aa27757829a6cbc1bf34520bb0bfd33e367176e646bab4",
+        "answer_sha256": "52d8fb7a62e8f0f7706c842f9b03bf295083a30c47c2ff94e417e9f7c4dbf76f",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 10.241692,
+        "features": 29.796502,
+        "reader": 6.847728,
+        "rank": 0.714277,
+        "qwen": 501.887049,
+        "total": 549.487248
+      },
+      "max_abs_logit_error": 6.67572021484375e-06
+    },
+    {
+      "qid": "5725bae289a1e219009abd91",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 9.715229,
+        "features": 26.254734,
+        "reader": 6.465394,
+        "rank": 0.756312,
+        "qwen": 511.7504,
+        "total": 554.942069
+      },
+      "match": {
+        "top5": [
+          "Ctenophora/3",
+          "Ctenophora/1",
+          "Ctenophora/2",
+          "Ctenophora/0",
+          "Ctenophora/4"
+        ],
+        "doc": "Ctenophora/2",
+        "span": [
+          235,
+          251
+        ],
+        "prompt_sha256": "73bd4a36a853bb2c0421431121fc8b199e7466418c60df24f19b1d0fbee62618",
+        "tokens": 251,
+        "output_sha256": "32526e565035da53d62e6894fa77d5fa01bfcf1fa0bedc63fabdfa57ac8e034b",
+        "answer_sha256": "e206cef98d254c0292aec0922d4397f2d9cb0ccbe304eb083935ad6d247568e1",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.16528,
+        "features": 25.824641,
+        "reader": 1.446371,
+        "rank": 0.745751,
+        "qwen": 529.482322,
+        "total": 566.664365
+      },
+      "max_abs_logit_error": 3.814697265625e-06
+    },
+    {
+      "qid": "5727213c708984140094da37",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.376749,
+        "features": 27.491898,
+        "reader": 1.404129,
+        "rank": 0.69352,
+        "qwen": 525.04081,
+        "total": 565.007106
+      },
+      "match": {
+        "top5": [
+          "Civil_disobedience/0",
+          "Computational_complexity_theory/4",
+          "Doctor_Who/4",
+          "Geology/3",
+          "Harvard_University/4"
+        ],
+        "doc": "Civil_disobedience/0",
+        "span": [
+          441,
+          459
+        ],
+        "prompt_sha256": "564ebe8d70de23fba2161828c90a2fa8961e66e161d676b5d4904d9bef9a573b",
+        "tokens": 259,
+        "output_sha256": "fbde469e19aac2f0305d764b97c00b2c1e8704b1bee4d0c6ec60a3f6241b70e8",
+        "answer_sha256": "8591aa45dae37e362cc9d5fba5806bcb3aa9ed1e2ac073a88f9cf2e665dbf507",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.039958,
+        "features": 26.006704,
+        "reader": 6.657317,
+        "rank": 0.770633,
+        "qwen": 510.016669,
+        "total": 552.491281
+      },
+      "max_abs_logit_error": 6.67572021484375e-06
+    },
+    {
+      "qid": "5726a8d4dd62a815002e8c35",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 9.851162,
+        "features": 27.41195,
+        "reader": 7.113319,
+        "rank": 0.705932,
+        "qwen": 505.922076,
+        "total": 551.004439
+      },
+      "match": {
+        "top5": [
+          "Genghis_Khan/0",
+          "Genghis_Khan/1",
+          "Doctor_Who/2",
+          "French_and_Indian_War/3",
+          "Genghis_Khan/4"
+        ],
+        "doc": "Genghis_Khan/0",
+        "span": [
+          187,
+          246
+        ],
+        "prompt_sha256": "6e6bbba26dead52e2db367aec9ed7c966b9a4cc0ab824fc8cfac43ef5ddd45de",
+        "tokens": 281,
+        "output_sha256": "a3ce92026812d00fc1efc57f6a89d6fd48f02019d11224e07b3e95f198097e8b",
+        "answer_sha256": "40041d6c474a5f8a28718f689a83f7fc41d67cdddd009e60f32f59f83c2b312e",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 8.878605,
+        "features": 25.269935,
+        "reader": 1.332328,
+        "rank": 0.740433,
+        "qwen": 505.645451,
+        "total": 541.866752
+      },
+      "max_abs_logit_error": 5.7220458984375e-06
+    },
+    {
+      "qid": "572650325951b619008f6faa",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.11437,
+        "features": 25.573099,
+        "reader": 1.387311,
+        "rank": 0.677184,
+        "qwen": 508.595345,
+        "total": 546.347309
+      },
+      "match": {
+        "top5": [
+          "1973_oil_crisis/3",
+          "Intergovernmental_Panel_on_Climate_Change/4",
+          "1973_oil_crisis/1",
+          "Scottish_Parliament/3",
+          "Economic_inequality/3"
+        ],
+        "doc": "1973_oil_crisis/3",
+        "span": [
+          211,
+          312
+        ],
+        "prompt_sha256": "3f186a3d78dc8f1ecb2e9501385763601400b637c1a4824dcf9527d628b477ca",
+        "tokens": 305,
+        "output_sha256": "e19219b17e4a75af24f7c75595fc2b9b9aa56e4f5defe24c94ab22decd5bca29",
+        "answer_sha256": "76d9fa3800bc76b5df7a5be5065c25ca8c362a9d2309e456c1c9d0c2784de62b",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.267891,
+        "features": 25.709611,
+        "reader": 6.688206,
+        "rank": 0.765058,
+        "qwen": 485.536907,
+        "total": 527.967673
+      },
+      "max_abs_logit_error": 7.62939453125e-06
+    },
+    {
+      "qid": "5727aec03acd2414000de994",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 8.932102,
+        "features": 29.78181,
+        "reader": 7.458699,
+        "rank": 0.682295,
+        "qwen": 578.72766,
+        "total": 625.582566
+      },
+      "match": {
+        "top5": [
+          "Harvard_University/0",
+          "University_of_Chicago/2",
+          "Newcastle_upon_Tyne/4",
+          "University_of_Chicago/0",
+          "Harvard_University/1"
+        ],
+        "doc": "Harvard_University/0",
+        "span": [
+          20,
+          34
+        ],
+        "prompt_sha256": "066452b2a024db9e56c3f42649f0f26420ad2a2873ca13b40ae4a4581d76e20a",
+        "tokens": 180,
+        "output_sha256": "278cedb2a2b556a069ba2d27153f75b604eebcb10b42efbe799b07928f0deaf5",
+        "answer_sha256": "37e2ee548b18b741a9fdf370fb1af6e773a46595640f023948d19fcc4e207237",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 11.686131,
+        "features": 35.143615,
+        "reader": 1.511666,
+        "rank": 0.791813,
+        "qwen": 676.579163,
+        "total": 725.712388
+      },
+      "max_abs_logit_error": 1.430511474609375e-05
+    },
+    {
+      "qid": "57308f6b8ab72b1400f9c581",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 14.124835,
+        "features": 38.557415,
+        "reader": 1.39154,
+        "rank": 0.766997,
+        "qwen": 613.837687,
+        "total": 668.678474
+      },
+      "match": {
+        "top5": [
+          "Imperialism/1",
+          "Genghis_Khan/4",
+          "Yuan_dynasty/4",
+          "Normans/0",
+          "French_and_Indian_War/1"
+        ],
+        "doc": "Imperialism/1",
+        "span": [
+          697,
+          753
+        ],
+        "prompt_sha256": "676addedc1afdd811181c1ecc33c09e9188fe118ad2f889b54ab7e8df5e03265",
+        "tokens": 267,
+        "output_sha256": "5c6b73561362f2d28055c073aab197a951c6a0ed9d11a8f7661540c457226f7d",
+        "answer_sha256": "d7311879528971648aa0e0e59bf82c4e6078a930812ab389caa4851e8aa3d33c",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 11.993232,
+        "features": 35.790158,
+        "reader": 8.390712,
+        "rank": 0.742929,
+        "qwen": 669.088345,
+        "total": 726.005376
+      },
+      "max_abs_logit_error": 9.059906005859375e-06
+    },
+    {
+      "qid": "572648e8dd62a815002e8078",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 18.011559,
+        "features": 38.898088,
+        "reader": 9.401072,
+        "rank": 2.851818,
+        "qwen": 773.127614,
+        "total": 842.290151
+      },
+      "match": {
+        "top5": [
+          "Ctenophora/2",
+          "Ctenophora/0",
+          "Ctenophora/3",
+          "Ctenophora/4",
+          "Chloroplast/1"
+        ],
+        "doc": "Ctenophora/2",
+        "span": [
+          389,
+          518
+        ],
+        "prompt_sha256": "472e6cce7a7688c2d6247675ef357fa77241819439c53972e0ad12c5237f0c5d",
+        "tokens": 318,
+        "output_sha256": "c9dc1c4ac2ae755ca47f37a258c2614986592fe32e24e29416dfbcbb9e405114",
+        "answer_sha256": "2e5450fee9427c98f4cd56759db5226cc96dd40794a07e87c5bbf2a3a8f75af7",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 11.85734,
+        "features": 46.469665,
+        "reader": 3.598626,
+        "rank": 0.724944,
+        "qwen": 627.605942,
+        "total": 690.256517
+      },
+      "max_abs_logit_error": 4.76837158203125e-06
+    },
+    {
+      "qid": "56bec6ac3aeaaa14008c9400",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 12.728855,
+        "features": 55.385008,
+        "reader": 3.836712,
+        "rank": 2.65625,
+        "qwen": 626.01179,
+        "total": 700.618615
+      },
+      "match": {
+        "top5": [
+          "Super_Bowl_50/3",
+          "Doctor_Who/2",
+          "Packet_switching/3",
+          "American_Broadcasting_Company/4",
+          "Newcastle_upon_Tyne/3"
+        ],
+        "doc": "Super_Bowl_50/3",
+        "span": [
+          169,
+          175
+        ],
+        "prompt_sha256": "d0bf5e807f327a4b091507cfd5589ce8a2cc68c2bdaee393e7d8509534709860",
+        "tokens": 136,
+        "output_sha256": "e794ff669b3fd050175375b19735eea2430bd570f6f01b1d4c975c232dbd63f4",
+        "answer_sha256": "a7ba4bff300e6bb048b718ebe256b9f144f912b45ca6eba8ccac809e2ff13123",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 11.994635,
+        "features": 51.678671,
+        "reader": 15.779425,
+        "rank": 2.769675,
+        "qwen": 613.299384,
+        "total": 695.52179
+      },
+      "max_abs_logit_error": 1.0251998901367188e-05
+    },
+    {
+      "qid": "56e0d6cf231d4119001ac424",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 9.366579,
+        "features": 24.827157,
+        "reader": 6.606902,
+        "rank": 0.685028,
+        "qwen": 491.481272,
+        "total": 532.966938
+      },
+      "match": {
+        "top5": [
+          "Nikola_Tesla/1",
+          "Nikola_Tesla/0",
+          "Nikola_Tesla/2",
+          "Apollo_program/0",
+          "1973_oil_crisis/4"
+        ],
+        "doc": "Nikola_Tesla/1",
+        "span": [
+          277,
+          318
+        ],
+        "prompt_sha256": "8c9e34c7ded7160207d1216614bcbf60e27eb85c8975760b0ecb00369fcf5b0b",
+        "tokens": 224,
+        "output_sha256": "1000a7049ddaea90e2641edf80b249cfe465379fdbe9c4ed05a1bc1f3fbffded",
+        "answer_sha256": "a68410230573654ff87f97ccb91950e0a980fc5550f53441e6d9a4011754e9ff",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.192429,
+        "features": 24.0336,
+        "reader": 1.438995,
+        "rank": 0.683925,
+        "qwen": 506.908252,
+        "total": 542.257201
+      },
+      "max_abs_logit_error": 7.3909759521484375e-06
+    },
+    {
+      "qid": "571144d1a58dae1900cd6d70",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 10.322808,
+        "features": 26.932186,
+        "reader": 1.439328,
+        "rank": 0.631471,
+        "qwen": 481.639878,
+        "total": 520.965671
+      },
+      "match": {
+        "top5": [
+          "Steam_engine/0",
+          "Steam_engine/3",
+          "Steam_engine/4",
+          "Steam_engine/2",
+          "Steam_engine/1"
+        ],
+        "doc": "Steam_engine/0",
+        "span": [
+          544,
+          580
+        ],
+        "prompt_sha256": "f5c15b8c247b1248b89ea1df5df88cc060516af4733fd3e1d9b66c691b6b3357",
+        "tokens": 199,
+        "output_sha256": "2eb902474038407b8419e64fe63988aae0ced13b6f8dc7e84aba2e9fec8d6f3d",
+        "answer_sha256": "aa8573fb8b4082461baa241b8ff8b98520b94017d8a52ce28a8bc466605a0900",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.092369,
+        "features": 25.987348,
+        "reader": 7.178562,
+        "rank": 0.867892,
+        "qwen": 500.296405,
+        "total": 543.422576
+      },
+      "max_abs_logit_error": 5.7220458984375e-06
+    },
+    {
+      "qid": "5729582b1d046914007792e5",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 11.282083,
+        "features": 23.057989,
+        "reader": 6.407595,
+        "rank": 0.658142,
+        "qwen": 505.401876,
+        "total": 546.807685
+      },
+      "match": {
+        "top5": [
+          "Chloroplast/1",
+          "Ctenophora/2",
+          "Chloroplast/3",
+          "Geology/1",
+          "Oxygen/0"
+        ],
+        "doc": "Ctenophora/2",
+        "span": [
+          639,
+          645
+        ],
+        "prompt_sha256": "a02cc4bf43eb47e0a42978562ab41f5533e6142a0a9ddbe5bfa35686a7f482e3",
+        "tokens": 174,
+        "output_sha256": "b1b7c049d07fb38c6760b28816547e0781752a4225400f16d21eb8ba2b85b09a",
+        "answer_sha256": "92b945400e6f9b94a2deb9bb773cf012247078d94b97e8328a2853cac82b56d6",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 8.623313,
+        "features": 23.134038,
+        "reader": 1.366848,
+        "rank": 0.685483,
+        "qwen": 506.848238,
+        "total": 540.65792
+      },
+      "max_abs_logit_error": 5.0067901611328125e-06
+    },
+    {
+      "qid": "5725c604271a42140099d189",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.248055,
+        "features": 25.383785,
+        "reader": 1.429327,
+        "rank": 0.723897,
+        "qwen": 511.588844,
+        "total": 548.373908
+      },
+      "match": {
+        "top5": [
+          "Apollo_program/0",
+          "Apollo_program/2",
+          "Apollo_program/4",
+          "Apollo_program/1",
+          "Nikola_Tesla/1"
+        ],
+        "doc": "Apollo_program/0",
+        "span": [
+          692,
+          709
+        ],
+        "prompt_sha256": "5c394f47cd1e92c391cb06c915234eac42eae4abe356a8e8154104c6311972f7",
+        "tokens": 270,
+        "output_sha256": "c3de44e8c79b78d9d7f103e8c2f98cfe9c94fc0bac6e4e39eefc4adc864e0d6f",
+        "answer_sha256": "60f3dd89325dd802add3200c9b3a5f8b77820347ea0cff11355d63586df06833",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 8.876873,
+        "features": 22.593373,
+        "reader": 6.657759,
+        "rank": 0.709987,
+        "qwen": 518.750008,
+        "total": 557.588
+      },
+      "max_abs_logit_error": 5.513429641723633e-06
+    },
+    {
+      "qid": "5726acc1f1498d1400e8e6cc",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 9.184114,
+        "features": 25.464649,
+        "reader": 6.646544,
+        "rank": 0.664396,
+        "qwen": 481.920589,
+        "total": 523.880292
+      },
+      "match": {
+        "top5": [
+          "Genghis_Khan/1",
+          "Genghis_Khan/0",
+          "Genghis_Khan/3",
+          "Genghis_Khan/2",
+          "Yuan_dynasty/1"
+        ],
+        "doc": "Genghis_Khan/1",
+        "span": [
+          533,
+          544
+        ],
+        "prompt_sha256": "b2ecca0a48103345b4d3129bdea27481d224762938ea8cf396f9b0ced235d585",
+        "tokens": 272,
+        "output_sha256": "f2d5b4a9f5dd66322f12f69b9a010676e7c4f406852d964fdb051643e28e2496",
+        "answer_sha256": "cdd4c2fed1e300b0e5bb3d7b1dc65613ec5e24d597e853cefc439f34c79b77cf",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.220733,
+        "features": 25.566955,
+        "reader": 1.41835,
+        "rank": 0.704881,
+        "qwen": 532.005052,
+        "total": 568.915971
+      },
+      "max_abs_logit_error": 7.152557373046875e-06
+    },
+    {
+      "qid": "56d9c455dc89441400fdb7c5",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.825555,
+        "features": 21.519282,
+        "reader": 1.385065,
+        "rank": 0.674312,
+        "qwen": 537.307813,
+        "total": 570.712027
+      },
+      "match": {
+        "top5": [
+          "Super_Bowl_50/3",
+          "Nikola_Tesla/3",
+          "University_of_Chicago/4",
+          "Nikola_Tesla/0",
+          "American_Broadcasting_Company/4"
+        ],
+        "doc": "Super_Bowl_50/3",
+        "span": [
+          0,
+          91
+        ],
+        "prompt_sha256": "9b23d163125407eba475f56fba1efcdfd4aed09b53441b68d2f3252b29da9f89",
+        "tokens": 180,
+        "output_sha256": "28981a5ecd42cb539389c9ec480d11199b8918ce7965ed09400bc9515306ccc5",
+        "answer_sha256": "298338001a3b9343270b9beda3e1424c6a9b67842af3fd58d7c16ac82980eb2f",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 10.034266,
+        "features": 22.140656,
+        "reader": 6.258844,
+        "rank": 0.681108,
+        "qwen": 510.016193,
+        "total": 549.131067
+      },
+      "max_abs_logit_error": 9.179115295410156e-06
+    },
+    {
+      "qid": "572fc8a904bcaa1900d76d21",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.471588,
+        "features": 27.808428,
+        "reader": 6.426747,
+        "rank": 0.678187,
+        "qwen": 490.96896,
+        "total": 536.35391
+      },
+      "match": {
+        "top5": [
+          "Construction/4",
+          "Warsaw/3",
+          "Economic_inequality/4",
+          "Imperialism/0",
+          "Harvard_University/4"
+        ],
+        "doc": "Construction/4",
+        "span": [
+          862,
+          902
+        ],
+        "prompt_sha256": "3548cf05eae33f3c1a9485e5835a7f6c4a8bf7b0583bd57c968f0f94fd897dd0",
+        "tokens": 181,
+        "output_sha256": "50d4696f7043b8732ff0458a1a3b16b528967f3f10c1320a30ea318622214567",
+        "answer_sha256": "ebe8e167d32e45c22f213750a24daea43a6e1d6ebe74a146b3117e042e20f56d",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.486246,
+        "features": 26.46449,
+        "reader": 1.278479,
+        "rank": 0.656972,
+        "qwen": 511.89465,
+        "total": 549.780837
+      },
+      "max_abs_logit_error": 6.4373016357421875e-06
+    },
+    {
+      "qid": "5705f7c875f01819005e77de",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 11.764303,
+        "features": 24.597672,
+        "reader": 1.322259,
+        "rank": 0.716897,
+        "qwen": 527.055272,
+        "total": 565.456403
+      },
+      "match": {
+        "top5": [
+          "Southern_California/0",
+          "Southern_California/1",
+          "Fresno,_California/1",
+          "Fresno,_California/0",
+          "Southern_California/3"
+        ],
+        "doc": "Southern_California/1",
+        "span": [
+          702,
+          727
+        ],
+        "prompt_sha256": "bcbfd3da8e7ff2f5efc1561e416487b2866f7e312a6141e03aece4940ac1d2bf",
+        "tokens": 298,
+        "output_sha256": "44b32c1c0b3f094121f5b280242e8fc68a46171733b0e15f5e8c4cb432fc7ae7",
+        "answer_sha256": "e9c649cac8aca4db643e69ac74c7f6b7e981a756c179e9afeb8b2f3f37152b1c",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.438359,
+        "features": 25.654721,
+        "reader": 6.856979,
+        "rank": 0.748792,
+        "qwen": 527.706357,
+        "total": 570.405208
+      },
+      "max_abs_logit_error": 1.1205673217773438e-05
+    },
+    {
+      "qid": "56e0d6cf231d4119001ac420",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 9.281073,
+        "features": 19.632858,
+        "reader": 6.457276,
+        "rank": 0.67485,
+        "qwen": 495.336203,
+        "total": 531.38226
+      },
+      "match": {
+        "top5": [
+          "Nikola_Tesla/1",
+          "Nikola_Tesla/0",
+          "Nikola_Tesla/2",
+          "Nikola_Tesla/4",
+          "Nikola_Tesla/3"
+        ],
+        "doc": "Nikola_Tesla/0",
+        "span": [
+          643,
+          657
+        ],
+        "prompt_sha256": "49d36998f46e69a300f0162ae6c187a26e9468373822b1283e4c9797b1db4e7e",
+        "tokens": 182,
+        "output_sha256": "6957972307c936b65ed62f2d9ad4bb8c97d2874b4d04fb54a172fcbfb1472bfb",
+        "answer_sha256": "4526e9f7b311730bbfd4d9bf552cd9e65caa32523a95fb566a46ee1e428feae1",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.157651,
+        "features": 20.451586,
+        "reader": 1.413629,
+        "rank": 0.678309,
+        "qwen": 599.853579,
+        "total": 631.554754
+      },
+      "max_abs_logit_error": 9.5367431640625e-06
+    },
+    {
+      "qid": "5726a299dd62a815002e8b9e",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 13.2479,
+        "features": 41.228624,
+        "reader": 1.510718,
+        "rank": 0.751787,
+        "qwen": 657.889774,
+        "total": 714.628803
+      },
+      "match": {
+        "top5": [
+          "European_Union_law/3",
+          "European_Union_law/0",
+          "European_Union_law/1",
+          "European_Union_law/4",
+          "European_Union_law/2"
+        ],
+        "doc": "European_Union_law/3",
+        "span": [
+          52,
+          68
+        ],
+        "prompt_sha256": "024a557d5d1660be1a1de9ae3ee96699e99072e82cd03e3e5a708ed76bcd94c5",
+        "tokens": 191,
+        "output_sha256": "556cdbb817d504542cf983071418cd7605472a16f1700e680aa8a0d742e9d817",
+        "answer_sha256": "5f5cc8245c0ca84e55ef05351a58b9c235d2383090c10fc4f476431fb3056e72",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 12.062112,
+        "features": 36.582561,
+        "reader": 6.772644,
+        "rank": 0.650166,
+        "qwen": 689.590333,
+        "total": 745.657816
+      },
+      "max_abs_logit_error": 6.67572021484375e-06
+    },
+    {
+      "qid": "572a18a4af94a219006aa7e2",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 14.27826,
+        "features": 38.660243,
+        "reader": 7.01421,
+        "rank": 0.72673,
+        "qwen": 697.3806,
+        "total": 758.060043
+      },
+      "match": {
+        "top5": [
+          "Economic_inequality/4",
+          "Economic_inequality/3",
+          "1973_oil_crisis/1",
+          "Economic_inequality/0",
+          "Economic_inequality/1"
+        ],
+        "doc": "Economic_inequality/4",
+        "span": [
+          427,
+          473
+        ],
+        "prompt_sha256": "be9f12066c6ceb191efb8911619b99683e883a8f589cbc10976639afa764e606",
+        "tokens": 251,
+        "output_sha256": "3a7060f2b547564d51133996888838037b58d3befca9305178af64634caf211f",
+        "answer_sha256": "b400ff9a30dea285e1bb4ddd53fe6d029bcefd34fd007bd5ff2fa0b0044fe831",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 16.130273,
+        "features": 53.457892,
+        "reader": 3.671832,
+        "rank": 0.758833,
+        "qwen": 800.430063,
+        "total": 874.448893
+      },
+      "max_abs_logit_error": 1.1444091796875e-05
+    },
+    {
+      "qid": "572940973f37b319004781a5",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 12.779772,
+        "features": 47.12516,
+        "reader": 3.583436,
+        "rank": 0.748684,
+        "qwen": 696.344165,
+        "total": 760.581217
+      },
+      "match": {
+        "top5": [
+          "Intergovernmental_Panel_on_Climate_Change/2",
+          "Intergovernmental_Panel_on_Climate_Change/4",
+          "Intergovernmental_Panel_on_Climate_Change/0",
+          "Intergovernmental_Panel_on_Climate_Change/3",
+          "Civil_disobedience/2"
+        ],
+        "doc": "Intergovernmental_Panel_on_Climate_Change/2",
+        "span": [
+          366,
+          375
+        ],
+        "prompt_sha256": "e1c26ffbe49f8acd49f375239168d7096a649ea434bc06e5364d26639018fc04",
+        "tokens": 251,
+        "output_sha256": "97a0db1b8584d94d5f87d4477cc08b128cf9759640d51d48537b53e6a136bf35",
+        "answer_sha256": "96b2efd930cd0098492d32cdb6a54c95cd9e1ee58baa43f1218adec2ebddc449",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 12.469957,
+        "features": 36.742211,
+        "reader": 7.325378,
+        "rank": 0.742461,
+        "qwen": 691.755232,
+        "total": 749.035239
+      },
+      "max_abs_logit_error": 9.5367431640625e-06
+    },
+    {
+      "qid": "573093598ab72b1400f9c5af",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 13.287932,
+        "features": 58.184283,
+        "reader": 16.333173,
+        "rank": 2.893633,
+        "qwen": 605.800483,
+        "total": 696.499504
+      },
+      "match": {
+        "top5": [
+          "Imperialism/2",
+          "Yuan_dynasty/2",
+          "Imperialism/3",
+          "Imperialism/1",
+          "Imperialism/0"
+        ],
+        "doc": "Imperialism/2",
+        "span": [
+          37,
+          84
+        ],
+        "prompt_sha256": "8bf597cf467163ebad7c8869951a48f987a6b2197a65060abf503849e1570cb4",
+        "tokens": 187,
+        "output_sha256": "ce9e64b9f6f5091158c9ba8d0a57ffede66bb2ca7905f29eda1b785749b345f4",
+        "answer_sha256": "d9983b02f68979f68f5a4fb9b7689be278e54b27938da4ff9c4469b717ea2a6a",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 10.564151,
+        "features": 28.853348,
+        "reader": 1.572349,
+        "rank": 0.64778,
+        "qwen": 537.994146,
+        "total": 579.631774
+      },
+      "max_abs_logit_error": 6.198883056640625e-06
+    },
+    {
+      "qid": "5725f00938643c19005aced7",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.915776,
+        "features": 29.617,
+        "reader": 1.497625,
+        "rank": 0.711146,
+        "qwen": 491.345019,
+        "total": 533.086566
+      },
+      "match": {
+        "top5": [
+          "Fresno,_California/1",
+          "University_of_Chicago/1",
+          "Harvard_University/4",
+          "Pharmacy/1",
+          "American_Broadcasting_Company/2"
+        ],
+        "doc": "Fresno,_California/1",
+        "span": [
+          55,
+          83
+        ],
+        "prompt_sha256": "e4dda15b3eb5d725e394f26b9cf63dba9d41635edc221685d2753bb851a84a68",
+        "tokens": 201,
+        "output_sha256": "9d7bb45ae578c608b4701dd5274a89d23891fc14306746e7ae08947868bb4d7f",
+        "answer_sha256": "7355d5a0408b327c8ba74b6d8726502c797f825ab10882ddb1cd0368c79365c1",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 8.924786,
+        "features": 28.197255,
+        "reader": 6.774826,
+        "rank": 0.736799,
+        "qwen": 503.606852,
+        "total": 548.240518
+      },
+      "max_abs_logit_error": 4.76837158203125e-06
+    }
+  ],
+  "offset": 18,
+  "count": 128,
+  "summary": {
+    "search": {
+      "native_ms": 10.2886885,
+      "scan_ms": 10.0844755,
+      "paired_speedup": 1.0162112059597312,
+      "paired_ci95": [
+        0.9536613515577569,
+        1.0828215374749894
+      ],
+      "paired_saved_ms": 0.14878599999999942
+    },
+    "features": {
+      "native_ms": 26.366775500000003,
+      "scan_ms": 26.5596945,
+      "paired_speedup": 0.9986870369848915,
+      "paired_ci95": [
+        0.9840703092997991,
+        1.02106918873928
+      ],
+      "paired_saved_ms": -0.032668999999998505
+    },
+    "reader": {
+      "native_ms": 6.761098499999999,
+      "scan_ms": 1.4358675,
+      "paired_speedup": 4.689653676524787,
+      "paired_ci95": [
+        4.605608378954251,
+        4.752376538808878
+      ],
+      "paired_saved_ms": 5.2636935000000005
+    },
+    "rank": {
+      "native_ms": 0.730963,
+      "scan_ms": 0.7158454999999999,
+      "paired_speedup": 1.0264535683032774,
+      "paired_ci95": [
+        1.000735966335641,
+        1.0444903521705349
+      ],
+      "paired_saved_ms": 0.018437499999999885
+    },
+    "qwen": {
+      "native_ms": 518.5781105,
+      "scan_ms": 524.902769,
+      "paired_speedup": 1.0017076022665987,
+      "paired_ci95": [
+        0.9834064865994984,
+        1.015229366789196
+      ],
+      "paired_saved_ms": 0.8571030000000519
+    },
+    "total": {
+      "native_ms": 562.2641585,
+      "scan_ms": 561.817397,
+      "paired_speedup": 1.0129983451576599,
+      "paired_ci95": [
+        0.997523247634248,
+        1.028350905371925
+      ],
+      "paired_saved_ms": 7.159207999999978
+    }
+  }
+}

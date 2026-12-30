@@ -1,0 +1,774 @@
+{
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "triton": "3.8.0",
+  "cuda": "13.0",
+  "models": {
+    "intfloat/multilingual-e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "Qwen/Qwen3-0.6B": "c1899de289a04d12100db370d81485cdf75e47ca"
+  },
+  "gdn_checkpoint": "fa1c511ed6e6f5625cd726d39ce2e239c8d95c17ae395746d61f43f074df53b1",
+  "revision": "10e84c49c62a703744e15477894e10e5ecda8035",
+  "index_shape": [
+    240,
+    384
+  ],
+  "warmup": 2,
+  "qwen_tokens": 12,
+  "seed": 20261230,
+  "e5_qwen_dtype": "float16",
+  "gdn_dtype": "float32",
+  "rows": [
+    {
+      "qid": "573088da069b53140083216c",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 17.602962,
+        "features": 61.868887,
+        "reader": 15.851385,
+        "rank": 1.276474,
+        "qwen": 644.877497,
+        "total": 741.477205
+      },
+      "match": {
+        "top5": [
+          "Imperialism/0",
+          "University_of_Chicago/0",
+          "University_of_Chicago/3",
+          "Harvard_University/4",
+          "Huguenot/1"
+        ],
+        "doc": "Imperialism/0",
+        "span": [
+          410,
+          457
+        ],
+        "prompt_sha256": "8b933537bfc7b84b07ca130e95594ed87e118b1b145172ad762b204f5c579b16",
+        "tokens": 240,
+        "output_sha256": "117d3c6d6ca668e2e0fb7a9158e058c1154d12df18a7020afa71da1e3c9270f9",
+        "answer_sha256": "ebb6dd430baeb2cc4e9fe654eec1bf31748e31c88ceaa0cb7b400c93bc2224a7",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 11.404701,
+        "features": 47.236886,
+        "reader": 3.601118,
+        "rank": 0.804004,
+        "qwen": 674.368319,
+        "total": 737.415028
+      },
+      "max_abs_logit_error": 5.5730342864990234e-06
+    },
+    {
+      "qid": "572a020f6aef051400155199",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 12.731184,
+        "features": 34.866925,
+        "reader": 1.510362,
+        "rank": 0.754778,
+        "qwen": 632.000857,
+        "total": 681.864106
+      },
+      "match": {
+        "top5": [
+          "Amazon_rainforest/3",
+          "Intergovernmental_Panel_on_Climate_Change/4",
+          "Intergovernmental_Panel_on_Climate_Change/1",
+          "Black_Death/2",
+          "Chloroplast/3"
+        ],
+        "doc": "Amazon_rainforest/3",
+        "span": [
+          144,
+          174
+        ],
+        "prompt_sha256": "2e1afdedbac1ec924e3685e64660955cd0e86ff564bc6a8aba1509ded3e156f6",
+        "tokens": 249,
+        "output_sha256": "19d0f5515f43904d43ee460466180dd1ed4833ffe91999adf9058d5ff1970efb",
+        "answer_sha256": "0ec0062ff206cd8a6add4c8e479bac639cd88795f9691afb917d78db3fbf2ad8",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 11.628269,
+        "features": 48.201184,
+        "reader": 14.854988,
+        "rank": 0.74354,
+        "qwen": 750.505789,
+        "total": 825.93377
+      },
+      "max_abs_logit_error": 6.67572021484375e-06
+    },
+    {
+      "qid": "572fdb17b2c2fd140056851d",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 16.963503,
+        "features": 40.931153,
+        "reader": 8.787355,
+        "rank": 0.866427,
+        "qwen": 685.830426,
+        "total": 753.378864
+      },
+      "match": {
+        "top5": [
+          "Scottish_Parliament/4",
+          "Scottish_Parliament/1",
+          "Scottish_Parliament/2",
+          "Scottish_Parliament/0",
+          "Scottish_Parliament/3"
+        ],
+        "doc": "Scottish_Parliament/1",
+        "span": [
+          415,
+          447
+        ],
+        "prompt_sha256": "58284aa4758073632221a700c06c2d440b0a5ec1cc8af77a35ac2d891e6d7816",
+        "tokens": 253,
+        "output_sha256": "5cb47d771141922cc667eff02af930838ef75d619a55dbfb9b546050bdae7951",
+        "answer_sha256": "3b316e63a1a06f3f685d5771d66f2e4d0d38e58c92296cb58b70987ded789b23",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 11.755795,
+        "features": 36.428821,
+        "reader": 1.575951,
+        "rank": 0.782924,
+        "qwen": 660.946141,
+        "total": 711.489632
+      },
+      "max_abs_logit_error": 5.21540641784668e-06
+    },
+    {
+      "qid": "57296d1b1d0469140077940e",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 14.709051,
+        "features": 34.664624,
+        "reader": 1.666604,
+        "rank": 0.773089,
+        "qwen": 639.312252,
+        "total": 691.12562
+      },
+      "match": {
+        "top5": [
+          "Chloroplast/4",
+          "Chloroplast/0",
+          "Chloroplast/2",
+          "Chloroplast/3",
+          "Chloroplast/1"
+        ],
+        "doc": "Chloroplast/4",
+        "span": [
+          554,
+          567
+        ],
+        "prompt_sha256": "73dcff1c13ae3b878e7be8d99fb1c459ba82f7c19dd20d328993e5b1311e27f0",
+        "tokens": 175,
+        "output_sha256": "24a30e018a3224432ab9b83e790045575f047816c9c84f534bcce5c91583fd73",
+        "answer_sha256": "4415e18189a0f5f104adbc163e7faa5ac872ba11b6ddb51eb7bd8f7b49989b2b",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 11.786184,
+        "features": 44.658552,
+        "reader": 9.406801,
+        "rank": 0.702347,
+        "qwen": 493.27501,
+        "total": 559.828894
+      },
+      "max_abs_logit_error": 1.049041748046875e-05
+    },
+    {
+      "qid": "570d2f5bfed7b91900d45ccf",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.798963,
+        "features": 27.079289,
+        "reader": 8.157106,
+        "rank": 0.773005,
+        "qwen": 492.813693,
+        "total": 539.622056
+      },
+      "match": {
+        "top5": [
+          "Victoria_(Australia)/1",
+          "Victoria_(Australia)/4",
+          "Victoria_and_Albert_Museum/0",
+          "Victoria_(Australia)/2",
+          "Huguenot/1"
+        ],
+        "doc": "Victoria_(Australia)/1",
+        "span": [
+          98,
+          107
+        ],
+        "prompt_sha256": "34e9a278fe95b5a96707aeebb5e5b6ef0e9ead41393ca17147bf8c169a48596a",
+        "tokens": 195,
+        "output_sha256": "e3d4b45c57223b8899d9bb3bb7419312f99baa814510eb9e8b0c9aab9c45199b",
+        "answer_sha256": "48775e8e06b8590f92ce1ee9d9c49e9fbfdba836bfa0742c7e9ba24902bdcd04",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.012481,
+        "features": 26.1479,
+        "reader": 1.389084,
+        "rank": 0.633681,
+        "qwen": 484.746555,
+        "total": 521.929701
+      },
+      "max_abs_logit_error": 4.5299530029296875e-06
+    },
+    {
+      "qid": "5726e08e5951b619008f810f",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.060389,
+        "features": 23.843664,
+        "reader": 1.349287,
+        "rank": 0.619967,
+        "qwen": 465.017581,
+        "total": 499.890888
+      },
+      "match": {
+        "top5": [
+          "Pharmacy/2",
+          "Pharmacy/0",
+          "Pharmacy/4",
+          "Pharmacy/3",
+          "Pharmacy/1"
+        ],
+        "doc": "Pharmacy/2",
+        "span": [
+          53,
+          105
+        ],
+        "prompt_sha256": "e48943c17c0a939056298b5b4c5ea354a9ff84f7e52d336da3c181aa1dcf9bb8",
+        "tokens": 199,
+        "output_sha256": "978f8f680d23157f2685ec1415e25f937acb098633739b0448991e103af5c49a",
+        "answer_sha256": "d0359be00c00f3c49b210ca62d09e2aaf65e60e23f9be7847093e15fa54980d7",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 8.911215,
+        "features": 23.544763,
+        "reader": 6.371744,
+        "rank": 0.744769,
+        "qwen": 526.17518,
+        "total": 565.747671
+      },
+      "max_abs_logit_error": 1.0967254638671875e-05
+    },
+    {
+      "qid": "56e1b62ecd28a01900c67aa3",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 9.727091,
+        "features": 27.075458,
+        "reader": 6.626539,
+        "rank": 0.729559,
+        "qwen": 474.932019,
+        "total": 519.090666
+      },
+      "match": {
+        "top5": [
+          "Computational_complexity_theory/3",
+          "Force/2",
+          "Prime_number/1",
+          "Intergovernmental_Panel_on_Climate_Change/3",
+          "Packet_switching/3"
+        ],
+        "doc": "Computational_complexity_theory/3",
+        "span": [
+          257,
+          269
+        ],
+        "prompt_sha256": "cc683da06128dc11d3714ca6c354247be001483abf3b890ab6987793d64da01f",
+        "tokens": 237,
+        "output_sha256": "7b8dfa3b9b4bf99ba3b65dcc3a3351c5d47f830988bb1119af0e013934a1d924",
+        "answer_sha256": "5f496bdb6ffa0a5a3c66bcf0cf18362e3a8ba96499b71b5d80a74d1677640091",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.024535,
+        "features": 24.955041,
+        "reader": 1.406683,
+        "rank": 0.637681,
+        "qwen": 550.246715,
+        "total": 586.270655
+      },
+      "max_abs_logit_error": 6.198883056640625e-06
+    },
+    {
+      "qid": "57308f6b8ab72b1400f9c584",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.44845,
+        "features": 24.543231,
+        "reader": 1.320863,
+        "rank": 0.623342,
+        "qwen": 470.12797,
+        "total": 506.063856
+      },
+      "match": {
+        "top5": [
+          "Imperialism/1",
+          "Imperialism/0",
+          "Rhine/2",
+          "French_and_Indian_War/1",
+          "Imperialism/3"
+        ],
+        "doc": "Imperialism/1",
+        "span": [
+          595,
+          678
+        ],
+        "prompt_sha256": "83035b543ec5604ee3590bee42f0d53e997d610c3b4e40cb398f6b6b14ba5e85",
+        "tokens": 297,
+        "output_sha256": "edba8ddc1b1a1facb9a2653be97cb8fc4ebc7a75bc23147ee0ba276aab446184",
+        "answer_sha256": "a2f36be736ce126446a5b7122130204635a1cd6f5a1c0d79b2afc6355c876db6",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.198017,
+        "features": 25.108684,
+        "reader": 6.286739,
+        "rank": 0.732222,
+        "qwen": 527.813793,
+        "total": 569.139455
+      },
+      "max_abs_logit_error": 7.62939453125e-06
+    },
+    {
+      "qid": "572a18a4af94a219006aa7df",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.229785,
+        "features": 25.399028,
+        "reader": 6.661146,
+        "rank": 0.714726,
+        "qwen": 478.376251,
+        "total": 521.380936
+      },
+      "match": {
+        "top5": [
+          "Economic_inequality/3",
+          "Economic_inequality/1",
+          "Economic_inequality/2",
+          "Economic_inequality/0",
+          "Imperialism/3"
+        ],
+        "doc": "Economic_inequality/3",
+        "span": [
+          32,
+          46
+        ],
+        "prompt_sha256": "a0756165dda42258ccd74008ecf18593fb970d5ac87ebbef34e7f57d9b17bdbc",
+        "tokens": 192,
+        "output_sha256": "98d4785b21128ec810c17a636376958e5dda2fa5d63bb7c983763381dda8c1e9",
+        "answer_sha256": "cdafd8a5bf759745b82eb301463779317d78dbc054dccd3e9f042d8a410c5a10",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 8.678856,
+        "features": 25.268165,
+        "reader": 1.372669,
+        "rank": 0.773813,
+        "qwen": 536.129244,
+        "total": 572.222747
+      },
+      "max_abs_logit_error": 6.67572021484375e-06
+    },
+    {
+      "qid": "572735a15951b619008f86c0",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.575367,
+        "features": 24.489763,
+        "reader": 1.295679,
+        "rank": 0.756035,
+        "qwen": 458.908628,
+        "total": 495.025472
+      },
+      "match": {
+        "top5": [
+          "American_Broadcasting_Company/1",
+          "American_Broadcasting_Company/4",
+          "American_Broadcasting_Company/3",
+          "American_Broadcasting_Company/0",
+          "American_Broadcasting_Company/2"
+        ],
+        "doc": "American_Broadcasting_Company/1",
+        "span": [
+          0,
+          11
+        ],
+        "prompt_sha256": "87f71598ea84f5e42f9774777313229681a9850a28240e0a24f6d28c3a2b42eb",
+        "tokens": 165,
+        "output_sha256": "5cf9706b5896ae27edc884946f07b791d1265be9857d9ff0fb14ff8a2dad0e12",
+        "answer_sha256": "0f55d4b80f253895457c8054db87602e638bc82ab3b12d6766dec31a2510cdad",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 9.143997,
+        "features": 25.04416,
+        "reader": 6.427943,
+        "rank": 0.772265,
+        "qwen": 517.743519,
+        "total": 559.131884
+      },
+      "max_abs_logit_error": 5.245208740234375e-06
+    },
+    {
+      "qid": "5727515f708984140094dc13",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 9.959386,
+        "features": 25.078896,
+        "reader": 6.221964,
+        "rank": 0.715189,
+        "qwen": 472.313529,
+        "total": 514.288964
+      },
+      "match": {
+        "top5": [
+          "Private_school/2",
+          "Private_school/3",
+          "Private_school/1",
+          "Private_school/4",
+          "Private_school/0"
+        ],
+        "doc": "Private_school/2",
+        "span": [
+          332,
+          350
+        ],
+        "prompt_sha256": "293bc53b1973589e8c0629021f9615aadb0123d021fe5e6162f74f1eea4f9628",
+        "tokens": 236,
+        "output_sha256": "8ce80cc953c235e594087ca05b985db577044d57b6fd4f311b7b8fc96f95f036",
+        "answer_sha256": "a9eae2d46b5274d2291127df36d4d32b986f0fa3e81b9bff3199e8004fcaeb85",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 8.705564,
+        "features": 23.626925,
+        "reader": 1.41524,
+        "rank": 0.704888,
+        "qwen": 535.180041,
+        "total": 569.632658
+      },
+      "max_abs_logit_error": 7.510185241699219e-06
+    },
+    {
+      "qid": "572811434b864d1900164390",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 9.867729,
+        "features": 26.000387,
+        "reader": 1.388897,
+        "rank": 0.70596,
+        "qwen": 503.9135,
+        "total": 541.876473
+      },
+      "match": {
+        "top5": [
+          "Doctor_Who/2",
+          "Doctor_Who/4",
+          "Doctor_Who/1",
+          "American_Broadcasting_Company/2",
+          "American_Broadcasting_Company/4"
+        ],
+        "doc": "Doctor_Who/2",
+        "span": [
+          420,
+          481
+        ],
+        "prompt_sha256": "6334768dd84f5cddf7b05a33d35344df60f8e762226916872b9b0d07086771b1",
+        "tokens": 333,
+        "output_sha256": "e84fb8afc4d3c4ac849985a3c996e1afe12230b20522e5a64e20f5c4f2036a84",
+        "answer_sha256": "765f28c39c99be5d272155a1d0950ca139702573f77ad7958085fdc47f48195e",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 11.38465,
+        "features": 31.509988,
+        "reader": 8.406289,
+        "rank": 0.876248,
+        "qwen": 511.278112,
+        "total": 563.455287
+      },
+      "max_abs_logit_error": 3.814697265625e-06
+    },
+    {
+      "qid": "572957ad1d046914007792db",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 10.167738,
+        "features": 21.122355,
+        "reader": 6.800261,
+        "rank": 0.679968,
+        "qwen": 535.751289,
+        "total": 574.521611
+      },
+      "match": {
+        "top5": [
+          "Chloroplast/1",
+          "Chloroplast/4",
+          "Chloroplast/2",
+          "Chloroplast/0",
+          "Chloroplast/3"
+        ],
+        "doc": "Chloroplast/4",
+        "span": [
+          126,
+          133
+        ],
+        "prompt_sha256": "3cd8b76ef4f4eeb706051e8686b08e764c4ccbc8e3506e9869b2fda61d252bc4",
+        "tokens": 192,
+        "output_sha256": "56356e4b1f0a49e3b8466caaf8e940092f1343737353ef1d48b39c92587fd1e5",
+        "answer_sha256": "fdb507ac204545f12f2b27fd147347b2169c01a41d6516bf8be569183c248d25",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 9.081767,
+        "features": 21.669833,
+        "reader": 1.406171,
+        "rank": 0.786445,
+        "qwen": 623.920834,
+        "total": 656.86505
+      },
+      "max_abs_logit_error": 4.76837158203125e-06
+    },
+    {
+      "qid": "572fdb17b2c2fd140056851e",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 13.696124,
+        "features": 37.980534,
+        "reader": 1.782087,
+        "rank": 0.795739,
+        "qwen": 640.559043,
+        "total": 694.813527
+      },
+      "match": {
+        "top5": [
+          "Scottish_Parliament/4",
+          "European_Union_law/4",
+          "Victoria_(Australia)/1",
+          "French_and_Indian_War/1",
+          "Scottish_Parliament/0"
+        ],
+        "doc": "Scottish_Parliament/4",
+        "span": [
+          255,
+          264
+        ],
+        "prompt_sha256": "e028cb9975aab4ebe3237ae4cf03311cc431600c070a8d18eeb9193e63e74b3c",
+        "tokens": 232,
+        "output_sha256": "563d0fe7082036cff656613e01c278ec94a271bd9d30ea0a81ef61ae7edf1551",
+        "answer_sha256": "c845b11b5a1c2d7444afdd5fb15699ddb040685e259792e54ab5351ddc364d59",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 12.084904,
+        "features": 34.54794,
+        "reader": 15.94088,
+        "rank": 0.916601,
+        "qwen": 662.320733,
+        "total": 725.811058
+      },
+      "max_abs_logit_error": 9.894371032714844e-06
+    },
+    {
+      "qid": "56f86e91aef2371900626069",
+      "order": [
+        "native",
+        "scan"
+      ],
+      "native": {
+        "search": 15.405389,
+        "features": 48.176484,
+        "reader": 17.342486,
+        "rank": 3.953663,
+        "qwen": 626.699094,
+        "total": 711.577116
+      },
+      "match": {
+        "top5": [
+          "Martin_Luther/2",
+          "Martin_Luther/0",
+          "Martin_Luther/1",
+          "Martin_Luther/3",
+          "Imperialism/0"
+        ],
+        "doc": "Martin_Luther/2",
+        "span": [
+          513,
+          563
+        ],
+        "prompt_sha256": "2783c1c9d394fa37fdcd476f70ec5a665883de05b1e51a753ae0dcb845d3fdb1",
+        "tokens": 222,
+        "output_sha256": "3d65d1e7fa37452c1a8b96183b4ed134d8aac8025e4c551d34b89ad4c1796df7",
+        "answer_sha256": "a032fa977aad496a337e26730284da7ba50f83905a6896a336748d86a4f46ba9",
+        "new_tokens": 12
+      },
+      "scan": {
+        "search": 12.017077,
+        "features": 47.784469,
+        "reader": 3.843926,
+        "rank": 0.82657,
+        "qwen": 739.521924,
+        "total": 803.993966
+      },
+      "max_abs_logit_error": 7.3909759521484375e-06
+    },
+    {
+      "qid": "5733d4c8d058e614000b6355",
+      "order": [
+        "scan",
+        "native"
+      ],
+      "scan": {
+        "search": 12.537074,
+        "features": 47.924328,
+        "reader": 3.581611,
+        "rank": 0.781936,
+        "qwen": 609.640296,
+        "total": 674.465245
+      },
+      "match": {
+        "top5": [
+          "French_and_Indian_War/0",
+          "Normans/2",
+          "Normans/1",
+          "Imperialism/4",
+          "French_and_Indian_War/4"
+        ],
+        "doc": "French_and_Indian_War/0",
+        "span": [
+          488,
+          568
+        ],
+        "prompt_sha256": "077bc16e839dbf05503e6ed6273cbe1d1617abfa455665491c75f17285badc69",
+        "tokens": 218,
+        "output_sha256": "68cc7513bd88a1713d11a07184abc237639d67fce97f4befdd2aa92d18c5abee",
+        "answer_sha256": "796898cdb0dd3bf7f0e9dea5c92af91b400a8b207930d1dcab89041f77d80980",
+        "new_tokens": 12
+      },
+      "native": {
+        "search": 16.512446,
+        "features": 46.308659,
+        "reader": 17.232995,
+        "rank": 2.831237,
+        "qwen": 672.082716,
+        "total": 754.968053
+      },
+      "max_abs_logit_error": 5.245208740234375e-06
+    }
+  ],
+  "summary": {
+    "search": {
+      "native_ms": 11.0918065,
+      "scan_ms": 9.721548,
+      "paired_speedup": 1.131801210765426,
+      "paired_ci95": [
+        0.9692428075472808,
+        1.23033004606793
+      ],
+      "paired_saved_ms": 1.1698965000000001
+    },
+    "features": {
+      "native_ms": 29.294638499999998,
+      "scan_ms": 26.074143499999998,
+      "paired_speedup": 1.0293295459143523,
+      "paired_ci95": [
+        1.0051789672894729,
+        1.1484370311877283
+      ],
+      "paired_saved_ms": 0.7484210000000004
+    },
+    "reader": {
+      "native_ms": 8.2816975,
+      "scan_ms": 1.4109615,
+      "paired_speedup": 4.844354647078797,
+      "paired_ci95": [
+        4.722304446718897,
+        5.724098805546992
+      ],
+      "paired_saved_ms": 6.892707
+    },
+    "rank": {
+      "native_ms": 0.758517,
+      "scan_ms": 0.764562,
+      "paired_speedup": 1.1479839652520467,
+      "paired_ci95": [
+        1.014613669121903,
+        1.2198645690812886
+      ],
+      "paired_saved_ms": 0.100379
+    },
+    "qwen": {
+      "native_ms": 526.9944865,
+      "scan_ms": 579.9435055,
+      "paired_speedup": 1.0156284022341862,
+      "paired_ci95": [
+        0.8825320318700003,
+        1.1024250208027586
+      ],
+      "paired_saved_ms": 7.715875000000011
+    },
+    "total": {
+      "native_ms": 567.443563,
+      "scan_ms": 621.5678525000001,
+      "paired_speedup": 1.0368601756854385,
+      "paired_ci95": [
+        0.9028431863539678,
+        1.1193579781861112
+      ],
+      "paired_saved_ms": 19.635584499999993
+    }
+  }
+}
