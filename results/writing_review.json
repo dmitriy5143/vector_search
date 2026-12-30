@@ -101,7 +101,31 @@
       {
         "kind": "short-paragraph",
         "severity": "medium",
-        "location": "chapters/input.md:62",
+        "location": "chapters/input.md:54",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:56",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:58",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:60",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:64",
         "message": "Paragraph is very short and may need integration with neighbouring prose."
       },
       {
@@ -119,37 +143,55 @@
       {
         "kind": "short-paragraph",
         "severity": "medium",
-        "location": "chapters/input.md:101",
+        "location": "chapters/input.md:72",
         "message": "Paragraph is very short and may need integration with neighbouring prose."
       },
       {
         "kind": "short-paragraph",
         "severity": "medium",
-        "location": "chapters/input.md:105",
+        "location": "chapters/input.md:74",
         "message": "Paragraph is very short and may need integration with neighbouring prose."
       },
       {
         "kind": "short-paragraph",
         "severity": "medium",
-        "location": "chapters/input.md:107",
+        "location": "chapters/input.md:76",
         "message": "Paragraph is very short and may need integration with neighbouring prose."
       },
       {
         "kind": "short-paragraph",
         "severity": "medium",
-        "location": "chapters/input.md:117",
+        "location": "chapters/input.md:78",
         "message": "Paragraph is very short and may need integration with neighbouring prose."
       },
       {
         "kind": "short-paragraph",
         "severity": "medium",
-        "location": "chapters/input.md:131",
+        "location": "chapters/input.md:88",
         "message": "Paragraph is very short and may need integration with neighbouring prose."
       },
       {
         "kind": "short-paragraph",
         "severity": "medium",
-        "location": "chapters/input.md:137",
+        "location": "chapters/input.md:92",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:96",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:119",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:128",
         "message": "Paragraph is very short and may need integration with neighbouring prose."
       },
       {
@@ -161,19 +203,49 @@
       {
         "kind": "short-paragraph",
         "severity": "medium",
-        "location": "chapters/input.md:149",
+        "location": "chapters/input.md:143",
         "message": "Paragraph is very short and may need integration with neighbouring prose."
       },
       {
         "kind": "short-paragraph",
         "severity": "medium",
-        "location": "chapters/input.md:176",
+        "location": "chapters/input.md:147",
         "message": "Paragraph is very short and may need integration with neighbouring prose."
       },
       {
         "kind": "short-paragraph",
         "severity": "medium",
-        "location": "chapters/input.md:178",
+        "location": "chapters/input.md:154",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:156",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:158",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:168",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:182",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:184",
         "message": "Paragraph is very short and may need integration with neighbouring prose."
       },
       {
@@ -181,10 +253,118 @@
         "severity": "medium",
         "location": "chapters/input.md:186",
         "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:188",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:190",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:202",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:206",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:213",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:215",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:217",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:221",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:229",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:256",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:258",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:264",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:266",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:268",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:278",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:280",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:284",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
+      },
+      {
+        "kind": "short-paragraph",
+        "severity": "medium",
+        "location": "chapters/input.md:286",
+        "message": "Paragraph is very short and may need integration with neighbouring prose."
       }
     ],
-    "issue_count": 30,
-    "summary": "Paragraph logic review: 30 issues found."
+    "issue_count": 60,
+    "summary": "Paragraph logic review: 60 issues found."
   },
   "citations": {
     "schema_version": 1,
@@ -196,7 +376,7 @@
         "kind": "numeric-count-mismatch",
         "severity": "high",
         "location": "",
-        "message": "unique [N] count (25) does not match notes count (1)",
+        "message": "unique [N] count (26) does not match notes count (1)",
         "context": ""
       }
     ],
