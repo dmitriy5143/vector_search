@@ -34,14 +34,14 @@ def verify(path):
 
 def fetch(folder, workers=4):
     folder.mkdir(parents=True, exist_ok=True)
-    for name in DIGEST:
+    for name, digest in DIGEST.items():
         path = folder / name
         if path.exists():
             verify(path)
         elif name != WEIGHTS:
             r = requests.get(BASE + name, timeout=80)
             r.raise_for_status()
-            if hashlib.sha256(r.content).hexdigest() != DIGEST[name]:
+            if hashlib.sha256(r.content).hexdigest() != digest:
                 raise ValueError(name)
             with path.open("xb") as f:
                 f.write(r.content)
@@ -77,13 +77,13 @@ def fetch(folder, workers=4):
                         r.status_code != 206
                         or r.headers.get("Content-Range") != f"bytes {lo}-{hi}/{SIZE}"
                     ):
-                        raise IOError(f"HTTP {r.status_code} or wrong range")
+                        raise OSError(f"HTTP {r.status_code} or wrong range")
                     data = r.content
                     if len(data) != hi - lo + 1:
-                        raise IOError("Truncated chunk")
+                        raise OSError("Truncated chunk")
                 with part.open("r+b", buffering=0) as f:
                     if os.pwrite(f.fileno(), data, lo) != len(data):
-                        raise IOError("Short write")
+                        raise OSError("Short write")
                 return i
             except (OSError, requests.RequestException):
                 if retry == 5:
