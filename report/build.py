@@ -2,8 +2,10 @@
 
 import argparse
 import html
+import os
 import re
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -694,7 +696,12 @@ def bibliography(r):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prose", type=Path)
+    parser.add_argument("--output", type=Path, default=base.OUT, help="PDF destination")
     opt = parser.parse_args()
+    base.OUT = opt.output
+    # Keep builds byte-stable with the same fonts and dependency versions.
+    release_date = datetime(2026, 12, 30, tzinfo=UTC)
+    os.environ.setdefault("SOURCE_DATE_EPOCH", str(int(release_date.timestamp())))
     r = Manuscript()
     for fn in (
         first,

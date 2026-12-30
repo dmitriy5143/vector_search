@@ -55,10 +55,42 @@ def ci(record):
 
 
 def fonts():
-    folder = Path(os.getenv("REPORT_FONTS", "/System/Library/Fonts/Supplemental"))
-    for name, file in (("Serif", "Times New Roman"), ("Sans", "Arial")):
-        for style in ("", " Bold", " Italic", " Bold Italic"):
-            pdfmetrics.registerFont(TTFont(name + style, str(folder / (file + style + ".ttf"))))
+    """Select a complete font family before registering any faces."""
+    paths = (
+        [Path(os.environ["REPORT_FONTS"])]
+        if os.getenv("REPORT_FONTS")
+        else [
+            Path("/System/Library/Fonts/Supplemental"),
+            Path("/usr/share/fonts/truetype/liberation2"),
+            Path("/usr/share/fonts/truetype/liberation"),
+        ]
+    )
+    styles = ("", " Bold", " Italic", " Bold Italic")
+    for folder in paths:
+        ms = {
+            name + style: folder / (file + style + ".ttf")
+            for name, file in (("Serif", "Times New Roman"), ("Sans", "Arial"))
+            for style in styles
+        }
+        liberation = {
+            name + style: folder / f"Liberation{name}-{style.replace(' ', '') or 'Regular'}.ttf"
+            for name in ("Serif", "Sans")
+            for style in styles
+        }
+        faces = next(
+            (family for family in (ms, liberation) if all(f.is_file() for f in family.values())),
+            None,
+        )
+        if faces is not None:
+            break
+    else:
+        raise FileNotFoundError(
+            "Set REPORT_FONTS to the folder containing all four styles of "
+            "Liberation Serif and Sans or Times New Roman and Arial."
+        )
+    for name, file in faces.items():
+        pdfmetrics.registerFont(TTFont(name, str(file)))
+    for name in ("Serif", "Sans"):
         pdfmetrics.registerFontFamily(
             name,
             normal=name,
