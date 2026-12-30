@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>rus-SciFact · Разбор 64 пропусков</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#172d42;--soft:#51657a;--line:#d6dfe7;--good:#00695a;--bad:#a42e1e;--accent:#164d93;--pale:#eaf1fa}
+body{margin:0;background:#f4f6f9;color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1160px,94%);margin:28px auto 60px}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.03em;margin:4px 0 8px}h2{font-size:19px}
+small,.minor,p{color:var(--soft);font-size:14px}.kicker{color:var(--accent);font-weight:750;letter-spacing:.08em;font-size:13px}
+button,input,select{font:inherit;color:inherit;min-height:38px;background:white;border:1px solid #becbd9;border-radius:8px;padding:7px 10px;max-width:100%}
+button,select,summary{cursor:pointer}button:hover,select:hover{border-color:var(--accent)}*:focus-visible{outline:3px solid #3184d3;outline-offset:2px}
+label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;color:var(--soft);font-size:13px;min-width:0}input,select{color:var(--ink);font-size:15px;width:100%;min-width:0}
+.panel,article,#results{background:white;border:1px solid var(--line);border-radius:13px}
+.compare,.stats,.tools{display:grid;gap:14px;align-items:end}.compare{grid-template-columns:1fr auto 1fr 180px;margin:18px 0 14px}
+#swap{font-size:22px;line-height:1.05}.stats{grid-template-columns:1fr 1fr}
+article,.panel{padding:16px 18px}article h2 span{float:right;color:var(--soft);font-size:14px;font-weight:500;line-height:28px}
+table{width:100%;border-collapse:collapse;text-align:right}th{font-size:13px;font-weight:500;color:var(--soft)}td,th{padding:5px 0 5px 6px}
+td:first-child,th:first-child{text-align:left;padding-left:0}article table{margin:6px 0 10px}article td{font-weight:600}article th:first-child{width:24%}
+.plus{color:var(--good)}.minus{color:var(--bad)}.equal{color:var(--soft)}.bar{display:flex;height:6px;overflow:hidden;border-radius:8px;background:#d7e0e8;margin:6px 0}
+.bar i:first-child{background:#138574}.bar i:last-child{background:#c85c48}.counts{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:13px;gap:4px}
+.explain{margin:12px 0 20px;font-size:14px;color:var(--soft)}.explain summary{color:var(--accent);font-weight:600}.explain p{margin:5px 0}
+.panel{display:grid;gap:12px}.panel h2{display:flex;align-items:baseline;justify-content:space-between;gap:5px}
+#groups{display:flex;flex-wrap:wrap;gap:6px}#groups button{min-height:34px;font-size:14px;padding:5px 10px}
+button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+.tools{grid-template-columns:1.6fr 1fr 1fr auto;gap:10px}
+#results{margin-top:12px;padding:0 16px}
+.grid{display:grid;grid-template-columns:108px 1fr 104px 104px 106px;gap:10px;align-items:center}
+.head{color:var(--soft);font-size:13px;padding:10px 0}.head>:nth-child(n+3),.num{text-align:right}
+details.case{border-top:1px solid var(--line)}
+.case summary{padding:13px 0;list-style:none}.case summary::-webkit-details-marker{display:none}.case summary:hover,.case[open] summary{background:#f7f9fc}
+.key b{font-size:15px}.key b:before{content:"＋";color:var(--accent);margin-right:4px}.case[open] .key b:before{content:"−"}
+.key small{display:block;font-size:12px;margin-top:3px}.num{font-weight:600}.num small{display:none}
+.obs{font-size:14px}.expanded{padding:4px 0 14px}.scroll{overflow:auto}.expanded table{min-width:820px}.expanded td{border-top:1px solid var(--line)}
+.outside{color:var(--soft)}.top{color:var(--accent);font-weight:650}.hint{margin-top:10px}
+@media(max-width:900px){
+ .grid{grid-template-columns:90px 1fr repeat(3,90px);gap:8px}
+ .compare{grid-template-columns:1fr auto 1fr 148px}.stats{gap:8px}article{padding:12px}
+ article td{font-size:14px}article th{font-size:12px}article h2{font-size:17px}
+}
+@media(max-width:760px){
+ main{margin-top:18px}.compare{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:7px}
+ .compare label:last-child,.tools label:first-child{grid-column:1/-1}
+ .tools{grid-template-columns:1fr 1fr}.tools button{grid-column:1/-1}
+ .stats{grid-template-columns:1fr}.panel{padding:12px}.head{display:none}
+ .grid:not(.head){grid-template-columns:1fr 1fr 1fr}.key,.obs{grid-column:1/-1}.key small{display:inline;margin-left:10px}
+ .num{text-align:left;font-size:14px}.num small{display:block;font-size:12px;font-weight:500}
+ .case:first-of-type{border-top:none}#results{padding:0 12px}.panel h2{font-size:17px}
+ .counts{font-size:12px}article td{font-size:13px}article th:first-child{width:auto}select{font-size:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">rus-SciFact · Поиск научных статей</div>
+<h1>64 запроса без релевантных статей в первой пятёрке</h1>
+<p>Группы определены по исходной выдаче BGE. Сравните результаты на всём тесте и на этих 64 запросах.</p>
+</header>
+<section class="compare" aria-label="Сравнение систем">
+<label>Базовая система<select id="base"></select></label>
+<button id="swap" title="Поменять системы местами" aria-label="Поменять системы местами">⇄</button>
+<label>Сравниваемая система<select id="target"></select></label>
+<label>Победы и потери по<select id="metric"><option value="recall">Recall@10</option><option value="ndcg">nDCG@10</option></select></label>
+</section>
+<section class="stats" aria-live="polite">
+<article id="all"></article><article id="misses"></article>
+</section>
+<details class="explain">
+<summary>Как устроены системы и как читать оценки</summary>
+<p><b>Исходная</b> меняет порядок пяти результатов BGE через Qwen на части запросов.
+<b>Смесь</b> объединяет BM25 и E5 до BGE. В новом поиске к ним добавлены поиск по фрагментам и поиск по терминам.
+<b>До Qwen</b> учитывает BGE и согласие поисков, <b>после Qwen</b> пересматривает порядок первых 16 статей.</p>
+<p><b>A</b> объединяет 16 результатов после Qwen и 10 исходных с весами 2 и 1.
+<b>B</b> поровну учитывает до 100 результатов после Qwen и до 100 результатов локальной Giga.
+В обоих случаях складываются взвешенные обратные ранги с константой 10.
+Локальную Giga оцениваем на этих же запросах. Средние из внешних таблиц здесь не используются.</p>
+<p>Recall@10 — доля размеченных статей, попавших в десятку. nDCG@10 учитывает позиции этих статей с логарифмической скидкой относительно идеальной выдачи.
+В сводке приведены средние по запросам. Разность равна результату сравниваемой системы минус базовый результат.
+Победы, равенства и потери определяются по выбранной метрике до округления. Сводки не зависят от фильтров списка.</p>
+<p>Запросы распределены по лучшему месту релевантной статьи. Места 6–10 и позиции ниже десятой относятся к исходной выдаче BGE. «Порог 20» означает, что статья была в первых 50 смеси, но не попала к BGE. «Вне 50» означает, что в первых 50 смеси нет ни одной нужной статьи.</p>
+<p>64 запроса отобраны после оценки исходной системы. Это диагностика на известных данных.
+Расхождения в формулировках сами по себе не доказывают причину ошибки или неверность разметки.</p>
+</details>
+<section class="panel" aria-label="Фильтры разбора">
+<h2>Разбор по запросам <small id="found" role="status"></small></h2>
+<div id="groups" role="group" aria-label="Группа исходной ошибки"></div>
+<div class="tools">
+<label>Поиск<input type="search" id="search" placeholder="ID запроса, статьи или слово из разбора"></label>
+<label>Изменение<select id="result"><option value="all">Все исходы</option><option value="plus">Победы</option><option value="minus">Потери</option><option value="equal">Без изменений</option></select></label>
+<label>Порядок<select id="sort"><option value="id">По ID запроса</option><option value="desc">Сначала рост</option><option value="asc">Сначала потери</option></select></label>
+<button id="clear">Сбросить фильтры</button>
+</div>
+</section>
+<p class="hint">В строке указаны значения выбранной метрики. Раскройте запрос, чтобы увидеть места каждой размеченной статьи.</p>
+<section id="results" aria-label="Список запросов"></section>
+<p class="hint">Прочерк означает отсутствие в доступном списке. «Пул» отмечает наличие статьи в объединении кандидатов до ранжирования. Места в первой десятке выделены синим.</p>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const systems = {previous:"Исходная",mix50:"Смесь BM25 и E5",before:"До Qwen",after:"После Qwen",
+                 A:"A · Без Giga",giga_local:"Giga локально",B:"B · С Giga"};
+const labels = {all:"Все",in10:"Места 6–10",deep:"Ниже 10",cut:"Порог 20",absent:"Вне 50"};
+const metrics = {recall:"Recall@10",ndcg:"nDCG@10"};
+const all = JSON.parse($("data").textContent);
+const misses = all.filter(x => x.group !== "other");
+const fmt = value => value.toFixed(5).replace(".",",");
+const sign = value => Math.abs(value)<1e-12 ? "equal" : value>0 ? "plus" : "minus";
+const change = v => (sign(v)==="equal" ? "" : v>0 ? "+" : "−") + fmt(Math.abs(v));
+const norm = s => s.toLowerCase().replace(/ё/g,"е");
+const escapeText = text => text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const score = (docs,key) => {
+  const relevant = docs.map(d => d[key]).filter(r => r && r<=10);
+  const gain = r => 1/Math.log2(1+r);
+  const ideal = docs.reduce((s,d,i) => s+(i<10?gain(i+1):0),0);
+  return {recall:relevant.length/docs.length, ndcg:relevant.reduce((s,r)=>s+gain(r),0)/ideal};
+};
+for(const x of all) {
+  x.scores = Object.fromEntries(Object.keys(systems).map(k=>[k,score(x.docs,k)]));
+  x.search = norm([x.id,x.note,...x.docs.map(d=>d.id)].join(" "));
+}
+for(const key of ["base","target"]) {
+  for(const [k,v] of Object.entries(systems)) $(key).add(new Option(v,k));
+}
+$("target").value="A";
+let group="all";
+const value = (x,key,m=$("metric").value) => x.scores[$(key).value][m];
+const delta = x => value(x,"target") - value(x,"base");
+const selected = key => systems[$(key).value];
+function summary(xs,name) {
+  const mean = (key,m) => xs.reduce((sum,x)=>sum+value(x,key,m),0)/xs.length;
+  const counts = {plus:0,minus:0,equal:0};
+  xs.forEach(x=>counts[sign(delta(x))]++);
+  const head = '<h2>'+name+'<span>'+(xs===all?'300 запросов':'64 запроса')+'</span></h2>';
+  let table = '<table><thead><tr><th>Метрика</th><th>'+selected("base")+'</th><th>'+selected("target")+'</th><th>Δ</th></tr></thead><tbody>';
+  for(const [m,title] of Object.entries(metrics)) {
+    const a=mean("base",m), b=mean("target",m);
+    table+='<tr><td>'+title+'</td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td><td class="'+sign(b-a)+'">'+change(b-a)+'</td></tr>';
+  }
+  const bar = '<div class="bar" aria-hidden="true">'+["plus","equal","minus"].map(k=>'<i style="flex:'+counts[k]+'"></i>').join("")+'</div>';
+  return head+table+'</tbody></table><small>'+metrics[$("metric").value]+'</small>'+bar+
+    '<div class="counts"><b class="plus">Победы '+counts.plus+'</b><span>Без изменений '+counts.equal+'</span><b class="minus">Потери '+counts.minus+'</b></div>';
+}
+const cols = {id:"ID статьи",bm25_10:"BM25",e5_10:"E5",mix50:"Смесь",bge:"BGE",previous:"Исх.",union:"Пул",
+              before:"До Qwen",after:"После",A:"A",giga_local:"Giga",B:"B"};
+function details(x) {
+  const head = Object.values(cols).map(title=>'<th>'+title+'</th>').join("");
+  const body = x.docs.map(d=>'<tr>'+Object.keys(cols).map(k=>{
+    if(k==="id") return '<td>'+d.id+'</td>';
+    if(k==="union") return '<td>'+(d[k]?"Да":"Нет")+'</td>';
+    return '<td class="'+(d[k] && d[k]<=10?"top":"outside")+'">'+(d[k]||"—")+'</td>';
+  }).join("")+'</tr>').join("");
+  return '<div class="expanded"><p>Исходный пул BGE — '+x.pool+' статей. '+(x.routed==="1"?"Запрос передан Qwen.":"Qwen не вызывался.")+
+    '</p><div class="scroll"><table><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>'+
+    '<small>Глубина BM25, E5, исходной системы, A и B — 10, смеси — 50, Giga — 100. Для новых оценок до и после Qwen показаны все доступные ранги.</small></div>';
+}
+function line(x) {
+  const cell = k=>'<span class="num"><small>'+selected(k)+'</small>'+fmt(value(x,k))+'</span>';
+  const diff = delta(x);
+  return '<details class="case"><summary class="grid"><span class="key"><b>'+x.id+'</b><small>'+labels[x.group]+'</small></span>'+
+    '<span class="obs">'+escapeText(x.note)+'</span>'+cell("base")+cell("target")+
+    '<span class="num '+sign(diff)+'"><small>Δ '+metrics[$("metric").value]+'</small>'+change(diff)+'</span></summary>'+details(x)+'</details>';
+}
+function filter() {
+  const tokens=norm($("search").value.trim()).split(/\s+/);
+  const result=$("result").value;
+  const xs=misses.filter(x=>(group==="all"||group===x.group)&&(result==="all"||result===sign(delta(x)))&&tokens.every(t=>/^\d+$/.test(t) ? x.id===t||x.docs.some(d=>d.id===t) : x.search.includes(t)));
+  if($("sort").value!=="id") xs.sort((a,b)=>($("sort").value==="desc"?-1:1)*(delta(a)-delta(b)));
+  $("found").textContent="Показано "+xs.length+" из "+misses.length;
+  const head='<div class="grid head"><span>Запрос</span><span>Наблюдение</span><span>'+selected("base")+'</span><span>'+selected("target")+'</span><span>Δ '+metrics[$("metric").value]+'</span></div>';
+  $("results").innerHTML=xs.length ? head+xs.map(line).join("") : '<p style="padding:18px 0">Совпадений нет. Измените запрос или фильтры.</p>';
+  for(const btn of $("groups").children) btn.setAttribute("aria-pressed",btn.value===group);
+}
+function refresh() {
+  $("all").innerHTML=summary(all,"Весь тест");
+  $("misses").innerHTML=summary(misses,"Пропуски в пятёрке");
+  filter();
+}
+for(const [k,title] of Object.entries(labels)) {
+  const btn=document.createElement("button");
+  btn.textContent=title+" · "+misses.filter(x=>k==="all"||k===x.group).length;
+  btn.value=k;
+  btn.onclick=()=>{group=k;filter()};
+  $("groups").append(btn);
+}
+for(const key of ["base","target","metric"]) $(key).onchange=refresh;
+$("swap").onclick=()=>{[$("base").value,$("target").value]=[$("target").value,$("base").value];refresh()};
+$("clear").onclick=()=>{group="all";$("search").value="";$("sort").value="id";$("result").value="all";filter()};
+$("search").oninput=filter;
+$("result").onchange=$("sort").onchange=filter;
+refresh();
+</script>
+</body>
+</html>

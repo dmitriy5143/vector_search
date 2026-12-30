@@ -259,6 +259,15 @@ def evaluate(write=False, official=False, verify_text=False):
             "top_letter": int(llm["first"].sum()),
             "observed": int(llm["seen"].sum()),
             "labels": int(llm["seen"].size),
+            "missing_above_clip": int(
+                ((~llm["seen"]) & (llm["raw"] > llm["raw"].max(axis=1, keepdims=True) - 8)).sum()
+            ),
+            "missing_above_clip_mask5": int(
+                (
+                    (~llm["seen"][:, :5])
+                    & (llm["raw"][:, :5] > llm["raw"][:, :5].max(axis=1, keepdims=True) - 8)
+                ).sum()
+            ),
         },
         "sha256": {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in archive},
     }
