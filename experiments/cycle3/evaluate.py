@@ -103,7 +103,7 @@ def cases(ids, refs, dids, runs):
         "windows",
         "terms",
     )
-    writer.writerow(["qid", "did", "group", "previous", "mix50", "union", *keys])
+    writer.writerow(["qid", "did", "previous", "mix50", "union", *keys, "group"])
     masks = []
     with (HERE / "cases" / "ranks.tsv").open() as f:
         labels = {x["qid"]: x["group"] for x in csv.DictReader(f, delimiter="\t")}
@@ -119,7 +119,7 @@ def cases(ids, refs, dids, runs):
             if v:
                 pos = [r.get(index[d]) for r in lookups]
                 pos[2] = 1 if pos[2] else None
-                writer.writerow([query, d, group, *pos])
+                writer.writerow([query, d, *pos, group])
     return output.getvalue().encode(), np.asarray(masks)
 
 
