@@ -115,9 +115,19 @@ python -m scripts.colab_verify results/final_gpu/gdn_scan_raw.json
 python -m scripts.final_graph_verify results/final_gpu/final_graph.json
 python -m scripts.gpu_joint_verify results/final_gpu/gpu_joint.json
 python -m scripts.gpu_joint_verify results/final_gpu/gpu_joint_128.json
+python -m pytest -q tests/test_final_delivery.py tests/test_final_graph.py tests/test_gpu_joint.py
 ```
 
 [Первая проверка](../scripts/colab_verify.py) сверяет версии исходников по SHA-256, формы и допуски, а для обученного читателя также веса и архивную выдачу. В проверке scan для сопоставления входов используется манифест предыдущего обученного запуска из `results/colab`. Все времена для расчёта статистики берутся из явно указанного файла. [Вторая проверка](../scripts/final_graph_verify.py) пересчитывает медианы, 95-е процентили и парные отношения по каждой конфигурации.
+
+[Тест поставки](../tests/test_final_delivery.py) разбирает встроенные данные ноутбука без запуска ячеек. Он сверяет исходники и веса читателя, контрольную сумму признаков E5 и веса четырёх вариантов селектора для двух задач и трёх инициализаций. По упакованным признакам он повторяет отбор на CPU и сравнивает выбранные позиции с архивами MultiQ и ProofWriter.
+
+[Проверка сквозного замера](../scripts/gpu_joint_verify.py) восстанавливает порядок 16 и 128 вопросов по seed, учитывает оба прогрева и проверяет принадлежность пяти документов корпусу. Если доступны исходные `.cache/rus-xquad/{corpus,queries}.jsonl`, можно дополнительно сверить границы цитаты и SHA-256 запроса Qwen для каждой пары. Оба файла проверяются по SHA-256. В журнале сохраняется общий для двух ветвей хеш ответа после проверки совпадения во время запуска. Для независимого повторения генерации нужен новый запуск моделей.
+
+```bash
+python -m scripts.gpu_joint_verify results/final_gpu/gpu_joint.json --with-text
+python -m scripts.gpu_joint_verify results/final_gpu/gpu_joint_128.json --with-text
+```
 
 Чтобы извлечь архивы из сохранённого вывода и сравнить с финальными файлами, выполните команды ниже. [Скрипт извлечения](../scripts/final_colab.py) проверяет SHA-256 каждого распакованного ряда.
 
@@ -137,10 +147,12 @@ python -m scripts.colab_qa_pack --fetch-text --out "$work/qa.py"
 python -m scripts.colab_notebook --qa "$work/qa.py" --output "$work/first_three.ipynb"
 python -m scripts.final_graph_pack --check-cpu --out "$work/selector.py"
 python -m scripts.final_colab "$work/first_three.ipynb" --append "$work/selector.py" --dest "$work/first_four.ipynb"
-python -m scripts.gpu_joint_pack --out "$work/joint.py"
+python -m scripts.gpu_joint_pack --qa "$work/qa.py" --out "$work/joint.py"
 python -m scripts.final_colab "$work/first_four.ipynb" --joint "$work/joint.py" --dest "$work/pilot.ipynb"
 python -m scripts.final_colab "$work/pilot.ipynb" --extended "$work/joint.py" --dest "$work/ODS_RAG_GPU.ipynb"
 python -m scripts.final_graph_verify results/final_gpu/final_graph.json --check-inputs
 ```
+
+Опция `--qa` для `gpu_joint_pack` проверяет исходники и веса читателя и привязывает ячейку к SHA-256 локально собранного архива. Упаковка или признаки E5 могут различаться между платформами. Без `--qa` ожидается точная копия исходного архива из сохранённого ноутбука.
 
 Опция `--check-inputs` заново собирает архив из локальных весов и признаков и проверяет его SHA-256. В `--check-cpu` обе реализации формулы запускаются в PyTorch. Для проверки компиляции и скорости Triton нужна NVIDIA. Опубликованные времена относятся к указанным размерам, точности и видеокарте в одной среде Colab. Они не оценивают обучение или работу на Apple Silicon.

@@ -120,6 +120,8 @@ def joint(nb, script):
 def extended(nb, script):
     if len(nb["cells"]) != 14 or nb["cells"][-1]["metadata"]["id"] != "joint-gpu":
         raise ValueError("Unexpected notebook version")
+    if script.count('"/content/gpu_joint.json"]') != 1:
+        raise ValueError("Expected a single pilot output path in the joint cell")
     note = """### 5.1. Дополнительные 128 пар на других вопросах
 
 После 16 пробных пар фиксируем размер следующей выборки и тот же протокол. Пропускаем первые 18 ID в исходной перестановке, включая прогрев. Следующие два вопроса служат для прогрева, остальные 128 для измерения. В таблице приведены медианы в миллисекундах, медиана парных отношений и её 95%-й интервал по вопросам."""

@@ -7,7 +7,7 @@ import pytest
 
 from scripts import gpu_joint as g
 from scripts.gpu_joint_pack import cell, source
-from scripts.gpu_joint_verify import verify
+from scripts.gpu_joint_verify import REVISION, fixed_inputs, verify
 from src.effdl.train import select
 
 
@@ -39,13 +39,14 @@ def test_ported_features_and_generation_prompt(tmp_path):
 
 
 def test_joint_report_and_pairing():
+    qids, docs = fixed_inputs(0, g.N)
     rows = []
     for i in range(g.N):
         fields = {
-            "qid": str(i),
+            "qid": qids[i],
             "match": {
-                "top5": [1, 2, 3, 4, 5],
-                "doc": 3,
+                "top5": docs[:5],
+                "doc": docs[2],
                 "span": [0, 3],
                 "tokens": 41,
                 "new_tokens": g.NEW_TOKENS,
@@ -65,12 +66,23 @@ def test_joint_report_and_pairing():
         "index_shape": [240, 384],
         "gdn_checkpoint": "fa1c511ed6e6f5625cd726d39ce2e239c8d95c17ae395746d61f43f074df53b1",
         "seed": g.SEED,
+        "revision": REVISION,
+        "e5_qwen_dtype": "float16",
+        "gdn_dtype": "float32",
         "qwen_tokens": g.NEW_TOKENS,
         "warmup": 2,
     }
     assert report["summary"]["total"]["paired_speedup"] == 1.4
     assert report["summary"]["reader"]["paired_speedup"] == 3.0
     verify(report)
+    rows[0]["qid"] = "other"
+    with pytest.raises(ValueError, match="sample order"):
+        verify(report)
+    rows[0]["qid"] = qids[0]
+    rows[0]["match"]["top5"][0] = "other"
+    with pytest.raises(ValueError, match="source"):
+        verify(report)
+    rows[0]["match"]["top5"][0] = docs[0]
     rows.reverse()
     with pytest.raises(ValueError, match="order"):
         verify(report)
