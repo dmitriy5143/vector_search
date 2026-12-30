@@ -162,3 +162,29 @@ def test_all_public_cutoffs_include_misses():
     assert m["NDCG@3"] == 0.375 and m["Recall@5"] == 0.5
     assert m["MRR@10"] == 0.35833 and m["P@5"] == 0.1
     assert len(m) == 16
+
+
+def test_audit_cli_checks_all_comparisons_and_does_not_rewrite(monkeypatch, tmp_path):
+    import sys
+
+    saved = tmp_path / "xquad_audit.json"
+    baseline = {
+        "run_count": 35,
+        "queries": 1190,
+        "runs": {},
+        "primary_minus": {},
+        "leader_comparisons": {"gdn": 1},
+    }
+    saved.write_text(json.dumps(baseline))
+    monkeypatch.setattr(audit, "OUT", tmp_path)
+    monkeypatch.setattr(sys, "argv", ["audit_xquad.py", "--verify"])
+    monkeypatch.setattr(audit, "audit", lambda _: baseline)
+    audit.main()
+    changed = dict(baseline, leader_comparisons={"gdn": 2})
+    monkeypatch.setattr(audit, "audit", lambda _: changed)
+    with pytest.raises(ValueError, match="leader_comparisons"):
+        audit.main()
+    assert json.loads(saved.read_text()) == baseline
+    monkeypatch.setattr(sys, "argv", ["audit_xquad.py", "--verify", "--write"])
+    with pytest.raises(SystemExit):
+        audit.main()

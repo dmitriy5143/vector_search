@@ -66,7 +66,7 @@ python -m scripts.leader_infer --verify
 ```bash
 python -m scripts.leader_data
 python -m scripts.review_gdn --verify
-python scripts/audit_xquad.py --directory .cache/rus-xquad
+python scripts/audit_xquad.py --directory .cache/rus-xquad --verify
 python -m scripts.xquad_bundle --output ../XQuAD_leader_audit.zip
 python -m scripts.leader_dashboard --output "../15 ошибок XQuAD.html"
 python -m scripts.review_gdn --verify --weights --overlap
@@ -76,3 +76,7 @@ python -m scripts.leader_infer --verify --recompute
 ```
 
 Для нового прогона без qrels запустите сервер Qwen и команду `python -m scripts.leader_infer --live`. Она строит индекс и оценки заново и пишет отдельную выдачу в .cache/leader_live.trec.gz. Для повторения дополнительных прогонов в рабочей копии используются `python -m src.effdl.leader_infer --live` и `python -m src.effdl.rescue_sber --live`. Они сохраняют ответы по SHA-256 запросов в .cache/leader_extra. В новой копии кэш изначально пуст. Затем для обновления численных сводок вызовите команды leader_eval и rescue_eval без --verify. Исторические результаты включены в архив.
+
+### Полная сверка выдач
+
+Команда с `--verify` повторно рассчитывает все 35 выдач по исходным ID, включая обе серии с бюджетами 93 и 166 вызовов. Она проверяет также попарные сравнения и исключение статей по одной. При несовпадении с [сохранённой сводкой](../results/xquad_audit.json) команда завершается ошибкой и сохраняет исходный файл. Вариант без `--directory` получает три небольших публичных файла с контрольными суммами. Модели для этой проверки не требуются.

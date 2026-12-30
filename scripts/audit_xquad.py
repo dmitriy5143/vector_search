@@ -212,9 +212,24 @@ def main():
     parser.add_argument(
         "--directory", type=Path, help="Local directory with pinned qrels and JSONL"
     )
-    parser.add_argument("--write", action="store_true", help="Save the independent audit")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--write", action="store_true", help="Save the independent audit")
+    action.add_argument(
+        "--verify",
+        action="store_true",
+        help="Compare the complete audit with the saved result, without updating it",
+    )
     args = parser.parse_args()
     result = audit(args.directory)
+    if args.verify:
+        expected = json.loads((OUT / "xquad_audit.json").read_text())
+        if result != expected:
+            changed = [
+                key
+                for key in sorted(result.keys() | expected.keys())
+                if key not in result or key not in expected or result[key] != expected[key]
+            ]
+            raise ValueError(f"TREC audit disagrees with xquad_audit.json: {changed}")
     print(f"{result['run_count']} complete rankings, {result['queries']} queries each")
     for k, x in result["runs"].items():
         print(
