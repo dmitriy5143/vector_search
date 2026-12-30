@@ -711,7 +711,7 @@ def bibliography(r):
         )
     )
     r.paragraph(
-        "В архиве исследовательской ветки research/sberquad-local-rag доступны код, веса малых моделей, выдачи и сырые замеры. Указатель экспериментов — docs/experiments.md. Для проверки без сети выполните python -m scripts.verify_release из корня проекта."
+        "В ветке main репозитория доступны код, веса малых моделей, выдачи и сырые замеры. Указатель экспериментов — docs/experiments.md. Для проверки без сети выполните python -m scripts.verify_release из корня проекта."
     )
     r.note(
         "Открытые таблицы [4] и [5] проверены 30 декабря 2026 г. Протоколы сравнений приведены в docs/xquad_protocol.md, docs/chain_protocol.md и docs/chain_holdout.md."

@@ -267,9 +267,7 @@ def introduction(r, ret, qa, rus):
         line=15.1,
     )
     r.small(
-        "Исходный код  ·  "
-        + link(REPO, "github.com/dmitriy5143/vector_search")
-        + "  ·  Локальная ветка research/sberquad-local-rag"
+        "Исходный код  ·  " + link(REPO, "github.com/dmitriy5143/vector_search") + "  ·  Ветка main"
     )
     r.section("1   Введение")
     r.paragraph(
