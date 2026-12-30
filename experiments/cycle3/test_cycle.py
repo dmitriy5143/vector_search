@@ -90,3 +90,32 @@ def test_offline():
     assert report["methods"]["previous"]["ndcg10"] == pytest.approx(0.764810962)
     assert report["methods"]["mask5"]["recall10"] == report["methods"]["before"]["recall10"]
     assert report["coverage"]["union"]["recall"] >= report["coverage"]["mix50"]["recall"]
+
+
+def test_diagnostics_and_locked_ten():
+    from . import diagnostics
+
+    new = np.arange(20)[None, :]
+    old = np.arange(9, -1, -1)[None, :]
+    runs = rank.lock_ten(new, old)
+    assert runs["anchor"].tolist() == [[9, 0, 1, 2, 3, 4, 5, 6, 7, 8]]
+    assert rank.lock_ten(new, old + 1)["anchor"].tolist() == new[:, :10].tolist()
+    report = diagnostics.compute()
+    assert report["controls"]["anchor"]["recall10"] == report["controls"]["after"]["recall10"]
+    assert report["cases"]["64"]["in16"] <= report["cases"]["64"]["pool"]
+
+
+def test_dashboard(tmp_path):
+    from .cases.dashboard import build
+
+    page = tmp_path / "test.html"
+    build(evaluate.HERE / "outcomes.tsv", page)
+    assert page.read_bytes() == (evaluate.HERE / "cases" / "index.html").read_bytes()
+
+
+def test_rrf_exact_tie_keeps_first_appearance():
+    # 2/18 + 1/18 = 2/20 + 1/15. Floating-point addition breaks this tie.
+    a = np.arange(10)[None, :]
+    b = np.array([[21, 22, 23, 24, 9, 25, 26, 7]])
+    order = rank.fuse(a, b, weight=2, k=10)[0].tolist()
+    assert order.index(7) < order.index(9)

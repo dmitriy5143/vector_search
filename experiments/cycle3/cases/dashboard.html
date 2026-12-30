@@ -79,6 +79,7 @@ details.case{border-top:1px solid var(--line)}
 <b>B</b> поровну учитывает до 100 результатов после Qwen и до 100 результатов локальной Giga.
 В обоих случаях складываются взвешенные обратные ранги с константой 10.
 Локальную Giga оцениваем на этих же запросах. Средние из внешних таблиц здесь не используются.</p>
+<p>В двух дополнительных опытах меняем только порядок новой десятки. <b>Закрепление</b> возвращает прежнюю первую статью на первое место, если она осталась в десятке. <b>Согласование</b> суммирует обратные ранги в двух десятках. Отсутствие в прежней десятке считаем местом 11.</p>
 <p>Recall@10 — доля размеченных статей, попавших в десятку. nDCG@10 учитывает позиции этих статей с логарифмической скидкой относительно идеальной выдачи.
 В сводке приведены средние по запросам. Разность равна результату сравниваемой системы минус базовый результат.
 Победы, равенства и потери определяются по выбранной метрике до округления. Сводки не зависят от фильтров списка.</p>
@@ -105,7 +106,7 @@ details.case{border-top:1px solid var(--line)}
 "use strict";
 const $ = id => document.getElementById(id);
 const systems = {previous:"Исходная",mix50:"Смесь BM25 и E5",before:"До Qwen",after:"После Qwen",
-                 A:"A · Без Giga",giga_local:"Giga локально",B:"B · С Giga"};
+                 anchor:"Закрепление",agreement:"Согласование",A:"A · Без Giga",giga_local:"Giga локально",B:"B · С Giga"};
 const labels = {all:"Все",in10:"Места 6–10",deep:"Ниже 10",cut:"Порог 20",absent:"Вне 50"};
 const metrics = {recall:"Recall@10",ndcg:"nDCG@10"};
 const all = JSON.parse($("data").textContent);
@@ -128,7 +129,7 @@ for(const x of all) {
 for(const key of ["base","target"]) {
   for(const [k,v] of Object.entries(systems)) $(key).add(new Option(v,k));
 }
-$("target").value="A";
+$("target").value="after";
 let group="all";
 const value = (x,key,m=$("metric").value) => x.scores[$(key).value][m];
 const delta = x => value(x,"target") - value(x,"base");
@@ -147,9 +148,13 @@ function summary(xs,name) {
   return head+table+'</tbody></table><small>'+metrics[$("metric").value]+'</small>'+bar+
     '<div class="counts"><b class="plus">Победы '+counts.plus+'</b><span>Без изменений '+counts.equal+'</span><b class="minus">Потери '+counts.minus+'</b></div>';
 }
-const cols = {id:"ID статьи",bm25_10:"BM25",e5_10:"E5",mix50:"Смесь",bge:"BGE",previous:"Исх.",union:"Пул",
-              before:"До Qwen",after:"После",A:"A",giga_local:"Giga",B:"B"};
+const cols = {id:"ID статьи",bge:"BGE",previous:"Исх.",union:"Пул",
+              before:"До Qwen",after:"После",anchor:"Закр.",agreement:"Согл.",A:"A",giga_local:"Giga",B:"B"};
 function details(x) {
+  const sources = x.docs.map(d=>{
+    const rank = (key,title,k) => '<span class="'+(d[key] && d[key]<=k?"top":"outside")+'">'+title+' '+(d[key]||'—')+'</span>';
+    return '<div><b>'+d.id+'</b> · '+[rank("mix50","Смесь",50),rank("bm25","BM25",15),rank("e5","E5",15),rank("windows","Фрагменты",15),rank("terms","Термины",15)].join(' · ')+'</div>';
+  }).join("");
   const head = Object.values(cols).map(title=>'<th>'+title+'</th>').join("");
   const body = x.docs.map(d=>'<tr>'+Object.keys(cols).map(k=>{
     if(k==="id") return '<td>'+d.id+'</td>';
@@ -157,8 +162,8 @@ function details(x) {
     return '<td class="'+(d[k] && d[k]<=10?"top":"outside")+'">'+(d[k]||"—")+'</td>';
   }).join("")+'</tr>').join("");
   return '<div class="expanded"><p>Исходный пул BGE — '+x.pool+' статей. '+(x.routed==="1"?"Запрос передан Qwen.":"Qwen не вызывался.")+
-    '</p><div class="scroll"><table><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>'+
-    '<small>Глубина BM25, E5, исходной системы, A и B — 10, смеси — 50, Giga — 100. Для новых оценок до и после Qwen показаны все доступные ранги.</small></div>';
+    '</p>'+sources+'<small>Выделены места, с которых статья попадает в общий пул. Для смеси берём 50 статей, для каждого отдельного поиска 15 из 100.</small><div class="scroll"><table><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>'+
+    '<small>Глубина исходной системы, обеих перестановок, A и B — 10, Giga — 100. Для новых оценок до и после Qwen показаны все доступные ранги.</small></div>';
 }
 function line(x) {
   const cell = k=>'<span class="num"><small>'+selected(k)+'</small>'+fmt(value(x,k))+'</span>';

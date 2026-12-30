@@ -90,7 +90,19 @@ def coverage(hits, weights):
 def cases(ids, refs, dids, runs):
     output = io.StringIO()
     writer = csv.writer(output, delimiter="\t", lineterminator="\n")
-    keys = ("before", "after", "A", "giga_local", "B")
+    keys = (
+        "before",
+        "after",
+        "A",
+        "giga_local",
+        "B",
+        "anchor",
+        "agreement",
+        "bm25",
+        "e5",
+        "windows",
+        "terms",
+    )
     writer.writerow(["qid", "did", "group", "previous", "mix50", "union", *keys])
     masks = []
     with (HERE / "cases" / "ranks.tsv").open() as f:
@@ -214,6 +226,23 @@ def evaluate(write=False, official=False, verify_text=False):
     pools["old_pool"] = coverage(
         gains(np.where(np.isfinite(stage["logits"]), stage["ids"], -1)).sum(1), counts
     )
+    recovery = {}
+    original = gains(old)
+    for name in ("after", "anchor", "A", "B", "giga_local"):
+        mask = gains(runs[name][:, :10])
+        same = (
+            ((old[:, :, None] == runs[name][:, None, :10]) & original[:, :, None].astype(bool))
+            .any(axis=1)
+            .sum()
+        )
+        recovery[name] = {
+            "retained": int(same),
+            "lost": int(original.sum() - same),
+            "added": int(mask.sum() - same),
+        }
+    recovery["old_first_inside_new_ten"] = int(
+        (old[:, 0, None] == runs["after"][:, :10]).any(1).sum()
+    )
     tests = {}
     for new in ("A", "B"):
         for base in ("previous", "giga_local"):
@@ -222,6 +251,13 @@ def evaluate(write=False, official=False, verify_text=False):
                 stats.pop("passed")
                 tests[f"{new}-{base}-{metric}"] = stats
     holm(tests)
+    extra = {}
+    for new in ("after", "anchor"):
+        for metric in METRICS:
+            stats = prev.compare(measures[new][metric], measures["giga_local"][metric], groups)
+            stats.pop("passed")
+            extra[f"{new}-giga_local-{metric}"] = stats
+    holm(extra)
     changes = {}
     for a, b in (
         ("after", "before"),
@@ -248,7 +284,9 @@ def evaluate(write=False, official=False, verify_text=False):
         "methods": methods,
         "slices": slices,
         "coverage": pools,
+        "overlap": recovery,
         "tests": tests,
+        "posthoc_local": extra,
         "changes": changes,
         "work": {
             "old_pairs": int(np.isfinite(stage["logits"]).sum()),

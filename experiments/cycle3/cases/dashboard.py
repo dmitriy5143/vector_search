@@ -16,6 +16,12 @@ DEPTH = {
     "A": 10,
     "giga_local": 100,
     "B": 10,
+    "anchor": 10,
+    "agreement": 10,
+    "bm25": 100,
+    "e5": 100,
+    "windows": 100,
+    "terms": 100,
 }
 GROUPS = {"in10": 19, "deep": 10, "cut": 7, "absent": 28, "other": 236}
 
@@ -54,6 +60,14 @@ def dataset(outcomes):
             raise ValueError(f"{q}/{d}: inconsistent pool membership")
         if before and max(before, after) > 16 and before != after:
             raise ValueError(f"{q}/{d}: Qwen changed a position outside the first 16")
+        for name in ("anchor", "agreement"):
+            if bool(ranks[name]) != bool(after and after <= 10):
+                raise ValueError(f"{name} must preserve top-ten membership")
+        if (
+            any((ranks[k] or 101) <= 15 for k in ("bm25", "e5", "windows", "terms"))
+            and not ranks["union"]
+        ):
+            raise ValueError(f"{q}/{d}: extra candidate missing from union")
         if ranks["mix50"] and not ranks["union"]:
             raise ValueError(f"{q}/{d}: initial candidate missing from union")
         if group != "other":

@@ -1,5 +1,7 @@
 """Pure NumPy replay of the fixed rankings in protocol.md. Inputs are positional indices."""
 
+from fractions import Fraction
+
 import numpy as np
 
 
@@ -37,9 +39,22 @@ def fuse(first, second, weight=1, k=10):
         for row, w in ((a, weight), (b, 1)):
             for r, d in enumerate(row[:100], 1):
                 if d >= 0:
-                    votes[d] = votes.get(d, 0.0) + w / (10 + r)
+                    votes[d] = votes.get(d, 0) + Fraction(w, 10 + r)
         out.append(sorted(votes, key=votes.get, reverse=True)[:k])
     return np.asarray(out)
+
+
+def lock_ten(new, old):
+    ids = new[:, :10]
+    previous = old[:, :10]
+    anchor = ids == previous[:, 0, None]
+    positions = np.arange(1, 11)
+    lookup = np.where(ids[:, :, None] == previous[:, None, :], positions, 11).min(2)
+    scores = 1 / (10 + positions) + 1 / (10 + lookup)
+    return {
+        "anchor": sorted_rows(ids, anchor.astype(int))[0],
+        "agreement": sorted_rows(ids, scores)[0],
+    }
 
 
 def replay(candidates, raw, old, giga):
@@ -59,6 +74,7 @@ def replay(candidates, raw, old, giga):
         "before": before,
         "mask5": promote(before, score, raw, 5),
         "after": after,
+        **lock_ten(after, old),
         "A_before": fuse(before[:, :16], old[:, :10], 2),
         "A": fuse(after[:, :16], old[:, :10], 2),
         "B_before": fuse(before, giga),
