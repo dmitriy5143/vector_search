@@ -1,0 +1,32 @@
+{
+  "unique": {
+    "state_bytes": 17408,
+    "exact": 1.0,
+    "noisy": 1.0,
+    "fp32_128": {
+      "state_bytes": 16512,
+      "exact": 0.17529296875,
+      "noisy": 0.1787109375
+    },
+    "fp32_1024": {
+      "state_bytes": 132096,
+      "exact": 1.0,
+      "noisy": 1.0
+    }
+  },
+  "overwrite": {
+    "state_bytes": 17408,
+    "exact": 1.0,
+    "noisy": 1.0,
+    "fp32_128": {
+      "state_bytes": 16512,
+      "exact": 1.0,
+      "noisy": 1.0
+    },
+    "fp32_1024": {
+      "state_bytes": 132096,
+      "exact": 1.0,
+      "noisy": 1.0
+    }
+  }
+}

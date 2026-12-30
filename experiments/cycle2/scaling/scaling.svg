@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700">
+<title>Восстановление значения по ключу и контроль масштаба логитов</title>
+<rect width="1120" height="700" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="44" y="40" text-anchor="start" font-size="28" fill="#25496d" font-weight="700">Поиск значения по точному ключу</text>
+<text x="44" y="69" text-anchor="start" font-size="17" fill="#536b79" font-weight="400">Доля верных ответов, %. По 128 потоков и 16 запросов на точку. У GDN и GDN-2 усреднены три запуска.</text>
+<line x1="45" x2="77" y1="101" y2="101" stroke="#008575" stroke-width="3"/>
+<circle cx="61" cy="101" r="4" fill="#008575"/>
+<text x="87" y="106" text-anchor="start" font-size="16" fill="#008575" font-weight="700">GDN-2</text>
+<line x1="205" x2="237" y1="101" y2="101" stroke="#25496d" stroke-width="3"/>
+<circle cx="221" cy="101" r="4" fill="#25496d"/>
+<text x="247" y="106" text-anchor="start" font-size="16" fill="#25496d" font-weight="700">GDN</text>
+<line x1="335" x2="367" y1="101" y2="101" stroke="#b55928" stroke-width="3"/>
+<circle cx="351" cy="101" r="4" fill="#b55928"/>
+<text x="377" y="106" text-anchor="start" font-size="16" fill="#b55928" font-weight="700">Полное внимание</text>
+<line x1="590" x2="622" y1="101" y2="101" stroke="#536b79" stroke-width="3"/>
+<circle cx="606" cy="101" r="4" fill="#536b79"/>
+<text x="632" y="106" text-anchor="start" font-size="16" fill="#536b79" font-weight="700">Внимание с проверкой актуальности</text>
+<text x="80" y="151" text-anchor="start" font-size="19" fill="#25496d" font-weight="700">Каждый ключ записан один раз</text>
+<text x="68" y="392.0" text-anchor="end" font-size="14" fill="#536b79" font-weight="400">0</text>
+<line x1="80" x2="518" y1="387.0" y2="387.0" stroke="#dfe7ea" stroke-width="1"/>
+<text x="68" y="340.0" text-anchor="end" font-size="14" fill="#536b79" font-weight="400">25</text>
+<line x1="80" x2="518" y1="335.0" y2="335.0" stroke="#dfe7ea" stroke-width="1"/>
+<text x="68" y="288.0" text-anchor="end" font-size="14" fill="#536b79" font-weight="400">50</text>
+<line x1="80" x2="518" y1="283.0" y2="283.0" stroke="#dfe7ea" stroke-width="1"/>
+<text x="68" y="236.0" text-anchor="end" font-size="14" fill="#536b79" font-weight="400">75</text>
+<line x1="80" x2="518" y1="231.0" y2="231.0" stroke="#dfe7ea" stroke-width="1"/>
+<text x="68" y="184.0" text-anchor="end" font-size="14" fill="#536b79" font-weight="400">100</text>
+<line x1="80" x2="518" y1="179.0" y2="179.0" stroke="#dfe7ea" stroke-width="1"/>
+<text x="80" y="410" text-anchor="middle" font-size="14" fill="#536b79" font-weight="400">16</text>
+<text x="153" y="410" text-anchor="middle" font-size="14" fill="#536b79" font-weight="400">32</text>
+<text x="226" y="410" text-anchor="middle" font-size="14" fill="#536b79" font-weight="400">64</text>
+<text x="299" y="410" text-anchor="middle" font-size="14" fill="#536b79" font-weight="400">128</text>
+<text x="372" y="410" text-anchor="middle" font-size="14" fill="#536b79" font-weight="400">256</text>
+<text x="445" y="410" text-anchor="middle" font-size="14" fill="#536b79" font-weight="400">512</text>
+<text x="518" y="410" text-anchor="middle" font-size="14" fill="#536b79" font-weight="400">1024</text>
+<text x="299" y="437" text-anchor="middle" font-size="15" fill="#536b79" font-weight="400">Число записей</text>
+<line x1="80" x2="153" y1="179.0" y2="179.0" stroke="#b55928" stroke-width="2.7"/>
+<line x1="153" x2="226" y1="179.0" y2="179.0" stroke="#b55928" stroke-width="2.7"/>
+<line x1="226" x2="299" y1="179.0" y2="179.0" stroke="#b55928" stroke-width="2.7"/>
+<line x1="299" x2="372" y1="179.0" y2="179.0" stroke="#b55928" stroke-width="2.7"/>
+<line x1="372" x2="445" y1="179.0" y2="179.0" stroke="#b55928" stroke-width="2.7"/>
+<line x1="445" x2="518" y1="179.0" y2="179.0" stroke="#b55928" stroke-width="2.7"/>
+<circle cx="80" cy="179.0" r="4.4" fill="#b55928"/>
+<circle cx="153" cy="179.0" r="4.4" fill="#b55928"/>
+<circle cx="226" cy="179.0" r="4.4" fill="#b55928"/>
+<circle cx="299" cy="179.0" r="4.4" fill="#b55928"/>
+<circle cx="372" cy="179.0" r="4.4" fill="#b55928"/>
+<circle cx="445" cy="179.0" r="4.4" fill="#b55928"/>
+<circle cx="518" cy="179.0" r="4.4" fill="#b55928"/>
+<line x1="80" x2="153" y1="179.0" y2="179.0" stroke="#536b79" stroke-width="2.7"/>
+<line x1="153" x2="226" y1="179.0" y2="179.0" stroke="#536b79" stroke-width="2.7"/>
+<line x1="226" x2="299" y1="179.0" y2="179.0" stroke="#536b79" stroke-width="2.7"/>
+<line x1="299" x2="372" y1="179.0" y2="179.0" stroke="#536b79" stroke-width="2.7"/>
+<line x1="372" x2="445" y1="179.0" y2="179.0" stroke="#536b79" stroke-width="2.7"/>
+<line x1="445" x2="518" y1="179.0" y2="179.0" stroke="#536b79" stroke-width="2.7"/>
+<circle cx="80" cy="179.0" r="4.4" fill="#536b79"/>
+<circle cx="153" cy="179.0" r="4.4" fill="#536b79"/>
+<circle cx="226" cy="179.0" r="4.4" fill="#536b79"/>
+<circle cx="299" cy="179.0" r="4.4" fill="#536b79"/>
+<circle cx="372" cy="179.0" r="4.4" fill="#536b79"/>
+<circle cx="445" cy="179.0" r="4.4" fill="#536b79"/>
+<circle cx="518" cy="179.0" r="4.4" fill="#536b79"/>
+<line x1="80" x2="153" y1="186.24479166666666" y2="228.2578125" stroke="#25496d" stroke-width="2.7"/>
+<line x1="153" x2="226" y1="228.2578125" y2="287.4010416666667" stroke="#25496d" stroke-width="2.7"/>
+<line x1="226" x2="299" y1="287.4010416666667" y2="327.2473958333333" stroke="#25496d" stroke-width="2.7"/>
+<line x1="299" x2="372" y1="327.2473958333333" y2="352.6380208333333" stroke="#25496d" stroke-width="2.7"/>
+<line x1="372" x2="445" y1="352.6380208333333" y2="363.9453125" stroke="#25496d" stroke-width="2.7"/>
+<line x1="445" x2="518" y1="363.9453125" y2="368.109375" stroke="#25496d" stroke-width="2.7"/>
+<circle cx="80" cy="186.24479166666666" r="4.4" fill="#25496d"/>
+<circle cx="153" cy="228.2578125" r="4.4" fill="#25496d"/>
+<circle cx="226" cy="287.4010416666667" r="4.4" fill="#25496d"/>
+<circle cx="299" cy="327.2473958333333" r="4.4" fill="#25496d"/>
+<circle cx="372" cy="352.6380208333333" r="4.4" fill="#25496d"/>
+<circle cx="445" cy="363.9453125" r="4.4" fill="#25496d"/>
+<circle cx="518" cy="368.109375" r="4.4" fill="#25496d"/>
+<line x1="80" x2="153" y1="180.55729166666666" y2="190.61197916666666" stroke="#008575" stroke-width="2.7"/>
+<line x1="153" x2="226" y1="190.61197916666666" y2="235.1640625" stroke="#008575" stroke-width="2.7"/>
+<line x1="226" x2="299" y1="235.1640625" y2="290.2786458333333" stroke="#008575" stroke-width="2.7"/>
+<line x1="299" x2="372" y1="290.2786458333333" y2="329.6510416666667" stroke="#008575" stroke-width="2.7"/>
+<line x1="372" x2="445" y1="329.6510416666667" y2="355.3802083333333" stroke="#008575" stroke-width="2.7"/>
+<line x1="445" x2="518" y1="355.3802083333333" y2="364.2838541666667" stroke="#008575" stroke-width="2.7"/>
+<circle cx="80" cy="180.55729166666666" r="4.4" fill="#008575"/>
+<circle cx="153" cy="190.61197916666666" r="4.4" fill="#008575"/>
+<circle cx="226" cy="235.1640625" r="4.4" fill="#008575"/>
+<circle cx="299" cy="290.2786458333333" r="4.4" fill="#008575"/>
+<circle cx="372" cy="329.6510416666667" r="4.4" fill="#008575"/>
+<circle cx="445" cy="355.3802083333333" r="4.4" fill="#008575"/>
+<circle cx="518" cy="364.2838541666667" r="4.4" fill="#008575"/>
+<text x="630" y="151" text-anchor="start" font-size="19" fill="#25496d" font-weight="700">16 ключей с перезаписью</text>
+<text x="618" y="392.0" text-anchor="end" font-size="14" fill="#536b79" font-weight="400">0</text>
+<line x1="630" x2="1068" y1="387.0" y2="387.0" stroke="#dfe7ea" stroke-width="1"/>
+<text x="618" y="340.0" text-anchor="end" font-size="14" fill="#536b79" font-weight="400">25</text>
+<line x1="630" x2="1068" y1="335.0" y2="335.0" stroke="#dfe7ea" stroke-width="1"/>
+<text x="618" y="288.0" text-anchor="end" font-size="14" fill="#536b79" font-weight="400">50</text>
+<line x1="630" x2="1068" y1="283.0" y2="283.0" stroke="#dfe7ea" stroke-width="1"/>
+<text x="618" y="236.0" text-anchor="end" font-size="14" fill="#536b79" font-weight="400">75</text>
+<line x1="630" x2="1068" y1="231.0" y2="231.0" stroke="#dfe7ea" stroke-width="1"/>
+<text x="618" y="184.0" text-anchor="end" font-size="14" fill="#536b79" font-weight="400">100</text>
+<line x1="630" x2="1068" y1="179.0" y2="179.0" stroke="#dfe7ea" stroke-width="1"/>
+<text x="630" y="410" text-anchor="middle" font-size="14" fill="#536b79" font-weight="400">16</text>
+<text x="703" y="410" text-anchor="middle" font-size="14" fill="#536b79" font-weight="400">32</text>
+<text x="776" y="410" text-anchor="middle" font-size="14" fill="#536b79" font-weight="400">64</text>
+<text x="849" y="410" text-anchor="middle" font-size="14" fill="#536b79" font-weight="400">128</text>
+<text x="922" y="410" text-anchor="middle" font-size="14" fill="#536b79" font-weight="400">256</text>
+<text x="995" y="410" text-anchor="middle" font-size="14" fill="#536b79" font-weight="400">512</text>
+<text x="1068" y="410" text-anchor="middle" font-size="14" fill="#536b79" font-weight="400">1024</text>
+<text x="849" y="437" text-anchor="middle" font-size="15" fill="#536b79" font-weight="400">Число записей</text>
+<line x1="630" x2="703" y1="179.0" y2="276.09375" stroke="#b55928" stroke-width="2.7"/>
+<line x1="703" x2="776" y1="276.09375" y2="315.5" stroke="#b55928" stroke-width="2.7"/>
+<line x1="776" x2="849" y1="315.5" y2="333.2734375" stroke="#b55928" stroke-width="2.7"/>
+<line x1="849" x2="922" y1="333.2734375" y2="345.8671875" stroke="#b55928" stroke-width="2.7"/>
+<line x1="922" x2="995" y1="345.8671875" y2="354.1953125" stroke="#b55928" stroke-width="2.7"/>
+<line x1="995" x2="1068" y1="354.1953125" y2="358.15625" stroke="#b55928" stroke-width="2.7"/>
+<circle cx="630" cy="179.0" r="4.4" fill="#b55928"/>
+<circle cx="703" cy="276.09375" r="4.4" fill="#b55928"/>
+<circle cx="776" cy="315.5" r="4.4" fill="#b55928"/>
+<circle cx="849" cy="333.2734375" r="4.4" fill="#b55928"/>
+<circle cx="922" cy="345.8671875" r="4.4" fill="#b55928"/>
+<circle cx="995" cy="354.1953125" r="4.4" fill="#b55928"/>
+<circle cx="1068" cy="358.15625" r="4.4" fill="#b55928"/>
+<line x1="630" x2="703" y1="179.0" y2="179.0" stroke="#536b79" stroke-width="2.7"/>
+<line x1="703" x2="776" y1="179.0" y2="179.0" stroke="#536b79" stroke-width="2.7"/>
+<line x1="776" x2="849" y1="179.0" y2="179.0" stroke="#536b79" stroke-width="2.7"/>
+<line x1="849" x2="922" y1="179.0" y2="179.0" stroke="#536b79" stroke-width="2.7"/>
+<line x1="922" x2="995" y1="179.0" y2="179.0" stroke="#536b79" stroke-width="2.7"/>
+<line x1="995" x2="1068" y1="179.0" y2="179.0" stroke="#536b79" stroke-width="2.7"/>
+<circle cx="630" cy="179.0" r="4.4" fill="#536b79"/>
+<circle cx="703" cy="179.0" r="4.4" fill="#536b79"/>
+<circle cx="776" cy="179.0" r="4.4" fill="#536b79"/>
+<circle cx="849" cy="179.0" r="4.4" fill="#536b79"/>
+<circle cx="922" cy="179.0" r="4.4" fill="#536b79"/>
+<circle cx="995" cy="179.0" r="4.4" fill="#536b79"/>
+<circle cx="1068" cy="179.0" r="4.4" fill="#536b79"/>
+<line x1="630" x2="703" y1="186.07552083333334" y2="188.81770833333334" stroke="#25496d" stroke-width="2.7"/>
+<line x1="703" x2="776" y1="188.81770833333334" y2="188.68229166666666" stroke="#25496d" stroke-width="2.7"/>
+<line x1="776" x2="849" y1="188.68229166666666" y2="190.171875" stroke="#25496d" stroke-width="2.7"/>
+<line x1="849" x2="922" y1="190.171875" y2="189.12239583333334" stroke="#25496d" stroke-width="2.7"/>
+<line x1="922" x2="995" y1="189.12239583333334" y2="189.8671875" stroke="#25496d" stroke-width="2.7"/>
+<line x1="995" x2="1068" y1="189.8671875" y2="191.52604166666666" stroke="#25496d" stroke-width="2.7"/>
+<circle cx="630" cy="186.07552083333334" r="4.4" fill="#25496d"/>
+<circle cx="703" cy="188.81770833333334" r="4.4" fill="#25496d"/>
+<circle cx="776" cy="188.68229166666666" r="4.4" fill="#25496d"/>
+<circle cx="849" cy="190.171875" r="4.4" fill="#25496d"/>
+<circle cx="922" cy="189.12239583333334" r="4.4" fill="#25496d"/>
+<circle cx="995" cy="189.8671875" r="4.4" fill="#25496d"/>
+<circle cx="1068" cy="191.52604166666666" r="4.4" fill="#25496d"/>
+<line x1="630" x2="703" y1="180.25260416666666" y2="190.20572916666666" stroke="#008575" stroke-width="2.7"/>
+<line x1="703" x2="776" y1="190.20572916666666" y2="199.4140625" stroke="#008575" stroke-width="2.7"/>
+<line x1="776" x2="849" y1="199.4140625" y2="201.8515625" stroke="#008575" stroke-width="2.7"/>
+<line x1="849" x2="922" y1="201.8515625" y2="203.34114583333334" stroke="#008575" stroke-width="2.7"/>
+<line x1="922" x2="995" y1="203.34114583333334" y2="205.23697916666666" stroke="#008575" stroke-width="2.7"/>
+<line x1="995" x2="1068" y1="205.23697916666666" y2="205.06770833333334" stroke="#008575" stroke-width="2.7"/>
+<circle cx="630" cy="180.25260416666666" r="4.4" fill="#008575"/>
+<circle cx="703" cy="190.20572916666666" r="4.4" fill="#008575"/>
+<circle cx="776" cy="199.4140625" r="4.4" fill="#008575"/>
+<circle cx="849" cy="201.8515625" r="4.4" fill="#008575"/>
+<circle cx="922" cy="203.34114583333334" r="4.4" fill="#008575"/>
+<circle cx="995" cy="205.23697916666666" r="4.4" fill="#008575"/>
+<circle cx="1068" cy="205.06770833333334" r="4.4" fill="#008575"/>
+<line x1="44" x2="1075" y1="459" y2="459" stroke="#dfe7ea" stroke-width="1"/>
+<text x="44" y="490" text-anchor="start" font-size="22" fill="#25496d" font-weight="700">Что меняет один обучаемый множитель перед softmax</text>
+<text x="44" y="520" text-anchor="start" font-size="16" fill="#536b79" font-weight="400">Преимущество GDN-2 над GDN на новых потоках с уникальными ключами, п. п.</text>
+<text x="390" y="555" text-anchor="middle" font-size="16" fill="#25496d" font-weight="700">16</text>
+<text x="390" y="590" text-anchor="middle" font-size="17" fill="#b55928" font-weight="700">3,79</text>
+<text x="390" y="621" text-anchor="middle" font-size="17" fill="#008575" font-weight="700">0,18</text>
+<text x="495" y="555" text-anchor="middle" font-size="16" fill="#25496d" font-weight="700">32</text>
+<text x="495" y="590" text-anchor="middle" font-size="17" fill="#b55928" font-weight="700">17,99</text>
+<text x="495" y="621" text-anchor="middle" font-size="17" fill="#008575" font-weight="700">1,74</text>
+<text x="600" y="555" text-anchor="middle" font-size="16" fill="#25496d" font-weight="700">64</text>
+<text x="600" y="590" text-anchor="middle" font-size="17" fill="#b55928" font-weight="700">25,99</text>
+<text x="600" y="621" text-anchor="middle" font-size="17" fill="#008575" font-weight="700">4,20</text>
+<text x="705" y="555" text-anchor="middle" font-size="16" fill="#25496d" font-weight="700">128</text>
+<text x="705" y="590" text-anchor="middle" font-size="17" fill="#b55928" font-weight="700">19,32</text>
+<text x="705" y="621" text-anchor="middle" font-size="17" fill="#008575" font-weight="700">3,63</text>
+<text x="810" y="555" text-anchor="middle" font-size="16" fill="#25496d" font-weight="700">256</text>
+<text x="810" y="590" text-anchor="middle" font-size="17" fill="#b55928" font-weight="700">10,63</text>
+<text x="810" y="621" text-anchor="middle" font-size="17" fill="#008575" font-weight="700">2,31</text>
+<text x="915" y="555" text-anchor="middle" font-size="16" fill="#25496d" font-weight="700">512</text>
+<text x="915" y="590" text-anchor="middle" font-size="17" fill="#b55928" font-weight="700">5,42</text>
+<text x="915" y="621" text-anchor="middle" font-size="17" fill="#008575" font-weight="700">0,94</text>
+<text x="1020" y="555" text-anchor="middle" font-size="16" fill="#25496d" font-weight="700">1024</text>
+<text x="1020" y="590" text-anchor="middle" font-size="17" fill="#b55928" font-weight="700">2,26</text>
+<text x="1020" y="621" text-anchor="middle" font-size="17" fill="#008575" font-weight="700">0,37</text>
+<text x="44" y="555" text-anchor="start" font-size="16" fill="#25496d" font-weight="700">Число записей</text>
+<text x="44" y="590" text-anchor="start" font-size="16" fill="#b55928" font-weight="400">Фиксированный множитель 8</text>
+<text x="44" y="621" text-anchor="start" font-size="16" fill="#008575" font-weight="400">Обучаемый множитель</text>
+<text x="44" y="665" text-anchor="start" font-size="15" fill="#536b79" font-weight="400">Слева линии полного внимания совпадают. Во всех случаях измерена только память на синтетических данных.</text>
+</g>
+</svg>

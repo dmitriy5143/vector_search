@@ -1,0 +1,982 @@
+[
+  {
+    "mode": "unique",
+    "length": 16,
+    "method": "gdn",
+    "state_bytes": 2048,
+    "write_ms": 0.191667,
+    "read_us": 5.0,
+    "writes_per_s": 83478.11569023358,
+    "queries_per_s": 3199999.9999999995
+  },
+  {
+    "mode": "unique",
+    "length": 16,
+    "method": "gdn2",
+    "state_bytes": 2048,
+    "write_ms": 0.24175,
+    "read_us": 5.458,
+    "writes_per_s": 66184.07445708377,
+    "queries_per_s": 2931476.7314034444
+  },
+  {
+    "mode": "unique",
+    "length": 16,
+    "method": "gdn_mlp",
+    "state_bytes": 2048,
+    "write_ms": 0.41724999999999995,
+    "read_us": 5.625,
+    "writes_per_s": 38346.31515877771,
+    "queries_per_s": 2844444.4444444445
+  },
+  {
+    "mode": "unique",
+    "length": 16,
+    "method": "delta",
+    "state_bytes": 2048,
+    "write_ms": 0.077208,
+    "read_us": 4.875,
+    "writes_per_s": 207232.41114910372,
+    "queries_per_s": 3282051.282051282
+  },
+  {
+    "mode": "unique",
+    "length": 16,
+    "method": "attention",
+    "state_bytes": 4096,
+    "write_ms": 0.014624999999999999,
+    "read_us": 16.583000000000002,
+    "writes_per_s": 1094017.094017094,
+    "queries_per_s": 964843.5144425014
+  },
+  {
+    "mode": "unique",
+    "length": 16,
+    "method": "fresh",
+    "state_bytes": 4096,
+    "write_ms": 0.012417,
+    "read_us": 31.084000000000003,
+    "writes_per_s": 1288556.0119191431,
+    "queries_per_s": 514734.2684339209
+  },
+  {
+    "mode": "unique",
+    "length": 16,
+    "method": "ring8",
+    "state_bytes": 2048,
+    "write_ms": 0.014541,
+    "read_us": 26.375,
+    "writes_per_s": 1100336.9781995737,
+    "queries_per_s": 606635.0710900474
+  },
+  {
+    "mode": "overwrite",
+    "length": 16,
+    "method": "gdn",
+    "state_bytes": 2048,
+    "write_ms": 0.18925,
+    "read_us": 4.7090000000000005,
+    "writes_per_s": 84544.2536327609,
+    "queries_per_s": 3397748.9912932683
+  },
+  {
+    "mode": "overwrite",
+    "length": 16,
+    "method": "gdn2",
+    "state_bytes": 2048,
+    "write_ms": 0.237292,
+    "read_us": 5.3340000000000005,
+    "writes_per_s": 67427.47332400587,
+    "queries_per_s": 2999625.0468691415
+  },
+  {
+    "mode": "overwrite",
+    "length": 16,
+    "method": "gdn_mlp",
+    "state_bytes": 2048,
+    "write_ms": 0.412458,
+    "read_us": 5.375,
+    "writes_per_s": 38791.8285013262,
+    "queries_per_s": 2976744.1860465114
+  },
+  {
+    "mode": "overwrite",
+    "length": 16,
+    "method": "delta",
+    "state_bytes": 2048,
+    "write_ms": 0.078084,
+    "read_us": 4.542,
+    "writes_per_s": 204907.53547461706,
+    "queries_per_s": 3522677.234698371
+  },
+  {
+    "mode": "overwrite",
+    "length": 16,
+    "method": "attention",
+    "state_bytes": 4096,
+    "write_ms": 0.01425,
+    "read_us": 14.542,
+    "writes_per_s": 1122807.0175438595,
+    "queries_per_s": 1100261.3120616146
+  },
+  {
+    "mode": "overwrite",
+    "length": 16,
+    "method": "fresh",
+    "state_bytes": 4096,
+    "write_ms": 0.014457999999999999,
+    "read_us": 25.25,
+    "writes_per_s": 1106653.7557061834,
+    "queries_per_s": 633663.3663366337
+  },
+  {
+    "mode": "overwrite",
+    "length": 16,
+    "method": "ring8",
+    "state_bytes": 2048,
+    "write_ms": 0.014375,
+    "read_us": 23.042,
+    "writes_per_s": 1113043.4782608696,
+    "queries_per_s": 694384.1680409686
+  },
+  {
+    "mode": "unique",
+    "length": 32,
+    "method": "gdn",
+    "state_bytes": 2048,
+    "write_ms": 0.37425,
+    "read_us": 5.25,
+    "writes_per_s": 85504.34201736806,
+    "queries_per_s": 3047619.0476190476
+  },
+  {
+    "mode": "unique",
+    "length": 32,
+    "method": "gdn2",
+    "state_bytes": 2048,
+    "write_ms": 0.441042,
+    "read_us": 5.292000000000001,
+    "writes_per_s": 72555.44823395504,
+    "queries_per_s": 3023431.5948601663
+  },
+  {
+    "mode": "unique",
+    "length": 32,
+    "method": "gdn_mlp",
+    "state_bytes": 2048,
+    "write_ms": 0.800209,
+    "read_us": 5.8340000000000005,
+    "writes_per_s": 39989.55272934946,
+    "queries_per_s": 2742543.7092903666
+  },
+  {
+    "mode": "unique",
+    "length": 32,
+    "method": "delta",
+    "state_bytes": 2048,
+    "write_ms": 0.15025,
+    "read_us": 5.0,
+    "writes_per_s": 212978.36938435942,
+    "queries_per_s": 3199999.9999999995
+  },
+  {
+    "mode": "unique",
+    "length": 32,
+    "method": "attention",
+    "state_bytes": 8192,
+    "write_ms": 0.022458000000000002,
+    "read_us": 21.583,
+    "writes_per_s": 1424882.0019592126,
+    "queries_per_s": 741324.1903349858
+  },
+  {
+    "mode": "unique",
+    "length": 32,
+    "method": "fresh",
+    "state_bytes": 8192,
+    "write_ms": 0.023083,
+    "read_us": 32.666999999999994,
+    "writes_per_s": 1386301.607243426,
+    "queries_per_s": 489790.92050081125
+  },
+  {
+    "mode": "unique",
+    "length": 32,
+    "method": "ring8",
+    "state_bytes": 2048,
+    "write_ms": 0.022667000000000003,
+    "read_us": 25.542,
+    "writes_per_s": 1411743.9449419861,
+    "queries_per_s": 626419.2310703938
+  },
+  {
+    "mode": "overwrite",
+    "length": 32,
+    "method": "gdn",
+    "state_bytes": 2048,
+    "write_ms": 0.382417,
+    "read_us": 4.875,
+    "writes_per_s": 83678.28836061158,
+    "queries_per_s": 3282051.282051282
+  },
+  {
+    "mode": "overwrite",
+    "length": 32,
+    "method": "gdn2",
+    "state_bytes": 2048,
+    "write_ms": 0.47187500000000004,
+    "read_us": 5.375,
+    "writes_per_s": 67814.56953642383,
+    "queries_per_s": 2976744.1860465114
+  },
+  {
+    "mode": "overwrite",
+    "length": 32,
+    "method": "gdn_mlp",
+    "state_bytes": 2048,
+    "write_ms": 0.82525,
+    "read_us": 5.542,
+    "writes_per_s": 38776.128445925475,
+    "queries_per_s": 2887044.3883074704
+  },
+  {
+    "mode": "overwrite",
+    "length": 32,
+    "method": "delta",
+    "state_bytes": 2048,
+    "write_ms": 0.147666,
+    "read_us": 4.75,
+    "writes_per_s": 216705.26729240315,
+    "queries_per_s": 3368421.052631579
+  },
+  {
+    "mode": "overwrite",
+    "length": 32,
+    "method": "attention",
+    "state_bytes": 8192,
+    "write_ms": 0.02275,
+    "read_us": 21.084,
+    "writes_per_s": 1406593.4065934066,
+    "queries_per_s": 758869.2847656991
+  },
+  {
+    "mode": "overwrite",
+    "length": 32,
+    "method": "fresh",
+    "state_bytes": 8192,
+    "write_ms": 0.023,
+    "read_us": 34.625,
+    "writes_per_s": 1391304.347826087,
+    "queries_per_s": 462093.86281588447
+  },
+  {
+    "mode": "overwrite",
+    "length": 32,
+    "method": "ring8",
+    "state_bytes": 2048,
+    "write_ms": 0.022792,
+    "read_us": 23.75,
+    "writes_per_s": 1404001.4040014038,
+    "queries_per_s": 673684.2105263157
+  },
+  {
+    "mode": "unique",
+    "length": 64,
+    "method": "gdn",
+    "state_bytes": 2048,
+    "write_ms": 0.73725,
+    "read_us": 5.125,
+    "writes_per_s": 86809.08782638183,
+    "queries_per_s": 3121951.219512195
+  },
+  {
+    "mode": "unique",
+    "length": 64,
+    "method": "gdn2",
+    "state_bytes": 2048,
+    "write_ms": 0.929541,
+    "read_us": 5.582999999999999,
+    "writes_per_s": 68851.18569272361,
+    "queries_per_s": 2865842.736879814
+  },
+  {
+    "mode": "unique",
+    "length": 64,
+    "method": "gdn_mlp",
+    "state_bytes": 2048,
+    "write_ms": 1.628708,
+    "read_us": 7.917000000000001,
+    "writes_per_s": 39294.95035328616,
+    "queries_per_s": 2020967.5382089175
+  },
+  {
+    "mode": "unique",
+    "length": 64,
+    "method": "delta",
+    "state_bytes": 2048,
+    "write_ms": 0.293375,
+    "read_us": 5.125,
+    "writes_per_s": 218150.8308478909,
+    "queries_per_s": 3121951.219512195
+  },
+  {
+    "mode": "unique",
+    "length": 64,
+    "method": "attention",
+    "state_bytes": 16384,
+    "write_ms": 0.044292000000000005,
+    "read_us": 19.415999999999997,
+    "writes_per_s": 1444956.1997651944,
+    "queries_per_s": 824062.6287597858
+  },
+  {
+    "mode": "unique",
+    "length": 64,
+    "method": "fresh",
+    "state_bytes": 16384,
+    "write_ms": 0.045084,
+    "read_us": 35.833,
+    "writes_per_s": 1419572.3538284092,
+    "queries_per_s": 446515.78154215385
+  },
+  {
+    "mode": "unique",
+    "length": 64,
+    "method": "ring8",
+    "state_bytes": 2048,
+    "write_ms": 0.045833,
+    "read_us": 27.542,
+    "writes_per_s": 1396373.791809395,
+    "queries_per_s": 580930.9418342895
+  },
+  {
+    "mode": "overwrite",
+    "length": 64,
+    "method": "gdn",
+    "state_bytes": 2048,
+    "write_ms": 0.7537499999999999,
+    "read_us": 5.0409999999999995,
+    "writes_per_s": 84908.78938640133,
+    "queries_per_s": 3173973.417972625
+  },
+  {
+    "mode": "overwrite",
+    "length": 64,
+    "method": "gdn2",
+    "state_bytes": 2048,
+    "write_ms": 0.932792,
+    "read_us": 5.541,
+    "writes_per_s": 68611.22308081544,
+    "queries_per_s": 2887565.4214040786
+  },
+  {
+    "mode": "overwrite",
+    "length": 64,
+    "method": "gdn_mlp",
+    "state_bytes": 2048,
+    "write_ms": 1.671542,
+    "read_us": 8.417,
+    "writes_per_s": 38287.999942568,
+    "queries_per_s": 1900914.8152548415
+  },
+  {
+    "mode": "overwrite",
+    "length": 64,
+    "method": "delta",
+    "state_bytes": 2048,
+    "write_ms": 0.29708300000000004,
+    "read_us": 5.167,
+    "writes_per_s": 215428.01170043388,
+    "queries_per_s": 3096574.4145539
+  },
+  {
+    "mode": "overwrite",
+    "length": 64,
+    "method": "attention",
+    "state_bytes": 16384,
+    "write_ms": 0.047166,
+    "read_us": 21.083000000000002,
+    "writes_per_s": 1356909.6382987744,
+    "queries_per_s": 758905.2791348479
+  },
+  {
+    "mode": "overwrite",
+    "length": 64,
+    "method": "fresh",
+    "state_bytes": 16384,
+    "write_ms": 0.04625,
+    "read_us": 35.375,
+    "writes_per_s": 1383783.783783784,
+    "queries_per_s": 452296.8197879859
+  },
+  {
+    "mode": "overwrite",
+    "length": 64,
+    "method": "ring8",
+    "state_bytes": 2048,
+    "write_ms": 0.04375,
+    "read_us": 32.833000000000006,
+    "writes_per_s": 1462857.142857143,
+    "queries_per_s": 487314.59202631493
+  },
+  {
+    "mode": "unique",
+    "length": 128,
+    "method": "gdn",
+    "state_bytes": 2048,
+    "write_ms": 1.481083,
+    "read_us": 5.167,
+    "writes_per_s": 86423.24569251014,
+    "queries_per_s": 3096574.4145539
+  },
+  {
+    "mode": "unique",
+    "length": 128,
+    "method": "gdn2",
+    "state_bytes": 2048,
+    "write_ms": 1.8645,
+    "read_us": 5.5,
+    "writes_per_s": 68651.11289890051,
+    "queries_per_s": 2909090.909090909
+  },
+  {
+    "mode": "unique",
+    "length": 128,
+    "method": "gdn_mlp",
+    "state_bytes": 2048,
+    "write_ms": 3.3042089999999997,
+    "read_us": 7.125,
+    "writes_per_s": 38738.469630704356,
+    "queries_per_s": 2245614.035087719
+  },
+  {
+    "mode": "unique",
+    "length": 128,
+    "method": "delta",
+    "state_bytes": 2048,
+    "write_ms": 0.578958,
+    "read_us": 4.833,
+    "writes_per_s": 221086.84913240685,
+    "queries_per_s": 3310573.1429753774
+  },
+  {
+    "mode": "unique",
+    "length": 128,
+    "method": "attention",
+    "state_bytes": 32768,
+    "write_ms": 0.0875,
+    "read_us": 22.0,
+    "writes_per_s": 1462857.142857143,
+    "queries_per_s": 727272.7272727273
+  },
+  {
+    "mode": "unique",
+    "length": 128,
+    "method": "fresh",
+    "state_bytes": 32768,
+    "write_ms": 0.082792,
+    "read_us": 38.708000000000006,
+    "writes_per_s": 1546043.0959512996,
+    "queries_per_s": 413351.2452206262
+  },
+  {
+    "mode": "unique",
+    "length": 128,
+    "method": "ring8",
+    "state_bytes": 2048,
+    "write_ms": 0.084583,
+    "read_us": 24.583000000000002,
+    "writes_per_s": 1513306.4563801237,
+    "queries_per_s": 650856.2827970549
+  },
+  {
+    "mode": "overwrite",
+    "length": 128,
+    "method": "gdn",
+    "state_bytes": 2048,
+    "write_ms": 1.474542,
+    "read_us": 5.167,
+    "writes_per_s": 86806.61520662009,
+    "queries_per_s": 3096574.4145539
+  },
+  {
+    "mode": "overwrite",
+    "length": 128,
+    "method": "gdn2",
+    "state_bytes": 2048,
+    "write_ms": 1.8683750000000001,
+    "read_us": 5.417,
+    "writes_per_s": 68508.7308489998,
+    "queries_per_s": 2953664.3898836994
+  },
+  {
+    "mode": "overwrite",
+    "length": 128,
+    "method": "gdn_mlp",
+    "state_bytes": 2048,
+    "write_ms": 3.260833,
+    "read_us": 7.875,
+    "writes_per_s": 39253.77349898017,
+    "queries_per_s": 2031746.0317460317
+  },
+  {
+    "mode": "overwrite",
+    "length": 128,
+    "method": "delta",
+    "state_bytes": 2048,
+    "write_ms": 0.582833,
+    "read_us": 4.916,
+    "writes_per_s": 219616.94001540748,
+    "queries_per_s": 3254678.6004882017
+  },
+  {
+    "mode": "overwrite",
+    "length": 128,
+    "method": "attention",
+    "state_bytes": 32768,
+    "write_ms": 0.08779200000000001,
+    "read_us": 22.5,
+    "writes_per_s": 1457991.6165482048,
+    "queries_per_s": 711111.1111111111
+  },
+  {
+    "mode": "overwrite",
+    "length": 128,
+    "method": "fresh",
+    "state_bytes": 32768,
+    "write_ms": 0.08562499999999999,
+    "read_us": 38.25,
+    "writes_per_s": 1494890.5109489053,
+    "queries_per_s": 418300.6535947712
+  },
+  {
+    "mode": "overwrite",
+    "length": 128,
+    "method": "ring8",
+    "state_bytes": 2048,
+    "write_ms": 0.08708300000000001,
+    "read_us": 25.958000000000002,
+    "writes_per_s": 1469862.0855964997,
+    "queries_per_s": 616380.3066492025
+  },
+  {
+    "mode": "unique",
+    "length": 256,
+    "method": "gdn",
+    "state_bytes": 2048,
+    "write_ms": 2.988417,
+    "read_us": 6.2090000000000005,
+    "writes_per_s": 85664.08235530717,
+    "queries_per_s": 2576904.4934772104
+  },
+  {
+    "mode": "unique",
+    "length": 256,
+    "method": "gdn2",
+    "state_bytes": 2048,
+    "write_ms": 3.7029170000000002,
+    "read_us": 6.667,
+    "writes_per_s": 69134.68489841928,
+    "queries_per_s": 2399880.0059997
+  },
+  {
+    "mode": "unique",
+    "length": 256,
+    "method": "gdn_mlp",
+    "state_bytes": 2048,
+    "write_ms": 6.5828750000000005,
+    "read_us": 13.25,
+    "writes_per_s": 38888.7833963124,
+    "queries_per_s": 1207547.1698113207
+  },
+  {
+    "mode": "unique",
+    "length": 256,
+    "method": "delta",
+    "state_bytes": 2048,
+    "write_ms": 1.1795410000000002,
+    "read_us": 5.958,
+    "writes_per_s": 217033.5749244833,
+    "queries_per_s": 2685464.9211144676
+  },
+  {
+    "mode": "unique",
+    "length": 256,
+    "method": "attention",
+    "state_bytes": 65536,
+    "write_ms": 0.174292,
+    "read_us": 37.083,
+    "writes_per_s": 1468799.48592018,
+    "queries_per_s": 431464.5524903595
+  },
+  {
+    "mode": "unique",
+    "length": 256,
+    "method": "fresh",
+    "state_bytes": 65536,
+    "write_ms": 0.17308300000000001,
+    "read_us": 78.292,
+    "writes_per_s": 1479059.1796999127,
+    "queries_per_s": 204363.15332345577
+  },
+  {
+    "mode": "unique",
+    "length": 256,
+    "method": "ring8",
+    "state_bytes": 2048,
+    "write_ms": 0.175,
+    "read_us": 53.5,
+    "writes_per_s": 1462857.142857143,
+    "queries_per_s": 299065.4205607477
+  },
+  {
+    "mode": "overwrite",
+    "length": 256,
+    "method": "gdn",
+    "state_bytes": 2048,
+    "write_ms": 2.953458,
+    "read_us": 8.083,
+    "writes_per_s": 86678.05670505557,
+    "queries_per_s": 1979463.0706420883
+  },
+  {
+    "mode": "overwrite",
+    "length": 256,
+    "method": "gdn2",
+    "state_bytes": 2048,
+    "write_ms": 3.4424170000000003,
+    "read_us": 9.75,
+    "writes_per_s": 74366.35364047992,
+    "queries_per_s": 1641025.641025641
+  },
+  {
+    "mode": "overwrite",
+    "length": 256,
+    "method": "gdn_mlp",
+    "state_bytes": 2048,
+    "write_ms": 6.025250000000001,
+    "read_us": 21.834,
+    "writes_per_s": 42487.86357412556,
+    "queries_per_s": 732802.0518457451
+  },
+  {
+    "mode": "overwrite",
+    "length": 256,
+    "method": "delta",
+    "state_bytes": 2048,
+    "write_ms": 1.174917,
+    "read_us": 8.084,
+    "writes_per_s": 217887.73164402254,
+    "queries_per_s": 1979218.2088075213
+  },
+  {
+    "mode": "overwrite",
+    "length": 256,
+    "method": "attention",
+    "state_bytes": 65536,
+    "write_ms": 0.169291,
+    "read_us": 35.583,
+    "writes_per_s": 1512189.0708897698,
+    "queries_per_s": 449652.9241491723
+  },
+  {
+    "mode": "overwrite",
+    "length": 256,
+    "method": "fresh",
+    "state_bytes": 65536,
+    "write_ms": 0.171459,
+    "read_us": 92.667,
+    "writes_per_s": 1493068.3137076502,
+    "queries_per_s": 172661.24941996613
+  },
+  {
+    "mode": "overwrite",
+    "length": 256,
+    "method": "ring8",
+    "state_bytes": 2048,
+    "write_ms": 0.16933399999999998,
+    "read_us": 54.833999999999996,
+    "writes_per_s": 1511805.0716335764,
+    "queries_per_s": 291789.76547397603
+  },
+  {
+    "mode": "unique",
+    "length": 512,
+    "method": "gdn",
+    "state_bytes": 2048,
+    "write_ms": 6.19025,
+    "read_us": 15.917,
+    "writes_per_s": 82710.71442995033,
+    "queries_per_s": 1005214.5504806181
+  },
+  {
+    "mode": "unique",
+    "length": 512,
+    "method": "gdn2",
+    "state_bytes": 2048,
+    "write_ms": 7.709709,
+    "read_us": 20.166999999999998,
+    "writes_per_s": 66409.76981102659,
+    "queries_per_s": 793375.3161104775
+  },
+  {
+    "mode": "unique",
+    "length": 512,
+    "method": "gdn_mlp",
+    "state_bytes": 2048,
+    "write_ms": 13.023916,
+    "read_us": 24.125,
+    "writes_per_s": 39312.29286183971,
+    "queries_per_s": 663212.4352331606
+  },
+  {
+    "mode": "unique",
+    "length": 512,
+    "method": "delta",
+    "state_bytes": 2048,
+    "write_ms": 2.411916,
+    "read_us": 9.667000000000002,
+    "writes_per_s": 212279.36627975435,
+    "queries_per_s": 1655115.3408503153
+  },
+  {
+    "mode": "unique",
+    "length": 512,
+    "method": "attention",
+    "state_bytes": 131072,
+    "write_ms": 0.353791,
+    "read_us": 63.41700000000001,
+    "writes_per_s": 1447182.0933828163,
+    "queries_per_s": 252298.27964110568
+  },
+  {
+    "mode": "unique",
+    "length": 512,
+    "method": "fresh",
+    "state_bytes": 131072,
+    "write_ms": 0.354459,
+    "read_us": 113.208,
+    "writes_per_s": 1444454.7888472292,
+    "queries_per_s": 141332.76800226132
+  },
+  {
+    "mode": "unique",
+    "length": 512,
+    "method": "ring8",
+    "state_bytes": 2048,
+    "write_ms": 0.349875,
+    "read_us": 74.084,
+    "writes_per_s": 1463379.7784923187,
+    "queries_per_s": 215971.05987797634
+  },
+  {
+    "mode": "overwrite",
+    "length": 512,
+    "method": "gdn",
+    "state_bytes": 2048,
+    "write_ms": 6.330917,
+    "read_us": 23.875,
+    "writes_per_s": 80872.96042579613,
+    "queries_per_s": 670157.0680628272
+  },
+  {
+    "mode": "overwrite",
+    "length": 512,
+    "method": "gdn2",
+    "state_bytes": 2048,
+    "write_ms": 7.738917,
+    "read_us": 17.333000000000002,
+    "writes_per_s": 66159.12795033207,
+    "queries_per_s": 923094.6748975941
+  },
+  {
+    "mode": "overwrite",
+    "length": 512,
+    "method": "gdn_mlp",
+    "state_bytes": 2048,
+    "write_ms": 13.302083,
+    "read_us": 34.75,
+    "writes_per_s": 38490.2123975621,
+    "queries_per_s": 460431.65467625903
+  },
+  {
+    "mode": "overwrite",
+    "length": 512,
+    "method": "delta",
+    "state_bytes": 2048,
+    "write_ms": 2.4364999999999997,
+    "read_us": 8.958,
+    "writes_per_s": 210137.4923045352,
+    "queries_per_s": 1786112.9716454567
+  },
+  {
+    "mode": "overwrite",
+    "length": 512,
+    "method": "attention",
+    "state_bytes": 131072,
+    "write_ms": 0.362625,
+    "read_us": 59.5,
+    "writes_per_s": 1411926.9217511204,
+    "queries_per_s": 268907.56302521005
+  },
+  {
+    "mode": "overwrite",
+    "length": 512,
+    "method": "fresh",
+    "state_bytes": 131072,
+    "write_ms": 0.361958,
+    "read_us": 149.416,
+    "writes_per_s": 1414528.7574801496,
+    "queries_per_s": 107083.57873320126
+  },
+  {
+    "mode": "overwrite",
+    "length": 512,
+    "method": "ring8",
+    "state_bytes": 2048,
+    "write_ms": 0.354917,
+    "read_us": 81.042,
+    "writes_per_s": 1442590.8029201194,
+    "queries_per_s": 197428.4938673774
+  },
+  {
+    "mode": "unique",
+    "length": 1024,
+    "method": "gdn",
+    "state_bytes": 2048,
+    "write_ms": 12.456916999999999,
+    "read_us": 33.375,
+    "writes_per_s": 82203.32526900516,
+    "queries_per_s": 479400.74906367046
+  },
+  {
+    "mode": "unique",
+    "length": 1024,
+    "method": "gdn2",
+    "state_bytes": 2048,
+    "write_ms": 15.395375,
+    "read_us": 25.167,
+    "writes_per_s": 66513.48213343293,
+    "queries_per_s": 635753.1688322008
+  },
+  {
+    "mode": "unique",
+    "length": 1024,
+    "method": "gdn_mlp",
+    "state_bytes": 2048,
+    "write_ms": 25.250875,
+    "read_us": 40.083000000000006,
+    "writes_per_s": 40553.05014182677,
+    "queries_per_s": 399171.7186837312
+  },
+  {
+    "mode": "unique",
+    "length": 1024,
+    "method": "delta",
+    "state_bytes": 2048,
+    "write_ms": 4.898542,
+    "read_us": 14.75,
+    "writes_per_s": 209041.7924353818,
+    "queries_per_s": 1084745.7627118644
+  },
+  {
+    "mode": "unique",
+    "length": 1024,
+    "method": "attention",
+    "state_bytes": 262144,
+    "write_ms": 0.731375,
+    "read_us": 85.334,
+    "writes_per_s": 1400102.5465732352,
+    "queries_per_s": 187498.53516769398
+  },
+  {
+    "mode": "unique",
+    "length": 1024,
+    "method": "fresh",
+    "state_bytes": 262144,
+    "write_ms": 0.710375,
+    "read_us": 176.084,
+    "writes_per_s": 1441492.1696287172,
+    "queries_per_s": 90865.72317757434
+  },
+  {
+    "mode": "unique",
+    "length": 1024,
+    "method": "ring8",
+    "state_bytes": 2048,
+    "write_ms": 0.713958,
+    "read_us": 86.833,
+    "writes_per_s": 1434258.0375876452,
+    "queries_per_s": 184261.74380707796
+  },
+  {
+    "mode": "overwrite",
+    "length": 1024,
+    "method": "gdn",
+    "state_bytes": 2048,
+    "write_ms": 12.679542,
+    "read_us": 28.792,
+    "writes_per_s": 80760.01483334335,
+    "queries_per_s": 555709.9194220616
+  },
+  {
+    "mode": "overwrite",
+    "length": 1024,
+    "method": "gdn2",
+    "state_bytes": 2048,
+    "write_ms": 15.508417,
+    "read_us": 27.542,
+    "writes_per_s": 66028.66043645848,
+    "queries_per_s": 580930.9418342895
+  },
+  {
+    "mode": "overwrite",
+    "length": 1024,
+    "method": "gdn_mlp",
+    "state_bytes": 2048,
+    "write_ms": 26.629625,
+    "read_us": 31.708000000000002,
+    "writes_per_s": 38453.41419565615,
+    "queries_per_s": 504604.51621042006
+  },
+  {
+    "mode": "overwrite",
+    "length": 1024,
+    "method": "delta",
+    "state_bytes": 2048,
+    "write_ms": 4.950375,
+    "read_us": 18.875,
+    "writes_per_s": 206853.0161856425,
+    "queries_per_s": 847682.1192052979
+  },
+  {
+    "mode": "overwrite",
+    "length": 1024,
+    "method": "attention",
+    "state_bytes": 262144,
+    "write_ms": 0.741459,
+    "read_us": 76.75,
+    "writes_per_s": 1381060.8543425868,
+    "queries_per_s": 208469.05537459283
+  },
+  {
+    "mode": "overwrite",
+    "length": 1024,
+    "method": "fresh",
+    "state_bytes": 262144,
+    "write_ms": 0.712458,
+    "read_us": 188.875,
+    "writes_per_s": 1437277.7061946108,
+    "queries_per_s": 84712.11118464592
+  },
+  {
+    "mode": "overwrite",
+    "length": 1024,
+    "method": "ring8",
+    "state_bytes": 2048,
+    "write_ms": 0.724708,
+    "read_us": 58.833,
+    "writes_per_s": 1412982.884140923,
+    "queries_per_s": 271956.21504937706
+  }
+]
