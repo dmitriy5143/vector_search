@@ -20,6 +20,30 @@ def check(a, b):
     np.testing.assert_allclose(a, b, atol=1e-10, rtol=0)
 
 
+def reference_coverage(docs, questions, gold):
+    """Diagnose the quote filter on reference strings, independently of any LLM."""
+    from .reader import extract_span
+
+    counts = {"exact": 0, "case_only": 0, "formatting": 0, "unmatched": 0}
+    for question, index in zip(questions, gold, strict=True):
+        doc = docs[index]
+        refs = question["answers"]["text"]
+        text = refs[0]
+        span = extract_span(text, doc)
+        if not span:
+            counts["unmatched"] += 1
+            continue
+        if span not in doc or qa_metrics(span, refs)[0] != 1:
+            raise ValueError(f"Different meaning after normalizing reference {question['id']}")
+        if text in doc:
+            counts["exact"] += 1
+        elif text.casefold() in doc.casefold():
+            counts["case_only"] += 1
+        else:
+            counts["formatting"] += 1
+    return counts
+
+
 def verify_retrieval():
     archive = np.load(OUT / "retrieval_top10.npz")
     legacy = np.load(OUT / "legacy_top10.npz")
@@ -200,6 +224,11 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     verify_retrieval()
+    if args.with_text:
+        counts = reference_coverage(*partition("validation"))
+        if counts != read("reference_coverage.json")["counts"]:
+            raise ValueError(f"SberQuAD reference coverage changed: {counts}")
+        print("Reference coverage before generation", counts)
     verify_cascade(args.with_text, args.retrieval_only)
     if not args.retrieval_only:
         from .choice import check_selected
