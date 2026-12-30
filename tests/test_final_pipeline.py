@@ -62,6 +62,7 @@ def test_uncached_validity_and_nested_clocks():
         "start_idx": idx,
         "start_qids": qids[idx],
         "start_counts": np.full(16, 20),
+        "long_pairs": 0,
         "start_scores": np.zeros((16, 10)),
         "start_top": top,
         "top": top,
@@ -157,3 +158,38 @@ def test_released_full_and_control_timings_without_network(monkeypatch):
     matched = control.run(verify=True)
     assert matched["n"] == report["variants"]["compressed"]["rank_calls"]
     assert matched["tokens"]["compressed"] == report["variants"]["compressed"]["rank_tokens_in"]
+
+
+def test_invalid_prefix_and_inner_times_in_archived_runs():
+    block, mode, idx = next(benchmark.schedule())
+    with np.load(benchmark.OUT / f"{block}_{mode}.npz") as f:
+        d = dict(f)
+    with np.load("results/xquad.npz") as f:
+        ids = f["qid"]
+    scores = d["start_scores"].copy()
+    scores[0, 2] = np.nan
+    with pytest.raises(ValueError, match="BGE"):
+        audit.check_run(mode, d | {"start_scores": scores}, idx, ids)
+    top = d["start_top"].copy()
+    top[0, 0] = top[0, 1]
+    with pytest.raises(ValueError, match="BGE"):
+        audit.check_run(mode, d | {"start_top": top}, idx, ids)
+    with pytest.raises(ValueError, match="inner timers"):
+        audit.check_run(mode, d | {"selector": float("nan")}, idx, ids)
+    with np.load(benchmark.OUT / "0_compressed.npz") as f:
+        z = dict(f)
+    with pytest.raises(ValueError, match="GDN pivots"):
+        audit.check_run("compressed", z | {"pivots": z["pivots"] + 128}, idx, ids)
+
+
+def test_control_rejects_missing_or_inconsistent_per_call_timers():
+    with np.load(benchmark.OUT / "control/0_compressed.npz") as f:
+        d = dict(f)
+    audit.check_rerank(d, d["active"])
+    for key in ("elapsed", "cached", "tokens"):
+        with pytest.raises(ValueError, match="Incomplete"):
+            audit.check_rerank(d | {key: d[key][1:]}, d["active"])
+    bad = d["elapsed"].copy()
+    bad[0] = d["rerank"] + 1
+    with pytest.raises(ValueError, match="timers"):
+        audit.check_rerank(d | {"elapsed": bad}, d["active"])

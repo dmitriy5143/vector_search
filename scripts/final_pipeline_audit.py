@@ -37,6 +37,25 @@ def ratio(a, b):
     }
 
 
+def check_rerank(d, active):
+    """Check all per-call records, including the independent equal-budget control."""
+    if any(d[k].shape != (len(active),) for k in ("elapsed", "tokens", "cached")):
+        raise ValueError("Incomplete reranking records")
+    if d["cached"].any():
+        raise ValueError("Prompt cache active or unreported")
+    if (
+        np.ndim(d["rerank"]) != 0
+        or not np.isfinite(d["rerank"])
+        or d["rerank"] < 0
+        or not np.isfinite(d["elapsed"]).all()
+        or (d["elapsed"] <= 0).any()
+        or (d["elapsed"] > d["rerank"]).any()
+        or not np.isfinite(d["tokens"]).all()
+        or (d["tokens"] <= 0).any()
+    ):
+        raise ValueError("Invalid reranking timers or token counts")
+
+
 def check_run(mode, d, idx, qids):
     prefix = {k.removeprefix("start_"): v for k, v in d.items() if k.startswith("start_")}
     np.testing.assert_array_equal(prefix["idx"], idx)
@@ -45,6 +64,38 @@ def check_run(mode, d, idx, qids):
         "gdn" in d
     ):
         raise ValueError("Unexpected branch")
+    top, scores = prefix["top"], prefix["scores"]
+    if (
+        top.shape != (len(idx), 10)
+        or top.dtype.kind not in "iu"
+        or (top < 0).any()
+        or (top >= 240).any()
+        or (np.diff(np.sort(top, axis=1), axis=1) == 0).any()
+        or scores.shape != top.shape
+        or not np.isfinite(scores).all()
+        or (np.diff(scores, axis=1) > 0).any()
+        or prefix["counts"].shape != (len(idx),)
+        or not np.isin(prefix["counts"], (20, 50)).all()
+        or not 0 <= d["long_pairs"] <= prefix["counts"].sum()
+    ):
+        raise ValueError("Invalid BGE rankings, scores or candidate counts")
+    if "gdn" in d:
+        pivots = d["pivots"]
+        if (
+            pivots.shape != (len(prefix["rows"]), 5)
+            or pivots.dtype.kind not in "iu"
+            or (pivots < 0).any()
+            or (pivots >= 128).any()
+        ):
+            raise ValueError("Invalid GDN pivots")
+    if (
+        not np.isfinite([d["features"], d["selector"], d["qa_reading"]]).all()
+        or min(d["features"], d["selector"]) < 0
+    ):
+        raise ValueError("Invalid inner timers")
+    if "gdn" not in d and (d["features"] != 0 or d["selector"] != 0):
+        raise ValueError("Unexpected selector work")
+    check_rerank(d, d["active"])
     verify_stages(d, prefix)
     for k in ("qa_prompt", "qa_completion", "qa_seconds", "qa_answer", "qa_free", "qa_cached"):
         if d[k].shape != (len(idx),):
@@ -52,7 +103,7 @@ def check_run(mode, d, idx, qids):
     for k in ("qa_prompt", "qa_completion", "qa_seconds"):
         if not (np.isfinite(d[k]) & (d[k] > 0)).all():
             raise ValueError(f"Invalid {k}")
-    if d["qa_cached"].any() or d["cached"].any():
+    if d["qa_cached"].any():
         raise ValueError("Prompt cache active or unreported")
     np.testing.assert_allclose(sum(d[k] for k in SPLIT), d["wall"], rtol=0, atol=1e-8)
     if not np.isfinite([d[k] for k in SPLIT]).all() or any(d[k] < 0 for k in SPLIT):
@@ -136,6 +187,8 @@ def audit(verify, with_text):
             "long_pairs",
         ):
             np.testing.assert_array_equal(left[k], right[k])
+        same = left["top"][:, 0] == right["top"][:, 0]
+        np.testing.assert_array_equal(left["qa_prompt"][same], right["qa_prompt"][same])
     idx = join(a, "start_idx")
     gold = labels[idx]
     qa_file = OUT / "metrics.npz"

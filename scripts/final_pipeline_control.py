@@ -8,7 +8,7 @@ import numpy as np
 
 from scripts import final_pipeline as benchmark
 from scripts.effdl_infer import sort_selected
-from scripts.final_pipeline_audit import ratio
+from scripts.final_pipeline_audit import audit, check_rerank, ratio
 from src.effdl.features import boundaries
 
 ROOT = benchmark.OUT / "control"
@@ -47,13 +47,9 @@ def compare(block, raw):
             np.testing.assert_array_equal(src["active"], active)
             expected = raw["standard"]["tokens"][pos] if mode == "standard" else d["tokens"]
             np.testing.assert_array_equal(src["tokens"], expected)
+            check_rerank(src, active)
             seconds = float(src["wall"])
-            if (
-                not np.isfinite(seconds)
-                or not seconds >= src["rerank"] > 0
-                or src["cached"].any()
-                or not (src["tokens"] > 0).all()
-            ):
+            if not np.isfinite(seconds) or not seconds >= src["rerank"] > 0:
                 raise ValueError("Invalid same-budget run")
             record[mode] = {
                 "wall_s": seconds,
@@ -64,6 +60,9 @@ def compare(block, raw):
 
 
 def run(verify):
+    # The control inherits its five questions and crop anchors from the main run.
+    # Validate that run's sampling, GDN quota and predictions even in standalone use.
+    audit(verify=True, with_text=False)
     raw = {}
     for block, mode, _ in benchmark.schedule():
         with np.load(benchmark.OUT / f"{block}_{mode}.npz") as f:
