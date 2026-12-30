@@ -29,14 +29,35 @@ def lookup(records, q):
         .unflatten(-2, (base.HEADS, base.DIM // 2))
         .flatten(-2)
     )
-    vectors = F.normalize(key.float() - 7, dim=-1)
+    vectors = key.float() - 7
     return nearest(vectors, records[..., -1], q)
+
+
+def unit(vectors):
+    # The same reduction order at every position, even across SIMD tile boundaries.
+    x = vectors.double()
+    norm2 = torch.zeros_like(x[..., 0])
+    for column in x.unbind(-1):
+        norm2.addcmul_(column, column)
+    if not norm2.isfinite().all() or norm2.min() <= 0:
+        raise ValueError("Invalid key")
+    return x / norm2.sqrt().unsqueeze(-1)
+
+
+def similarities(vectors, q):
+    # Scratch space is excluded from the storage comparison. Each key gets the
+    # same sequence of scalar products, including the last partial tile.
+    keys = unit(vectors).permute(0, 2, 3, 1)
+    queries = unit(q).transpose(1, 2)
+    dots = queries.new_zeros(*queries.shape[:-1], keys.size(-1))
+    for a, b in zip(queries.unbind(-1), keys.unbind(-2), strict=True):
+        dots.addcmul_(a.unsqueeze(-1), b.unsqueeze(-2))
+    return dots.mean(1)
 
 
 def nearest(vectors, labels, q):
     # Reverse traversal resolves identical-key ties in favour of the latest write.
-    dots = q.transpose(1, 2) @ vectors.permute(0, 2, 3, 1)
-    pos = dots.mean(1).flip(-1).argmax(-1)
+    pos = similarities(vectors, q).flip(-1).argmax(-1)
     return labels.flip(-1).gather(1, pos)
 
 
@@ -70,5 +91,5 @@ if __name__ == "__main__":
     if args.write:
         path.write_text(json.dumps(values, indent=2) + "\n")
     elif json.loads(path.read_text()) != values:
-        raise ValueError("Unexpected compact metrics")
+        raise ValueError(f"Unexpected compact metrics: {values}")
     print(values)

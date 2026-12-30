@@ -87,3 +87,17 @@ def test_ablation_sums():
         assert row["accuracy"] == stored[name]["accuracy"]
         loss = 100 * (row["accuracy"]["exact_exact"] - row["accuracy"]["noisy_noisy"])
         assert loss == pytest.approx(row["loss_address"]["pp"] + row["loss_vector"]["pp"])
+
+
+def test_latest_identical_key_for_noisy_queries_across_tiles():
+    rng = torch.Generator().manual_seed(243)
+    keys = torch.randn((3, 1024, 2, 16), generator=rng)
+    positions = [0, 7, 17, 255, 503, 512, 1001, 1023]
+    keys[:, positions] = keys[:, 0:1].clone()
+    query = keys[:, 0:1] + 0.1 * torch.randn((3, 9, 2, 16), generator=rng)
+    scores = compact.similarities(keys, query)
+    torch.testing.assert_close(
+        scores[:, :, positions], scores[:, :, :1].expand(-1, -1, len(positions)), atol=0, rtol=0
+    )
+    labels = torch.arange(1024).expand(3, -1)
+    assert (compact.nearest(keys, labels, query) == 1023).all()
