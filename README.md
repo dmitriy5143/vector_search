@@ -4,6 +4,10 @@
 
 **[Отчёт PDF · 13 страниц](output/pdf/SberQuAD_RAG.pdf)** · [Эксперименты по страницам](docs/experiments.md) · [Защита за шесть минут](docs/defense.md) · [Как запустить](#как-запустить) · [Воспроизведение](docs/reproduce.md) · [Ноутбук с результатами GPU](output/ODS_RAG_GPU.ipynb)
 
+**[Второй цикл экспериментов](experiments/cycle2/README.md)** · [Дополнение на 5 страницах](experiments/cycle2/cycle2.pdf) · [Интерактивная панель](experiments/cycle2/scaling/dashboard.html)
+
+В дополнении проверяем перенос на rus-SciFact, HotpotQA, 2WikiMultihopQA и LongMemEval. Отдельно измеряем ёмкость памяти и скорость заполнения GDN-2 на Tesla T4. Отключение матрицы у готовой сети ухудшает часть результатов. При повторном обучении без матрицы устойчивого преимущества GDN-2 на проверенных задачах не обнаружили. Новые эксперименты не меняют [исходную версию отчёта](https://github.com/dmitriy5143/vector_search/tree/a66f62db9359dea979e7bdfaceb0c9ce95a64e30).
+
 ## Основные результаты
 
 | Что проверяли | Что получили | Где проверить |
