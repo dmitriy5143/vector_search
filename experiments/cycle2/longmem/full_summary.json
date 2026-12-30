@@ -1,0 +1,3565 @@
+{
+  "audit": {
+    "abstentions": 30,
+    "excluded_m": [],
+    "excluded_s": [],
+    "folds": [
+      95,
+      93,
+      93,
+      95,
+      94
+    ],
+    "m_changed_type": 0,
+    "repeated_ids": 1115,
+    "conflicting_ids": 0,
+    "with_repeated_ids": 425,
+    "duplicate_sessions": 1257,
+    "with_duplicates": 434,
+    "ambiguous": [
+      2
+    ],
+    "nested": 0,
+    "median_absent": 45.0,
+    "changed_ordered_m": 148,
+    "changed_set_m": 88,
+    "changed_first_m": 0,
+    "support_in_train_distractors": 187,
+    "support_in_train_candidates": 117,
+    "distractors_in_train_support": 469,
+    "distractors_in_train_distractors": 470,
+    "changed_recall_m": 6,
+    "changed_complete_m": 2
+  },
+  "all": {
+    "n": 470,
+    "sessions": {
+      "s": [
+        38,
+        47.0,
+        62
+      ],
+      "m": [
+        460,
+        476.0,
+        490
+      ]
+    },
+    "ceiling": {
+      "s": {
+        "all20": 457,
+        "budget": 3,
+        "missing20": 13,
+        "possible": 454
+      },
+      "m_lower": {
+        "all20": 416,
+        "budget": 3,
+        "missing20": 52,
+        "possible": 415
+      },
+      "m_upper": {
+        "all20": 416,
+        "budget": 3,
+        "missing20": 52,
+        "possible": 415
+      },
+      "s_to_m": {
+        "wins": 0,
+        "losses": 39
+      }
+    },
+    "methods": {
+      "U": {
+        "s": {
+          "complete5": 400,
+          "all5": 0.8510638,
+          "recall5": 0.9170922
+        },
+        "m_lower": {
+          "complete5": 345,
+          "all5": 0.7340426,
+          "recall5": 0.8127305
+        },
+        "m_upper": {
+          "complete5": 345,
+          "all5": 0.7340426,
+          "recall5": 0.8127305
+        },
+        "s_to_m": {
+          "wins": 3,
+          "losses": 58
+        },
+        "gdn2_vs_method_m": {
+          "wins": 22,
+          "losses": 11
+        }
+      },
+      "S": {
+        "s": {
+          "complete5": 403,
+          "all5": 0.8574468,
+          "recall5": 0.9266312
+        },
+        "m_lower": {
+          "complete5": 324,
+          "all5": 0.6893617,
+          "recall5": 0.783617
+        },
+        "m_upper": {
+          "complete5": 324,
+          "all5": 0.6893617,
+          "recall5": 0.783617
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 80
+        },
+        "gdn2_vs_method_m": {
+          "wins": 34,
+          "losses": 2
+        }
+      },
+      "E": {
+        "s": {
+          "complete5": 399,
+          "all5": 0.8489362,
+          "recall5": 0.916383
+        },
+        "m_lower": {
+          "complete5": 320,
+          "all5": 0.6808511,
+          "recall5": 0.7801418
+        },
+        "m_upper": {
+          "complete5": 320,
+          "all5": 0.6808511,
+          "recall5": 0.7801418
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 79
+        },
+        "gdn2_vs_method_m": {
+          "wins": 39,
+          "losses": 3
+        }
+      },
+      "US": {
+        "s": {
+          "complete5": 413,
+          "all5": 0.8787234,
+          "recall5": 0.9325532,
+          "rerank_errors": 41
+        },
+        "m_lower": {
+          "complete5": 346,
+          "all5": 0.7361702,
+          "recall5": 0.8228014,
+          "rerank_errors": 69
+        },
+        "m_upper": {
+          "complete5": 346,
+          "all5": 0.7361702,
+          "recall5": 0.8228014,
+          "rerank_errors": 69
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 68,
+          "budget": 0,
+          "missing20": 7,
+          "rerank": 61
+        },
+        "gdn2_vs_method_m": {
+          "wins": 10,
+          "losses": 0
+        }
+      },
+      "U_turn": {
+        "s": {
+          "complete5": 388,
+          "all5": 0.8255319,
+          "recall5": 0.8947518
+        },
+        "m_lower": {
+          "complete5": 329,
+          "all5": 0.7,
+          "recall5": 0.7801064
+        },
+        "m_upper": {
+          "complete5": 329,
+          "all5": 0.7,
+          "recall5": 0.7801064
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 59
+        },
+        "gdn2_vs_method_m": {
+          "wins": 37,
+          "losses": 10
+        }
+      },
+      "USE": {
+        "s": {
+          "complete5": 412,
+          "all5": 0.8765957,
+          "recall5": 0.9362057
+        },
+        "m_lower": {
+          "complete5": 343,
+          "all5": 0.7297872,
+          "recall5": 0.8214539
+        },
+        "m_upper": {
+          "complete5": 343,
+          "all5": 0.7297872,
+          "recall5": 0.8214539
+        },
+        "s_to_m": {
+          "wins": 2,
+          "losses": 71
+        },
+        "gdn2_vs_method_m": {
+          "wins": 14,
+          "losses": 1
+        }
+      },
+      "graph_contrast": {
+        "s": {
+          "complete5": 412,
+          "all5": 0.8765957,
+          "recall5": 0.9347518,
+          "rerank_errors": 42
+        },
+        "m_lower": {
+          "complete5": 356,
+          "all5": 0.7574468,
+          "recall5": 0.8385461,
+          "rerank_errors": 59
+        },
+        "m_upper": {
+          "complete5": 356,
+          "all5": 0.7574468,
+          "recall5": 0.8385461,
+          "rerank_errors": 59
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 57,
+          "budget": 0,
+          "missing20": 7,
+          "rerank": 50
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "s": {
+          "complete5": 414,
+          "all5": 0.8808511,
+          "recall5": 0.9362766,
+          "rerank_errors": 40
+        },
+        "m_lower": {
+          "complete5": 356,
+          "all5": 0.7574468,
+          "recall5": 0.8389362,
+          "rerank_errors": 59
+        },
+        "m_upper": {
+          "complete5": 356,
+          "all5": 0.7574468,
+          "recall5": 0.8389362,
+          "rerank_errors": 59
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 59,
+          "budget": 0,
+          "missing20": 9,
+          "rerank": 50
+        },
+        "gdn2_vs_method_m": {
+          "wins": 1,
+          "losses": 1
+        }
+      },
+      "graph_mlp": {
+        "s": {
+          "complete5": 416,
+          "all5": 0.8851064,
+          "recall5": 0.9378723,
+          "rerank_errors": 38
+        },
+        "m_lower": {
+          "complete5": 357,
+          "all5": 0.7595745,
+          "recall5": 0.8427305,
+          "rerank_errors": 58
+        },
+        "m_upper": {
+          "complete5": 357,
+          "all5": 0.7595745,
+          "recall5": 0.8427305,
+          "rerank_errors": 58
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 59,
+          "budget": 0,
+          "missing20": 10,
+          "rerank": 49
+        },
+        "gdn2_vs_method_m": {
+          "wins": 2,
+          "losses": 3
+        }
+      },
+      "zero": {
+        "s": {
+          "complete5": 412,
+          "all5": 0.8765957,
+          "recall5": 0.9352837,
+          "rerank_errors": 42
+        },
+        "m_lower": {
+          "complete5": 356,
+          "all5": 0.7574468,
+          "recall5": 0.8390071,
+          "rerank_errors": 59
+        },
+        "m_upper": {
+          "complete5": 356,
+          "all5": 0.7574468,
+          "recall5": 0.8390071,
+          "rerank_errors": 59
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 57,
+          "budget": 0,
+          "missing20": 7,
+          "rerank": 50
+        },
+        "gdn2_vs_method_m": {
+          "wins": 1,
+          "losses": 1
+        }
+      }
+    }
+  },
+  "single": {
+    "n": 170,
+    "sessions": {
+      "s": [
+        41,
+        48.0,
+        62
+      ],
+      "m": [
+        461,
+        475.0,
+        486
+      ]
+    },
+    "ceiling": {
+      "s": {
+        "all20": 170,
+        "budget": 0,
+        "missing20": 0,
+        "possible": 170
+      },
+      "m_lower": {
+        "all20": 161,
+        "budget": 0,
+        "missing20": 9,
+        "possible": 161
+      },
+      "m_upper": {
+        "all20": 161,
+        "budget": 0,
+        "missing20": 9,
+        "possible": 161
+      },
+      "s_to_m": {
+        "wins": 0,
+        "losses": 9
+      }
+    },
+    "methods": {
+      "U": {
+        "s": {
+          "complete5": 157,
+          "all5": 0.9235294,
+          "recall5": 0.9235294
+        },
+        "m_lower": {
+          "complete5": 139,
+          "all5": 0.8176471,
+          "recall5": 0.8176471
+        },
+        "m_upper": {
+          "complete5": 139,
+          "all5": 0.8176471,
+          "recall5": 0.8176471
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 18
+        },
+        "gdn2_vs_method_m": {
+          "wins": 13,
+          "losses": 4
+        }
+      },
+      "S": {
+        "s": {
+          "complete5": 164,
+          "all5": 0.9647059,
+          "recall5": 0.9647059
+        },
+        "m_lower": {
+          "complete5": 141,
+          "all5": 0.8294118,
+          "recall5": 0.8294118
+        },
+        "m_upper": {
+          "complete5": 141,
+          "all5": 0.8294118,
+          "recall5": 0.8294118
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 23
+        },
+        "gdn2_vs_method_m": {
+          "wins": 9,
+          "losses": 2
+        }
+      },
+      "E": {
+        "s": {
+          "complete5": 161,
+          "all5": 0.9470588,
+          "recall5": 0.9470588
+        },
+        "m_lower": {
+          "complete5": 140,
+          "all5": 0.8235294,
+          "recall5": 0.8235294
+        },
+        "m_upper": {
+          "complete5": 140,
+          "all5": 0.8235294,
+          "recall5": 0.8235294
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 21
+        },
+        "gdn2_vs_method_m": {
+          "wins": 9,
+          "losses": 1
+        }
+      },
+      "US": {
+        "s": {
+          "complete5": 161,
+          "all5": 0.9470588,
+          "recall5": 0.9470588,
+          "rerank_errors": 9
+        },
+        "m_lower": {
+          "complete5": 144,
+          "all5": 0.8470588,
+          "recall5": 0.8470588,
+          "rerank_errors": 17
+        },
+        "m_upper": {
+          "complete5": 144,
+          "all5": 0.8470588,
+          "recall5": 0.8470588,
+          "rerank_errors": 17
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 17,
+          "budget": 0,
+          "missing20": 2,
+          "rerank": 15
+        },
+        "gdn2_vs_method_m": {
+          "wins": 4,
+          "losses": 0
+        }
+      },
+      "U_turn": {
+        "s": {
+          "complete5": 155,
+          "all5": 0.9117647,
+          "recall5": 0.9117647
+        },
+        "m_lower": {
+          "complete5": 135,
+          "all5": 0.7941176,
+          "recall5": 0.7941176
+        },
+        "m_upper": {
+          "complete5": 135,
+          "all5": 0.7941176,
+          "recall5": 0.7941176
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 20
+        },
+        "gdn2_vs_method_m": {
+          "wins": 16,
+          "losses": 3
+        }
+      },
+      "USE": {
+        "s": {
+          "complete5": 164,
+          "all5": 0.9647059,
+          "recall5": 0.9647059
+        },
+        "m_lower": {
+          "complete5": 144,
+          "all5": 0.8470588,
+          "recall5": 0.8470588
+        },
+        "m_upper": {
+          "complete5": 144,
+          "all5": 0.8470588,
+          "recall5": 0.8470588
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 21
+        },
+        "gdn2_vs_method_m": {
+          "wins": 4,
+          "losses": 0
+        }
+      },
+      "graph_contrast": {
+        "s": {
+          "complete5": 163,
+          "all5": 0.9588235,
+          "recall5": 0.9588235,
+          "rerank_errors": 7
+        },
+        "m_lower": {
+          "complete5": 148,
+          "all5": 0.8705882,
+          "recall5": 0.8705882,
+          "rerank_errors": 13
+        },
+        "m_upper": {
+          "complete5": 148,
+          "all5": 0.8705882,
+          "recall5": 0.8705882,
+          "rerank_errors": 13
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 16,
+          "budget": 0,
+          "missing20": 3,
+          "rerank": 13
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "s": {
+          "complete5": 163,
+          "all5": 0.9588235,
+          "recall5": 0.9588235,
+          "rerank_errors": 7
+        },
+        "m_lower": {
+          "complete5": 148,
+          "all5": 0.8705882,
+          "recall5": 0.8705882,
+          "rerank_errors": 13
+        },
+        "m_upper": {
+          "complete5": 148,
+          "all5": 0.8705882,
+          "recall5": 0.8705882,
+          "rerank_errors": 13
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 16,
+          "budget": 0,
+          "missing20": 3,
+          "rerank": 13
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_mlp": {
+        "s": {
+          "complete5": 163,
+          "all5": 0.9588235,
+          "recall5": 0.9588235,
+          "rerank_errors": 7
+        },
+        "m_lower": {
+          "complete5": 150,
+          "all5": 0.8823529,
+          "recall5": 0.8823529,
+          "rerank_errors": 11
+        },
+        "m_upper": {
+          "complete5": 150,
+          "all5": 0.8823529,
+          "recall5": 0.8823529,
+          "rerank_errors": 11
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 13,
+          "budget": 0,
+          "missing20": 3,
+          "rerank": 10
+        },
+        "gdn2_vs_method_m": {
+          "wins": 1,
+          "losses": 3
+        }
+      },
+      "zero": {
+        "s": {
+          "complete5": 163,
+          "all5": 0.9588235,
+          "recall5": 0.9588235,
+          "rerank_errors": 7
+        },
+        "m_lower": {
+          "complete5": 148,
+          "all5": 0.8705882,
+          "recall5": 0.8705882,
+          "rerank_errors": 13
+        },
+        "m_upper": {
+          "complete5": 148,
+          "all5": 0.8705882,
+          "recall5": 0.8705882,
+          "rerank_errors": 13
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 16,
+          "budget": 0,
+          "missing20": 3,
+          "rerank": 13
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "multiple": {
+    "n": 300,
+    "sessions": {
+      "s": [
+        38,
+        47.0,
+        61
+      ],
+      "m": [
+        460,
+        476.0,
+        490
+      ]
+    },
+    "ceiling": {
+      "s": {
+        "all20": 287,
+        "budget": 3,
+        "missing20": 13,
+        "possible": 284
+      },
+      "m_lower": {
+        "all20": 255,
+        "budget": 3,
+        "missing20": 43,
+        "possible": 254
+      },
+      "m_upper": {
+        "all20": 255,
+        "budget": 3,
+        "missing20": 43,
+        "possible": 254
+      },
+      "s_to_m": {
+        "wins": 0,
+        "losses": 30
+      }
+    },
+    "methods": {
+      "U": {
+        "s": {
+          "complete5": 243,
+          "all5": 0.81,
+          "recall5": 0.9134444
+        },
+        "m_lower": {
+          "complete5": 206,
+          "all5": 0.6866667,
+          "recall5": 0.8099444
+        },
+        "m_upper": {
+          "complete5": 206,
+          "all5": 0.6866667,
+          "recall5": 0.8099444
+        },
+        "s_to_m": {
+          "wins": 3,
+          "losses": 40
+        },
+        "gdn2_vs_method_m": {
+          "wins": 9,
+          "losses": 7
+        }
+      },
+      "S": {
+        "s": {
+          "complete5": 239,
+          "all5": 0.7966667,
+          "recall5": 0.9050556
+        },
+        "m_lower": {
+          "complete5": 183,
+          "all5": 0.61,
+          "recall5": 0.7576667
+        },
+        "m_upper": {
+          "complete5": 183,
+          "all5": 0.61,
+          "recall5": 0.7576667
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 57
+        },
+        "gdn2_vs_method_m": {
+          "wins": 25,
+          "losses": 0
+        }
+      },
+      "E": {
+        "s": {
+          "complete5": 238,
+          "all5": 0.7933333,
+          "recall5": 0.899
+        },
+        "m_lower": {
+          "complete5": 180,
+          "all5": 0.6,
+          "recall5": 0.7555556
+        },
+        "m_upper": {
+          "complete5": 180,
+          "all5": 0.6,
+          "recall5": 0.7555556
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 58
+        },
+        "gdn2_vs_method_m": {
+          "wins": 30,
+          "losses": 2
+        }
+      },
+      "US": {
+        "s": {
+          "complete5": 252,
+          "all5": 0.84,
+          "recall5": 0.9243333,
+          "rerank_errors": 32
+        },
+        "m_lower": {
+          "complete5": 202,
+          "all5": 0.6733333,
+          "recall5": 0.8090556,
+          "rerank_errors": 52
+        },
+        "m_upper": {
+          "complete5": 202,
+          "all5": 0.6733333,
+          "recall5": 0.8090556,
+          "rerank_errors": 52
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 51,
+          "budget": 0,
+          "missing20": 5,
+          "rerank": 46
+        },
+        "gdn2_vs_method_m": {
+          "wins": 6,
+          "losses": 0
+        }
+      },
+      "U_turn": {
+        "s": {
+          "complete5": 233,
+          "all5": 0.7766667,
+          "recall5": 0.8851111
+        },
+        "m_lower": {
+          "complete5": 194,
+          "all5": 0.6466667,
+          "recall5": 0.7721667
+        },
+        "m_upper": {
+          "complete5": 194,
+          "all5": 0.6466667,
+          "recall5": 0.7721667
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 39
+        },
+        "gdn2_vs_method_m": {
+          "wins": 21,
+          "losses": 7
+        }
+      },
+      "USE": {
+        "s": {
+          "complete5": 248,
+          "all5": 0.8266667,
+          "recall5": 0.9200556
+        },
+        "m_lower": {
+          "complete5": 199,
+          "all5": 0.6633333,
+          "recall5": 0.8069444
+        },
+        "m_upper": {
+          "complete5": 199,
+          "all5": 0.6633333,
+          "recall5": 0.8069444
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 50
+        },
+        "gdn2_vs_method_m": {
+          "wins": 10,
+          "losses": 1
+        }
+      },
+      "graph_contrast": {
+        "s": {
+          "complete5": 249,
+          "all5": 0.83,
+          "recall5": 0.9211111,
+          "rerank_errors": 35
+        },
+        "m_lower": {
+          "complete5": 208,
+          "all5": 0.6933333,
+          "recall5": 0.8203889,
+          "rerank_errors": 46
+        },
+        "m_upper": {
+          "complete5": 208,
+          "all5": 0.6933333,
+          "recall5": 0.8203889,
+          "rerank_errors": 46
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 41,
+          "budget": 0,
+          "missing20": 4,
+          "rerank": 37
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "s": {
+          "complete5": 251,
+          "all5": 0.8366667,
+          "recall5": 0.9235,
+          "rerank_errors": 33
+        },
+        "m_lower": {
+          "complete5": 208,
+          "all5": 0.6933333,
+          "recall5": 0.821,
+          "rerank_errors": 46
+        },
+        "m_upper": {
+          "complete5": 208,
+          "all5": 0.6933333,
+          "recall5": 0.821,
+          "rerank_errors": 46
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 43,
+          "budget": 0,
+          "missing20": 6,
+          "rerank": 37
+        },
+        "gdn2_vs_method_m": {
+          "wins": 1,
+          "losses": 1
+        }
+      },
+      "graph_mlp": {
+        "s": {
+          "complete5": 253,
+          "all5": 0.8433333,
+          "recall5": 0.926,
+          "rerank_errors": 31
+        },
+        "m_lower": {
+          "complete5": 207,
+          "all5": 0.69,
+          "recall5": 0.8202778,
+          "rerank_errors": 47
+        },
+        "m_upper": {
+          "complete5": 207,
+          "all5": 0.69,
+          "recall5": 0.8202778,
+          "rerank_errors": 47
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 46,
+          "budget": 0,
+          "missing20": 7,
+          "rerank": 39
+        },
+        "gdn2_vs_method_m": {
+          "wins": 1,
+          "losses": 0
+        }
+      },
+      "zero": {
+        "s": {
+          "complete5": 249,
+          "all5": 0.83,
+          "recall5": 0.9219444,
+          "rerank_errors": 35
+        },
+        "m_lower": {
+          "complete5": 208,
+          "all5": 0.6933333,
+          "recall5": 0.8211111,
+          "rerank_errors": 46
+        },
+        "m_upper": {
+          "complete5": 208,
+          "all5": 0.6933333,
+          "recall5": 0.8211111,
+          "rerank_errors": 46
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 41,
+          "budget": 0,
+          "missing20": 4,
+          "rerank": 37
+        },
+        "gdn2_vs_method_m": {
+          "wins": 1,
+          "losses": 1
+        }
+      }
+    }
+  },
+  "below_9_5": {
+    "n": 114,
+    "sessions": {
+      "s": [
+        49,
+        52.0,
+        62
+      ],
+      "m": [
+        461,
+        474.0,
+        486
+      ]
+    },
+    "ceiling": {
+      "s": {
+        "all20": 113,
+        "budget": 0,
+        "missing20": 1,
+        "possible": 113
+      },
+      "m_lower": {
+        "all20": 106,
+        "budget": 0,
+        "missing20": 8,
+        "possible": 106
+      },
+      "m_upper": {
+        "all20": 106,
+        "budget": 0,
+        "missing20": 8,
+        "possible": 106
+      },
+      "s_to_m": {
+        "wins": 0,
+        "losses": 7
+      }
+    },
+    "methods": {
+      "U": {
+        "s": {
+          "complete5": 100,
+          "all5": 0.877193,
+          "recall5": 0.9141813
+        },
+        "m_lower": {
+          "complete5": 89,
+          "all5": 0.7807018,
+          "recall5": 0.8239766
+        },
+        "m_upper": {
+          "complete5": 89,
+          "all5": 0.7807018,
+          "recall5": 0.8239766
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 12
+        },
+        "gdn2_vs_method_m": {
+          "wins": 8,
+          "losses": 4
+        }
+      },
+      "S": {
+        "s": {
+          "complete5": 103,
+          "all5": 0.9035088,
+          "recall5": 0.953655
+        },
+        "m_lower": {
+          "complete5": 86,
+          "all5": 0.754386,
+          "recall5": 0.8149123
+        },
+        "m_upper": {
+          "complete5": 86,
+          "all5": 0.754386,
+          "recall5": 0.8149123
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 17
+        },
+        "gdn2_vs_method_m": {
+          "wins": 8,
+          "losses": 1
+        }
+      },
+      "E": {
+        "s": {
+          "complete5": 102,
+          "all5": 0.8947368,
+          "recall5": 0.9309942
+        },
+        "m_lower": {
+          "complete5": 85,
+          "all5": 0.745614,
+          "recall5": 0.8100877
+        },
+        "m_upper": {
+          "complete5": 85,
+          "all5": 0.745614,
+          "recall5": 0.8100877
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 17
+        },
+        "gdn2_vs_method_m": {
+          "wins": 10,
+          "losses": 2
+        }
+      },
+      "US": {
+        "s": {
+          "complete5": 104,
+          "all5": 0.9122807,
+          "recall5": 0.944883,
+          "rerank_errors": 9
+        },
+        "m_lower": {
+          "complete5": 91,
+          "all5": 0.7982456,
+          "recall5": 0.8447368,
+          "rerank_errors": 15
+        },
+        "m_upper": {
+          "complete5": 91,
+          "all5": 0.7982456,
+          "recall5": 0.8447368,
+          "rerank_errors": 15
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 14,
+          "budget": 0,
+          "missing20": 1,
+          "rerank": 13
+        },
+        "gdn2_vs_method_m": {
+          "wins": 2,
+          "losses": 0
+        }
+      },
+      "U_turn": {
+        "s": {
+          "complete5": 99,
+          "all5": 0.8684211,
+          "recall5": 0.8988304
+        },
+        "m_lower": {
+          "complete5": 84,
+          "all5": 0.7368421,
+          "recall5": 0.7849415
+        },
+        "m_upper": {
+          "complete5": 84,
+          "all5": 0.7368421,
+          "recall5": 0.7849415
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 15
+        },
+        "gdn2_vs_method_m": {
+          "wins": 11,
+          "losses": 2
+        }
+      },
+      "USE": {
+        "s": {
+          "complete5": 106,
+          "all5": 0.9298246,
+          "recall5": 0.9580409
+        },
+        "m_lower": {
+          "complete5": 89,
+          "all5": 0.7807018,
+          "recall5": 0.8349415
+        },
+        "m_upper": {
+          "complete5": 89,
+          "all5": 0.7807018,
+          "recall5": 0.8349415
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 17
+        },
+        "gdn2_vs_method_m": {
+          "wins": 4,
+          "losses": 0
+        }
+      },
+      "graph_contrast": {
+        "s": {
+          "complete5": 106,
+          "all5": 0.9298246,
+          "recall5": 0.953655,
+          "rerank_errors": 7
+        },
+        "m_lower": {
+          "complete5": 93,
+          "all5": 0.8157895,
+          "recall5": 0.8615497,
+          "rerank_errors": 13
+        },
+        "m_upper": {
+          "complete5": 93,
+          "all5": 0.8157895,
+          "recall5": 0.8615497,
+          "rerank_errors": 13
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 13,
+          "budget": 0,
+          "missing20": 1,
+          "rerank": 12
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "s": {
+          "complete5": 106,
+          "all5": 0.9298246,
+          "recall5": 0.953655,
+          "rerank_errors": 7
+        },
+        "m_lower": {
+          "complete5": 93,
+          "all5": 0.8157895,
+          "recall5": 0.8615497,
+          "rerank_errors": 13
+        },
+        "m_upper": {
+          "complete5": 93,
+          "all5": 0.8157895,
+          "recall5": 0.8615497,
+          "rerank_errors": 13
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 13,
+          "budget": 0,
+          "missing20": 1,
+          "rerank": 12
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_mlp": {
+        "s": {
+          "complete5": 106,
+          "all5": 0.9298246,
+          "recall5": 0.953655,
+          "rerank_errors": 7
+        },
+        "m_lower": {
+          "complete5": 93,
+          "all5": 0.8157895,
+          "recall5": 0.8615497,
+          "rerank_errors": 13
+        },
+        "m_upper": {
+          "complete5": 93,
+          "all5": 0.8157895,
+          "recall5": 0.8615497,
+          "rerank_errors": 13
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 13,
+          "budget": 0,
+          "missing20": 1,
+          "rerank": 12
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "zero": {
+        "s": {
+          "complete5": 106,
+          "all5": 0.9298246,
+          "recall5": 0.953655,
+          "rerank_errors": 7
+        },
+        "m_lower": {
+          "complete5": 93,
+          "all5": 0.8157895,
+          "recall5": 0.8615497,
+          "rerank_errors": 13
+        },
+        "m_upper": {
+          "complete5": 93,
+          "all5": 0.8157895,
+          "recall5": 0.8615497,
+          "rerank_errors": 13
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 13,
+          "budget": 0,
+          "missing20": 1,
+          "rerank": 12
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "9_5_to_10_5": {
+    "n": 234,
+    "sessions": {
+      "s": [
+        45,
+        48.0,
+        51
+      ],
+      "m": [
+        460,
+        476.0,
+        490
+      ]
+    },
+    "ceiling": {
+      "s": {
+        "all20": 228,
+        "budget": 3,
+        "missing20": 6,
+        "possible": 225
+      },
+      "m_lower": {
+        "all20": 211,
+        "budget": 3,
+        "missing20": 21,
+        "possible": 210
+      },
+      "m_upper": {
+        "all20": 211,
+        "budget": 3,
+        "missing20": 21,
+        "possible": 210
+      },
+      "s_to_m": {
+        "wins": 0,
+        "losses": 15
+      }
+    },
+    "methods": {
+      "U": {
+        "s": {
+          "complete5": 202,
+          "all5": 0.8632479,
+          "recall5": 0.9271368
+        },
+        "m_lower": {
+          "complete5": 173,
+          "all5": 0.7393162,
+          "recall5": 0.8308405
+        },
+        "m_upper": {
+          "complete5": 173,
+          "all5": 0.7393162,
+          "recall5": 0.8308405
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 29
+        },
+        "gdn2_vs_method_m": {
+          "wins": 11,
+          "losses": 6
+        }
+      },
+      "S": {
+        "s": {
+          "complete5": 207,
+          "all5": 0.8846154,
+          "recall5": 0.9399573
+        },
+        "m_lower": {
+          "complete5": 164,
+          "all5": 0.7008547,
+          "recall5": 0.7966524
+        },
+        "m_upper": {
+          "complete5": 164,
+          "all5": 0.7008547,
+          "recall5": 0.7966524
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 43
+        },
+        "gdn2_vs_method_m": {
+          "wins": 14,
+          "losses": 0
+        }
+      },
+      "E": {
+        "s": {
+          "complete5": 202,
+          "all5": 0.8632479,
+          "recall5": 0.9277066
+        },
+        "m_lower": {
+          "complete5": 163,
+          "all5": 0.6965812,
+          "recall5": 0.8019943
+        },
+        "m_upper": {
+          "complete5": 163,
+          "all5": 0.6965812,
+          "recall5": 0.8019943
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 39
+        },
+        "gdn2_vs_method_m": {
+          "wins": 16,
+          "losses": 1
+        }
+      },
+      "US": {
+        "s": {
+          "complete5": 208,
+          "all5": 0.8888889,
+          "recall5": 0.9397436,
+          "rerank_errors": 17
+        },
+        "m_lower": {
+          "complete5": 173,
+          "all5": 0.7393162,
+          "recall5": 0.8366809,
+          "rerank_errors": 37
+        },
+        "m_upper": {
+          "complete5": 173,
+          "all5": 0.7393162,
+          "recall5": 0.8366809,
+          "rerank_errors": 37
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 35,
+          "budget": 0,
+          "missing20": 3,
+          "rerank": 32
+        },
+        "gdn2_vs_method_m": {
+          "wins": 5,
+          "losses": 0
+        }
+      },
+      "U_turn": {
+        "s": {
+          "complete5": 195,
+          "all5": 0.8333333,
+          "recall5": 0.90349
+        },
+        "m_lower": {
+          "complete5": 166,
+          "all5": 0.7094017,
+          "recall5": 0.8004274
+        },
+        "m_upper": {
+          "complete5": 166,
+          "all5": 0.7094017,
+          "recall5": 0.8004274
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 29
+        },
+        "gdn2_vs_method_m": {
+          "wins": 18,
+          "losses": 6
+        }
+      },
+      "USE": {
+        "s": {
+          "complete5": 208,
+          "all5": 0.8888889,
+          "recall5": 0.9463675
+        },
+        "m_lower": {
+          "complete5": 172,
+          "all5": 0.7350427,
+          "recall5": 0.8389601
+        },
+        "m_upper": {
+          "complete5": 172,
+          "all5": 0.7350427,
+          "recall5": 0.8389601
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 37
+        },
+        "gdn2_vs_method_m": {
+          "wins": 6,
+          "losses": 0
+        }
+      },
+      "graph_contrast": {
+        "s": {
+          "complete5": 206,
+          "all5": 0.8803419,
+          "recall5": 0.9396011,
+          "rerank_errors": 19
+        },
+        "m_lower": {
+          "complete5": 178,
+          "all5": 0.7606838,
+          "recall5": 0.852849,
+          "rerank_errors": 32
+        },
+        "m_upper": {
+          "complete5": 178,
+          "all5": 0.7606838,
+          "recall5": 0.852849,
+          "rerank_errors": 32
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 29,
+          "budget": 0,
+          "missing20": 4,
+          "rerank": 25
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "s": {
+          "complete5": 206,
+          "all5": 0.8803419,
+          "recall5": 0.9406695,
+          "rerank_errors": 19
+        },
+        "m_lower": {
+          "complete5": 178,
+          "all5": 0.7606838,
+          "recall5": 0.8544872,
+          "rerank_errors": 32
+        },
+        "m_upper": {
+          "complete5": 178,
+          "all5": 0.7606838,
+          "recall5": 0.8544872,
+          "rerank_errors": 32
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 29,
+          "budget": 0,
+          "missing20": 4,
+          "rerank": 25
+        },
+        "gdn2_vs_method_m": {
+          "wins": 1,
+          "losses": 1
+        }
+      },
+      "graph_mlp": {
+        "s": {
+          "complete5": 208,
+          "all5": 0.8888889,
+          "recall5": 0.9438746,
+          "rerank_errors": 17
+        },
+        "m_lower": {
+          "complete5": 178,
+          "all5": 0.7606838,
+          "recall5": 0.8532051,
+          "rerank_errors": 32
+        },
+        "m_upper": {
+          "complete5": 178,
+          "all5": 0.7606838,
+          "recall5": 0.8532051,
+          "rerank_errors": 32
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 30,
+          "budget": 0,
+          "missing20": 5,
+          "rerank": 25
+        },
+        "gdn2_vs_method_m": {
+          "wins": 1,
+          "losses": 1
+        }
+      },
+      "zero": {
+        "s": {
+          "complete5": 206,
+          "all5": 0.8803419,
+          "recall5": 0.9406695,
+          "rerank_errors": 19
+        },
+        "m_lower": {
+          "complete5": 179,
+          "all5": 0.7649573,
+          "recall5": 0.8559117,
+          "rerank_errors": 31
+        },
+        "m_upper": {
+          "complete5": 179,
+          "all5": 0.7649573,
+          "recall5": 0.8559117,
+          "rerank_errors": 31
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 28,
+          "budget": 0,
+          "missing20": 4,
+          "rerank": 24
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 1
+        }
+      }
+    }
+  },
+  "above_10_5": {
+    "n": 122,
+    "sessions": {
+      "s": [
+        38,
+        44.0,
+        46
+      ],
+      "m": [
+        462,
+        476.0,
+        485
+      ]
+    },
+    "ceiling": {
+      "s": {
+        "all20": 116,
+        "budget": 0,
+        "missing20": 6,
+        "possible": 116
+      },
+      "m_lower": {
+        "all20": 99,
+        "budget": 0,
+        "missing20": 23,
+        "possible": 99
+      },
+      "m_upper": {
+        "all20": 99,
+        "budget": 0,
+        "missing20": 23,
+        "possible": 99
+      },
+      "s_to_m": {
+        "wins": 0,
+        "losses": 17
+      }
+    },
+    "methods": {
+      "U": {
+        "s": {
+          "complete5": 98,
+          "all5": 0.8032787,
+          "recall5": 0.9005464
+        },
+        "m_lower": {
+          "complete5": 83,
+          "all5": 0.6803279,
+          "recall5": 0.7674863
+        },
+        "m_upper": {
+          "complete5": 83,
+          "all5": 0.6803279,
+          "recall5": 0.7674863
+        },
+        "s_to_m": {
+          "wins": 2,
+          "losses": 17
+        },
+        "gdn2_vs_method_m": {
+          "wins": 3,
+          "losses": 1
+        }
+      },
+      "S": {
+        "s": {
+          "complete5": 93,
+          "all5": 0.7622951,
+          "recall5": 0.8758197
+        },
+        "m_lower": {
+          "complete5": 74,
+          "all5": 0.6065574,
+          "recall5": 0.7293716
+        },
+        "m_upper": {
+          "complete5": 74,
+          "all5": 0.6065574,
+          "recall5": 0.7293716
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 20
+        },
+        "gdn2_vs_method_m": {
+          "wins": 12,
+          "losses": 1
+        }
+      },
+      "E": {
+        "s": {
+          "complete5": 95,
+          "all5": 0.7786885,
+          "recall5": 0.8810109
+        },
+        "m_lower": {
+          "complete5": 72,
+          "all5": 0.5901639,
+          "recall5": 0.7102459
+        },
+        "m_upper": {
+          "complete5": 72,
+          "all5": 0.5901639,
+          "recall5": 0.7102459
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 23
+        },
+        "gdn2_vs_method_m": {
+          "wins": 13,
+          "losses": 0
+        }
+      },
+      "US": {
+        "s": {
+          "complete5": 101,
+          "all5": 0.8278689,
+          "recall5": 0.9072404,
+          "rerank_errors": 15
+        },
+        "m_lower": {
+          "complete5": 82,
+          "all5": 0.6721311,
+          "recall5": 0.7756831,
+          "rerank_errors": 17
+        },
+        "m_upper": {
+          "complete5": 82,
+          "all5": 0.6721311,
+          "recall5": 0.7756831,
+          "rerank_errors": 17
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 19,
+          "budget": 0,
+          "missing20": 3,
+          "rerank": 16
+        },
+        "gdn2_vs_method_m": {
+          "wins": 3,
+          "losses": 0
+        }
+      },
+      "U_turn": {
+        "s": {
+          "complete5": 94,
+          "all5": 0.7704918,
+          "recall5": 0.8741803
+        },
+        "m_lower": {
+          "complete5": 79,
+          "all5": 0.647541,
+          "recall5": 0.736612
+        },
+        "m_upper": {
+          "complete5": 79,
+          "all5": 0.647541,
+          "recall5": 0.736612
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 15
+        },
+        "gdn2_vs_method_m": {
+          "wins": 8,
+          "losses": 2
+        }
+      },
+      "USE": {
+        "s": {
+          "complete5": 98,
+          "all5": 0.8032787,
+          "recall5": 0.8963115
+        },
+        "m_lower": {
+          "complete5": 82,
+          "all5": 0.6721311,
+          "recall5": 0.7752732
+        },
+        "m_upper": {
+          "complete5": 82,
+          "all5": 0.6721311,
+          "recall5": 0.7752732
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 17
+        },
+        "gdn2_vs_method_m": {
+          "wins": 4,
+          "losses": 1
+        }
+      },
+      "graph_contrast": {
+        "s": {
+          "complete5": 100,
+          "all5": 0.8196721,
+          "recall5": 0.9077869,
+          "rerank_errors": 16
+        },
+        "m_lower": {
+          "complete5": 85,
+          "all5": 0.6967213,
+          "recall5": 0.7896175,
+          "rerank_errors": 14
+        },
+        "m_upper": {
+          "complete5": 85,
+          "all5": 0.6967213,
+          "recall5": 0.7896175,
+          "rerank_errors": 14
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 15,
+          "budget": 0,
+          "missing20": 2,
+          "rerank": 13
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "s": {
+          "complete5": 102,
+          "all5": 0.8360656,
+          "recall5": 0.911612,
+          "rerank_errors": 14
+        },
+        "m_lower": {
+          "complete5": 85,
+          "all5": 0.6967213,
+          "recall5": 0.7879781,
+          "rerank_errors": 14
+        },
+        "m_upper": {
+          "complete5": 85,
+          "all5": 0.6967213,
+          "recall5": 0.7879781,
+          "rerank_errors": 14
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 17,
+          "budget": 0,
+          "missing20": 4,
+          "rerank": 13
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_mlp": {
+        "s": {
+          "complete5": 102,
+          "all5": 0.8360656,
+          "recall5": 0.911612,
+          "rerank_errors": 14
+        },
+        "m_lower": {
+          "complete5": 86,
+          "all5": 0.704918,
+          "recall5": 0.8050546,
+          "rerank_errors": 13
+        },
+        "m_upper": {
+          "complete5": 86,
+          "all5": 0.704918,
+          "recall5": 0.8050546,
+          "rerank_errors": 13
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 16,
+          "budget": 0,
+          "missing20": 4,
+          "rerank": 12
+        },
+        "gdn2_vs_method_m": {
+          "wins": 1,
+          "losses": 2
+        }
+      },
+      "zero": {
+        "s": {
+          "complete5": 100,
+          "all5": 0.8196721,
+          "recall5": 0.9077869,
+          "rerank_errors": 16
+        },
+        "m_lower": {
+          "complete5": 84,
+          "all5": 0.6885246,
+          "recall5": 0.7855191,
+          "rerank_errors": 15
+        },
+        "m_upper": {
+          "complete5": 84,
+          "all5": 0.6885246,
+          "recall5": 0.7855191,
+          "rerank_errors": 15
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 16,
+          "budget": 0,
+          "missing20": 2,
+          "rerank": 14
+        },
+        "gdn2_vs_method_m": {
+          "wins": 1,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "after_pilot": {
+    "n": 436,
+    "sessions": {
+      "s": [
+        38,
+        47.0,
+        61
+      ],
+      "m": [
+        460,
+        476.0,
+        490
+      ]
+    },
+    "ceiling": {
+      "s": {
+        "all20": 423,
+        "budget": 3,
+        "missing20": 13,
+        "possible": 420
+      },
+      "m_lower": {
+        "all20": 382,
+        "budget": 3,
+        "missing20": 52,
+        "possible": 381
+      },
+      "m_upper": {
+        "all20": 382,
+        "budget": 3,
+        "missing20": 52,
+        "possible": 381
+      },
+      "s_to_m": {
+        "wins": 0,
+        "losses": 39
+      }
+    },
+    "methods": {
+      "U": {
+        "s": {
+          "complete5": 368,
+          "all5": 0.8440367,
+          "recall5": 0.9152141
+        },
+        "m_lower": {
+          "complete5": 316,
+          "all5": 0.7247706,
+          "recall5": 0.8095948
+        },
+        "m_upper": {
+          "complete5": 316,
+          "all5": 0.7247706,
+          "recall5": 0.8095948
+        },
+        "s_to_m": {
+          "wins": 3,
+          "losses": 55
+        },
+        "gdn2_vs_method_m": {
+          "wins": 17,
+          "losses": 11
+        }
+      },
+      "S": {
+        "s": {
+          "complete5": 369,
+          "all5": 0.8463303,
+          "recall5": 0.9209098
+        },
+        "m_lower": {
+          "complete5": 290,
+          "all5": 0.6651376,
+          "recall5": 0.7667431
+        },
+        "m_upper": {
+          "complete5": 290,
+          "all5": 0.6651376,
+          "recall5": 0.7667431
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 80
+        },
+        "gdn2_vs_method_m": {
+          "wins": 34,
+          "losses": 2
+        }
+      },
+      "E": {
+        "s": {
+          "complete5": 365,
+          "all5": 0.837156,
+          "recall5": 0.9098624
+        },
+        "m_lower": {
+          "complete5": 286,
+          "all5": 0.6559633,
+          "recall5": 0.7629969
+        },
+        "m_upper": {
+          "complete5": 286,
+          "all5": 0.6559633,
+          "recall5": 0.7629969
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 79
+        },
+        "gdn2_vs_method_m": {
+          "wins": 39,
+          "losses": 3
+        }
+      },
+      "US": {
+        "s": {
+          "complete5": 381,
+          "all5": 0.8738532,
+          "recall5": 0.9318807,
+          "rerank_errors": 39
+        },
+        "m_lower": {
+          "complete5": 315,
+          "all5": 0.7224771,
+          "recall5": 0.8158639,
+          "rerank_errors": 66
+        },
+        "m_upper": {
+          "complete5": 315,
+          "all5": 0.7224771,
+          "recall5": 0.8158639,
+          "rerank_errors": 66
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 67,
+          "budget": 0,
+          "missing20": 7,
+          "rerank": 60
+        },
+        "gdn2_vs_method_m": {
+          "wins": 7,
+          "losses": 0
+        }
+      },
+      "U_turn": {
+        "s": {
+          "complete5": 357,
+          "all5": 0.8188073,
+          "recall5": 0.8934251
+        },
+        "m_lower": {
+          "complete5": 301,
+          "all5": 0.690367,
+          "recall5": 0.7767202
+        },
+        "m_upper": {
+          "complete5": 301,
+          "all5": 0.690367,
+          "recall5": 0.7767202
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 56
+        },
+        "gdn2_vs_method_m": {
+          "wins": 31,
+          "losses": 10
+        }
+      },
+      "USE": {
+        "s": {
+          "complete5": 378,
+          "all5": 0.8669725,
+          "recall5": 0.9312309
+        },
+        "m_lower": {
+          "complete5": 310,
+          "all5": 0.7110092,
+          "recall5": 0.8098242
+        },
+        "m_upper": {
+          "complete5": 310,
+          "all5": 0.7110092,
+          "recall5": 0.8098242
+        },
+        "s_to_m": {
+          "wins": 2,
+          "losses": 70
+        },
+        "gdn2_vs_method_m": {
+          "wins": 13,
+          "losses": 1
+        }
+      },
+      "graph_contrast": {
+        "s": {
+          "complete5": 378,
+          "all5": 0.8669725,
+          "recall5": 0.9296636,
+          "rerank_errors": 42
+        },
+        "m_lower": {
+          "complete5": 322,
+          "all5": 0.7385321,
+          "recall5": 0.8259557,
+          "rerank_errors": 59
+        },
+        "m_upper": {
+          "complete5": 322,
+          "all5": 0.7385321,
+          "recall5": 0.8259557,
+          "rerank_errors": 59
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 57,
+          "budget": 0,
+          "missing20": 7,
+          "rerank": 50
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "s": {
+          "complete5": 380,
+          "all5": 0.8715596,
+          "recall5": 0.9313073,
+          "rerank_errors": 40
+        },
+        "m_lower": {
+          "complete5": 322,
+          "all5": 0.7385321,
+          "recall5": 0.8263761,
+          "rerank_errors": 59
+        },
+        "m_upper": {
+          "complete5": 322,
+          "all5": 0.7385321,
+          "recall5": 0.8263761,
+          "rerank_errors": 59
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 59,
+          "budget": 0,
+          "missing20": 9,
+          "rerank": 50
+        },
+        "gdn2_vs_method_m": {
+          "wins": 1,
+          "losses": 1
+        }
+      },
+      "graph_mlp": {
+        "s": {
+          "complete5": 382,
+          "all5": 0.8761468,
+          "recall5": 0.9330275,
+          "rerank_errors": 38
+        },
+        "m_lower": {
+          "complete5": 323,
+          "all5": 0.7408257,
+          "recall5": 0.8304664,
+          "rerank_errors": 58
+        },
+        "m_upper": {
+          "complete5": 323,
+          "all5": 0.7408257,
+          "recall5": 0.8304664,
+          "rerank_errors": 58
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 59,
+          "budget": 0,
+          "missing20": 10,
+          "rerank": 49
+        },
+        "gdn2_vs_method_m": {
+          "wins": 2,
+          "losses": 3
+        }
+      },
+      "zero": {
+        "s": {
+          "complete5": 378,
+          "all5": 0.8669725,
+          "recall5": 0.930237,
+          "rerank_errors": 42
+        },
+        "m_lower": {
+          "complete5": 322,
+          "all5": 0.7385321,
+          "recall5": 0.8264526,
+          "rerank_errors": 59
+        },
+        "m_upper": {
+          "complete5": 322,
+          "all5": 0.7385321,
+          "recall5": 0.8264526,
+          "rerank_errors": 59
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 57,
+          "budget": 0,
+          "missing20": 7,
+          "rerank": 50
+        },
+        "gdn2_vs_method_m": {
+          "wins": 1,
+          "losses": 1
+        }
+      }
+    }
+  },
+  "ambiguous": {
+    "n": 1,
+    "sessions": {
+      "s": [
+        45,
+        45,
+        45
+      ],
+      "m": [
+        473,
+        473,
+        473
+      ]
+    },
+    "ceiling": {
+      "s": {
+        "all20": 1,
+        "budget": 0,
+        "missing20": 0,
+        "possible": 1
+      },
+      "m_lower": {
+        "all20": 1,
+        "budget": 0,
+        "missing20": 0,
+        "possible": 1
+      },
+      "m_upper": {
+        "all20": 1,
+        "budget": 0,
+        "missing20": 0,
+        "possible": 1
+      },
+      "s_to_m": {
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "methods": {
+      "U": {
+        "s": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0
+        },
+        "m_lower": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0
+        },
+        "m_upper": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 0
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "S": {
+        "s": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0
+        },
+        "m_lower": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0
+        },
+        "m_upper": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 0
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "E": {
+        "s": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0
+        },
+        "m_lower": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0
+        },
+        "m_upper": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 0
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "US": {
+        "s": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "rerank_errors": 0
+        },
+        "m_lower": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "rerank_errors": 0
+        },
+        "m_upper": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "rerank_errors": 0
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 0,
+          "budget": 0,
+          "missing20": 0,
+          "rerank": 0
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "U_turn": {
+        "s": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0
+        },
+        "m_lower": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0
+        },
+        "m_upper": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 0
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "USE": {
+        "s": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0
+        },
+        "m_lower": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0
+        },
+        "m_upper": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 0
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_contrast": {
+        "s": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "rerank_errors": 0
+        },
+        "m_lower": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "rerank_errors": 0
+        },
+        "m_upper": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "rerank_errors": 0
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 0,
+          "budget": 0,
+          "missing20": 0,
+          "rerank": 0
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "s": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "rerank_errors": 0
+        },
+        "m_lower": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "rerank_errors": 0
+        },
+        "m_upper": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "rerank_errors": 0
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 0,
+          "budget": 0,
+          "missing20": 0,
+          "rerank": 0
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_mlp": {
+        "s": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "rerank_errors": 0
+        },
+        "m_lower": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "rerank_errors": 0
+        },
+        "m_upper": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "rerank_errors": 0
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 0,
+          "budget": 0,
+          "missing20": 0,
+          "rerank": 0
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "zero": {
+        "s": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "rerank_errors": 0
+        },
+        "m_lower": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "rerank_errors": 0
+        },
+        "m_upper": {
+          "complete5": 1,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "rerank_errors": 0
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 0,
+          "budget": 0,
+          "missing20": 0,
+          "rerank": 0
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "unambiguous": {
+    "n": 469,
+    "sessions": {
+      "s": [
+        38,
+        47,
+        62
+      ],
+      "m": [
+        460,
+        476,
+        490
+      ]
+    },
+    "ceiling": {
+      "s": {
+        "all20": 456,
+        "budget": 3,
+        "missing20": 13,
+        "possible": 453
+      },
+      "m_lower": {
+        "all20": 415,
+        "budget": 3,
+        "missing20": 52,
+        "possible": 414
+      },
+      "m_upper": {
+        "all20": 415,
+        "budget": 3,
+        "missing20": 52,
+        "possible": 414
+      },
+      "s_to_m": {
+        "wins": 0,
+        "losses": 39
+      }
+    },
+    "methods": {
+      "U": {
+        "s": {
+          "complete5": 399,
+          "all5": 0.8507463,
+          "recall5": 0.9169154
+        },
+        "m_lower": {
+          "complete5": 344,
+          "all5": 0.7334755,
+          "recall5": 0.8123312
+        },
+        "m_upper": {
+          "complete5": 344,
+          "all5": 0.7334755,
+          "recall5": 0.8123312
+        },
+        "s_to_m": {
+          "wins": 3,
+          "losses": 58
+        },
+        "gdn2_vs_method_m": {
+          "wins": 22,
+          "losses": 11
+        }
+      },
+      "S": {
+        "s": {
+          "complete5": 402,
+          "all5": 0.8571429,
+          "recall5": 0.9264748
+        },
+        "m_lower": {
+          "complete5": 323,
+          "all5": 0.6886994,
+          "recall5": 0.7831557
+        },
+        "m_upper": {
+          "complete5": 323,
+          "all5": 0.6886994,
+          "recall5": 0.7831557
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 80
+        },
+        "gdn2_vs_method_m": {
+          "wins": 34,
+          "losses": 2
+        }
+      },
+      "E": {
+        "s": {
+          "complete5": 398,
+          "all5": 0.8486141,
+          "recall5": 0.9162047
+        },
+        "m_lower": {
+          "complete5": 319,
+          "all5": 0.6801706,
+          "recall5": 0.7796731
+        },
+        "m_upper": {
+          "complete5": 319,
+          "all5": 0.6801706,
+          "recall5": 0.7796731
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 79
+        },
+        "gdn2_vs_method_m": {
+          "wins": 39,
+          "losses": 3
+        }
+      },
+      "US": {
+        "s": {
+          "complete5": 412,
+          "all5": 0.8784648,
+          "recall5": 0.9324094,
+          "rerank_errors": 41
+        },
+        "m_lower": {
+          "complete5": 345,
+          "all5": 0.7356077,
+          "recall5": 0.8224236,
+          "rerank_errors": 69
+        },
+        "m_upper": {
+          "complete5": 345,
+          "all5": 0.7356077,
+          "recall5": 0.8224236,
+          "rerank_errors": 69
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 68,
+          "budget": 0,
+          "missing20": 7,
+          "rerank": 61
+        },
+        "gdn2_vs_method_m": {
+          "wins": 10,
+          "losses": 0
+        }
+      },
+      "U_turn": {
+        "s": {
+          "complete5": 387,
+          "all5": 0.8251599,
+          "recall5": 0.8945274
+        },
+        "m_lower": {
+          "complete5": 328,
+          "all5": 0.6993603,
+          "recall5": 0.7796375
+        },
+        "m_upper": {
+          "complete5": 328,
+          "all5": 0.6993603,
+          "recall5": 0.7796375
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 59
+        },
+        "gdn2_vs_method_m": {
+          "wins": 37,
+          "losses": 10
+        }
+      },
+      "USE": {
+        "s": {
+          "complete5": 411,
+          "all5": 0.8763326,
+          "recall5": 0.9360697
+        },
+        "m_lower": {
+          "complete5": 342,
+          "all5": 0.7292111,
+          "recall5": 0.8210732
+        },
+        "m_upper": {
+          "complete5": 342,
+          "all5": 0.7292111,
+          "recall5": 0.8210732
+        },
+        "s_to_m": {
+          "wins": 2,
+          "losses": 71
+        },
+        "gdn2_vs_method_m": {
+          "wins": 14,
+          "losses": 1
+        }
+      },
+      "graph_contrast": {
+        "s": {
+          "complete5": 411,
+          "all5": 0.8763326,
+          "recall5": 0.9346127,
+          "rerank_errors": 42
+        },
+        "m_lower": {
+          "complete5": 355,
+          "all5": 0.7569296,
+          "recall5": 0.8382018,
+          "rerank_errors": 59
+        },
+        "m_upper": {
+          "complete5": 355,
+          "all5": 0.7569296,
+          "recall5": 0.8382018,
+          "rerank_errors": 59
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 57,
+          "budget": 0,
+          "missing20": 7,
+          "rerank": 50
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "s": {
+          "complete5": 413,
+          "all5": 0.880597,
+          "recall5": 0.9361407,
+          "rerank_errors": 40
+        },
+        "m_lower": {
+          "complete5": 355,
+          "all5": 0.7569296,
+          "recall5": 0.8385928,
+          "rerank_errors": 59
+        },
+        "m_upper": {
+          "complete5": 355,
+          "all5": 0.7569296,
+          "recall5": 0.8385928,
+          "rerank_errors": 59
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 59,
+          "budget": 0,
+          "missing20": 9,
+          "rerank": 50
+        },
+        "gdn2_vs_method_m": {
+          "wins": 1,
+          "losses": 1
+        }
+      },
+      "graph_mlp": {
+        "s": {
+          "complete5": 415,
+          "all5": 0.8848614,
+          "recall5": 0.9377399,
+          "rerank_errors": 38
+        },
+        "m_lower": {
+          "complete5": 356,
+          "all5": 0.7590618,
+          "recall5": 0.8423952,
+          "rerank_errors": 58
+        },
+        "m_upper": {
+          "complete5": 356,
+          "all5": 0.7590618,
+          "recall5": 0.8423952,
+          "rerank_errors": 58
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 59,
+          "budget": 0,
+          "missing20": 10,
+          "rerank": 49
+        },
+        "gdn2_vs_method_m": {
+          "wins": 2,
+          "losses": 3
+        }
+      },
+      "zero": {
+        "s": {
+          "complete5": 411,
+          "all5": 0.8763326,
+          "recall5": 0.9351457,
+          "rerank_errors": 42
+        },
+        "m_lower": {
+          "complete5": 355,
+          "all5": 0.7569296,
+          "recall5": 0.8386638,
+          "rerank_errors": 59
+        },
+        "m_upper": {
+          "complete5": 355,
+          "all5": 0.7569296,
+          "recall5": 0.8386638,
+          "rerank_errors": 59
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 57,
+          "budget": 0,
+          "missing20": 7,
+          "rerank": 50
+        },
+        "gdn2_vs_method_m": {
+          "wins": 1,
+          "losses": 1
+        }
+      }
+    }
+  },
+  "fresh": {
+    "n": 283,
+    "sessions": {
+      "s": [
+        39,
+        48,
+        62
+      ],
+      "m": [
+        460,
+        475,
+        489
+      ]
+    },
+    "ceiling": {
+      "s": {
+        "all20": 275,
+        "budget": 1,
+        "missing20": 8,
+        "possible": 274
+      },
+      "m_lower": {
+        "all20": 260,
+        "budget": 1,
+        "missing20": 22,
+        "possible": 260
+      },
+      "m_upper": {
+        "all20": 260,
+        "budget": 1,
+        "missing20": 22,
+        "possible": 260
+      },
+      "s_to_m": {
+        "wins": 0,
+        "losses": 14
+      }
+    },
+    "methods": {
+      "U": {
+        "s": {
+          "complete5": 253,
+          "all5": 0.8939929,
+          "recall5": 0.9274441
+        },
+        "m_lower": {
+          "complete5": 224,
+          "all5": 0.7915194,
+          "recall5": 0.8495878
+        },
+        "m_upper": {
+          "complete5": 224,
+          "all5": 0.7915194,
+          "recall5": 0.8495878
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 30
+        },
+        "gdn2_vs_method_m": {
+          "wins": 16,
+          "losses": 4
+        }
+      },
+      "S": {
+        "s": {
+          "complete5": 258,
+          "all5": 0.9116608,
+          "recall5": 0.952768
+        },
+        "m_lower": {
+          "complete5": 216,
+          "all5": 0.7632509,
+          "recall5": 0.8315077
+        },
+        "m_upper": {
+          "complete5": 216,
+          "all5": 0.7632509,
+          "recall5": 0.8315077
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 42
+        },
+        "gdn2_vs_method_m": {
+          "wins": 22,
+          "losses": 2
+        }
+      },
+      "E": {
+        "s": {
+          "complete5": 256,
+          "all5": 0.9045936,
+          "recall5": 0.9395171
+        },
+        "m_lower": {
+          "complete5": 219,
+          "all5": 0.7738516,
+          "recall5": 0.8469376
+        },
+        "m_upper": {
+          "complete5": 219,
+          "all5": 0.7738516,
+          "recall5": 0.8469376
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 37
+        },
+        "gdn2_vs_method_m": {
+          "wins": 19,
+          "losses": 2
+        }
+      },
+      "US": {
+        "s": {
+          "complete5": 260,
+          "all5": 0.9187279,
+          "recall5": 0.9480565,
+          "rerank_errors": 14
+        },
+        "m_lower": {
+          "complete5": 229,
+          "all5": 0.8091873,
+          "recall5": 0.8665489,
+          "rerank_errors": 31
+        },
+        "m_upper": {
+          "complete5": 229,
+          "all5": 0.8091873,
+          "recall5": 0.8665489,
+          "rerank_errors": 31
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 32,
+          "budget": 0,
+          "missing20": 4,
+          "rerank": 28
+        },
+        "gdn2_vs_method_m": {
+          "wins": 7,
+          "losses": 0
+        }
+      },
+      "U_turn": {
+        "s": {
+          "complete5": 249,
+          "all5": 0.8798587,
+          "recall5": 0.9168433
+        },
+        "m_lower": {
+          "complete5": 216,
+          "all5": 0.7632509,
+          "recall5": 0.8204358
+        },
+        "m_upper": {
+          "complete5": 216,
+          "all5": 0.7632509,
+          "recall5": 0.8204358
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 33
+        },
+        "gdn2_vs_method_m": {
+          "wins": 22,
+          "losses": 2
+        }
+      },
+      "USE": {
+        "s": {
+          "complete5": 263,
+          "all5": 0.9293286,
+          "recall5": 0.9592462
+        },
+        "m_lower": {
+          "complete5": 228,
+          "all5": 0.8056537,
+          "recall5": 0.8666667
+        },
+        "m_upper": {
+          "complete5": 228,
+          "all5": 0.8056537,
+          "recall5": 0.8666667
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 36
+        },
+        "gdn2_vs_method_m": {
+          "wins": 9,
+          "losses": 1
+        }
+      },
+      "graph_contrast": {
+        "s": {
+          "complete5": 262,
+          "all5": 0.9257951,
+          "recall5": 0.9542403,
+          "rerank_errors": 12
+        },
+        "m_lower": {
+          "complete5": 236,
+          "all5": 0.8339223,
+          "recall5": 0.8863958,
+          "rerank_errors": 24
+        },
+        "m_upper": {
+          "complete5": 236,
+          "all5": 0.8339223,
+          "recall5": 0.8863958,
+          "rerank_errors": 24
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 27,
+          "budget": 0,
+          "missing20": 5,
+          "rerank": 22
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "s": {
+          "complete5": 262,
+          "all5": 0.9257951,
+          "recall5": 0.9542403,
+          "rerank_errors": 12
+        },
+        "m_lower": {
+          "complete5": 236,
+          "all5": 0.8339223,
+          "recall5": 0.885689,
+          "rerank_errors": 24
+        },
+        "m_upper": {
+          "complete5": 236,
+          "all5": 0.8339223,
+          "recall5": 0.885689,
+          "rerank_errors": 24
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 27,
+          "budget": 0,
+          "missing20": 5,
+          "rerank": 22
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_mlp": {
+        "s": {
+          "complete5": 264,
+          "all5": 0.9328622,
+          "recall5": 0.9568905,
+          "rerank_errors": 10
+        },
+        "m_lower": {
+          "complete5": 237,
+          "all5": 0.8374558,
+          "recall5": 0.8899293,
+          "rerank_errors": 23
+        },
+        "m_upper": {
+          "complete5": 237,
+          "all5": 0.8374558,
+          "recall5": 0.8899293,
+          "rerank_errors": 23
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 27,
+          "budget": 0,
+          "missing20": 6,
+          "rerank": 21
+        },
+        "gdn2_vs_method_m": {
+          "wins": 1,
+          "losses": 2
+        }
+      },
+      "zero": {
+        "s": {
+          "complete5": 262,
+          "all5": 0.9257951,
+          "recall5": 0.9542403,
+          "rerank_errors": 12
+        },
+        "m_lower": {
+          "complete5": 236,
+          "all5": 0.8339223,
+          "recall5": 0.885689,
+          "rerank_errors": 24
+        },
+        "m_upper": {
+          "complete5": 236,
+          "all5": 0.8339223,
+          "recall5": 0.885689,
+          "rerank_errors": 24
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 27,
+          "budget": 0,
+          "missing20": 5,
+          "rerank": 22
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "fresh_unambiguous": {
+    "n": 282,
+    "sessions": {
+      "s": [
+        39,
+        48.0,
+        62
+      ],
+      "m": [
+        460,
+        475.5,
+        489
+      ]
+    },
+    "ceiling": {
+      "s": {
+        "all20": 274,
+        "budget": 1,
+        "missing20": 8,
+        "possible": 273
+      },
+      "m_lower": {
+        "all20": 259,
+        "budget": 1,
+        "missing20": 22,
+        "possible": 259
+      },
+      "m_upper": {
+        "all20": 259,
+        "budget": 1,
+        "missing20": 22,
+        "possible": 259
+      },
+      "s_to_m": {
+        "wins": 0,
+        "losses": 14
+      }
+    },
+    "methods": {
+      "U": {
+        "s": {
+          "complete5": 252,
+          "all5": 0.893617,
+          "recall5": 0.9271868
+        },
+        "m_lower": {
+          "complete5": 223,
+          "all5": 0.7907801,
+          "recall5": 0.8490544
+        },
+        "m_upper": {
+          "complete5": 223,
+          "all5": 0.7907801,
+          "recall5": 0.8490544
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 30
+        },
+        "gdn2_vs_method_m": {
+          "wins": 16,
+          "losses": 4
+        }
+      },
+      "S": {
+        "s": {
+          "complete5": 257,
+          "all5": 0.9113475,
+          "recall5": 0.9526005
+        },
+        "m_lower": {
+          "complete5": 215,
+          "all5": 0.7624113,
+          "recall5": 0.8309102
+        },
+        "m_upper": {
+          "complete5": 215,
+          "all5": 0.7624113,
+          "recall5": 0.8309102
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 42
+        },
+        "gdn2_vs_method_m": {
+          "wins": 22,
+          "losses": 2
+        }
+      },
+      "E": {
+        "s": {
+          "complete5": 255,
+          "all5": 0.9042553,
+          "recall5": 0.9393026
+        },
+        "m_lower": {
+          "complete5": 218,
+          "all5": 0.7730496,
+          "recall5": 0.8463948
+        },
+        "m_upper": {
+          "complete5": 218,
+          "all5": 0.7730496,
+          "recall5": 0.8463948
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 37
+        },
+        "gdn2_vs_method_m": {
+          "wins": 19,
+          "losses": 2
+        }
+      },
+      "US": {
+        "s": {
+          "complete5": 259,
+          "all5": 0.9184397,
+          "recall5": 0.9478723,
+          "rerank_errors": 14
+        },
+        "m_lower": {
+          "complete5": 228,
+          "all5": 0.8085106,
+          "recall5": 0.8660757,
+          "rerank_errors": 31
+        },
+        "m_upper": {
+          "complete5": 228,
+          "all5": 0.8085106,
+          "recall5": 0.8660757,
+          "rerank_errors": 31
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 32,
+          "budget": 0,
+          "missing20": 4,
+          "rerank": 28
+        },
+        "gdn2_vs_method_m": {
+          "wins": 7,
+          "losses": 0
+        }
+      },
+      "U_turn": {
+        "s": {
+          "complete5": 248,
+          "all5": 0.8794326,
+          "recall5": 0.9165485
+        },
+        "m_lower": {
+          "complete5": 215,
+          "all5": 0.7624113,
+          "recall5": 0.8197991
+        },
+        "m_upper": {
+          "complete5": 215,
+          "all5": 0.7624113,
+          "recall5": 0.8197991
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 33
+        },
+        "gdn2_vs_method_m": {
+          "wins": 22,
+          "losses": 2
+        }
+      },
+      "USE": {
+        "s": {
+          "complete5": 262,
+          "all5": 0.929078,
+          "recall5": 0.9591017
+        },
+        "m_lower": {
+          "complete5": 227,
+          "all5": 0.8049645,
+          "recall5": 0.8661939
+        },
+        "m_upper": {
+          "complete5": 227,
+          "all5": 0.8049645,
+          "recall5": 0.8661939
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 36
+        },
+        "gdn2_vs_method_m": {
+          "wins": 9,
+          "losses": 1
+        }
+      },
+      "graph_contrast": {
+        "s": {
+          "complete5": 261,
+          "all5": 0.9255319,
+          "recall5": 0.954078,
+          "rerank_errors": 12
+        },
+        "m_lower": {
+          "complete5": 235,
+          "all5": 0.8333333,
+          "recall5": 0.8859929,
+          "rerank_errors": 24
+        },
+        "m_upper": {
+          "complete5": 235,
+          "all5": 0.8333333,
+          "recall5": 0.8859929,
+          "rerank_errors": 24
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 27,
+          "budget": 0,
+          "missing20": 5,
+          "rerank": 22
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "s": {
+          "complete5": 261,
+          "all5": 0.9255319,
+          "recall5": 0.954078,
+          "rerank_errors": 12
+        },
+        "m_lower": {
+          "complete5": 235,
+          "all5": 0.8333333,
+          "recall5": 0.8852837,
+          "rerank_errors": 24
+        },
+        "m_upper": {
+          "complete5": 235,
+          "all5": 0.8333333,
+          "recall5": 0.8852837,
+          "rerank_errors": 24
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 27,
+          "budget": 0,
+          "missing20": 5,
+          "rerank": 22
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_mlp": {
+        "s": {
+          "complete5": 263,
+          "all5": 0.9326241,
+          "recall5": 0.9567376,
+          "rerank_errors": 10
+        },
+        "m_lower": {
+          "complete5": 236,
+          "all5": 0.8368794,
+          "recall5": 0.889539,
+          "rerank_errors": 23
+        },
+        "m_upper": {
+          "complete5": 236,
+          "all5": 0.8368794,
+          "recall5": 0.889539,
+          "rerank_errors": 23
+        },
+        "s_to_m": {
+          "wins": 0,
+          "losses": 27,
+          "budget": 0,
+          "missing20": 6,
+          "rerank": 21
+        },
+        "gdn2_vs_method_m": {
+          "wins": 1,
+          "losses": 2
+        }
+      },
+      "zero": {
+        "s": {
+          "complete5": 261,
+          "all5": 0.9255319,
+          "recall5": 0.954078,
+          "rerank_errors": 12
+        },
+        "m_lower": {
+          "complete5": 235,
+          "all5": 0.8333333,
+          "recall5": 0.8852837,
+          "rerank_errors": 24
+        },
+        "m_upper": {
+          "complete5": 235,
+          "all5": 0.8333333,
+          "recall5": 0.8852837,
+          "rerank_errors": 24
+        },
+        "s_to_m": {
+          "wins": 1,
+          "losses": 27,
+          "budget": 0,
+          "missing20": 5,
+          "rerank": 22
+        },
+        "gdn2_vs_method_m": {
+          "wins": 0,
+          "losses": 0
+        }
+      }
+    }
+  }
+}

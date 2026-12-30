@@ -1,0 +1,827 @@
+{
+  "lost_indices": [
+    66,
+    99,
+    126,
+    147,
+    148,
+    151,
+    171,
+    180,
+    183,
+    199,
+    211,
+    257,
+    275,
+    276,
+    310,
+    316,
+    324,
+    330,
+    333,
+    336,
+    338,
+    343,
+    346,
+    348,
+    349,
+    364,
+    368,
+    374,
+    398,
+    400,
+    423,
+    425,
+    427,
+    430,
+    435,
+    436,
+    443,
+    444,
+    445,
+    449,
+    453,
+    459,
+    462,
+    464,
+    465,
+    472,
+    475,
+    478,
+    487,
+    490
+  ],
+  "folds": [
+    {
+      "fold": 0,
+      "train": 375,
+      "held": 95,
+      "shared_distractor_texts": 27359,
+      "held_gold_in_train_distractors": 123,
+      "held_distractors_in_train_gold": 387
+    },
+    {
+      "fold": 1,
+      "train": 377,
+      "held": 93,
+      "shared_distractor_texts": 27013,
+      "held_gold_in_train_distractors": 146,
+      "held_distractors_in_train_gold": 337
+    },
+    {
+      "fold": 2,
+      "train": 377,
+      "held": 93,
+      "shared_distractor_texts": 26854,
+      "held_gold_in_train_distractors": 137,
+      "held_distractors_in_train_gold": 359
+    },
+    {
+      "fold": 3,
+      "train": 375,
+      "held": 95,
+      "shared_distractor_texts": 27229,
+      "held_gold_in_train_distractors": 153,
+      "held_distractors_in_train_gold": 353
+    },
+    {
+      "fold": 4,
+      "train": 376,
+      "held": 94,
+      "shared_distractor_texts": 27216,
+      "held_gold_in_train_distractors": 143,
+      "held_distractors_in_train_gold": 360
+    }
+  ],
+  "seen_history": 393,
+  "seen_candidates": 129,
+  "zero_targets_in_top20": 17,
+  "all": {
+    "n": 470,
+    "methods": {
+      "graph_contrast": {
+        "transfer_complete5": 356,
+        "complete5": 358,
+        "all5": 0.7617021,
+        "recall5": 0.8406028,
+        "upper_complete5": 358,
+        "upper_recall5": 0.8406028,
+        "vs_transfer_same": {
+          "wins": 10,
+          "losses": 8
+        },
+        "vs_transfer_gdn2": {
+          "wins": 10,
+          "losses": 8
+        },
+        "vs_us": {
+          "wins": 17,
+          "losses": 5
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "transfer_complete5": 356,
+        "complete5": 359,
+        "all5": 0.7638298,
+        "recall5": 0.843617,
+        "upper_complete5": 359,
+        "upper_recall5": 0.843617,
+        "vs_transfer_same": {
+          "wins": 10,
+          "losses": 7
+        },
+        "vs_transfer_gdn2": {
+          "wins": 10,
+          "losses": 7
+        },
+        "vs_us": {
+          "wins": 17,
+          "losses": 4
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 2,
+          "losses": 3
+        }
+      },
+      "graph_mlp": {
+        "transfer_complete5": 357,
+        "complete5": 359,
+        "all5": 0.7638298,
+        "recall5": 0.8441489,
+        "upper_complete5": 359,
+        "upper_recall5": 0.8441489,
+        "vs_transfer_same": {
+          "wins": 7,
+          "losses": 5
+        },
+        "vs_transfer_gdn2": {
+          "wins": 9,
+          "losses": 6
+        },
+        "vs_us": {
+          "wins": 17,
+          "losses": 4
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 3,
+          "losses": 4
+        }
+      },
+      "zero": {
+        "transfer_complete5": 356,
+        "complete5": 358,
+        "all5": 0.7617021,
+        "recall5": 0.8416667,
+        "upper_complete5": 358,
+        "upper_recall5": 0.8416667,
+        "vs_transfer_same": {
+          "wins": 9,
+          "losses": 7
+        },
+        "vs_transfer_gdn2": {
+          "wins": 10,
+          "losses": 8
+        },
+        "vs_us": {
+          "wins": 17,
+          "losses": 5
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 0
+        }
+      }
+    },
+    "us_complete5": 346,
+    "zero_changed_set": 82,
+    "zero_changed_recall": 1
+  },
+  "lost50": {
+    "n": 50,
+    "methods": {
+      "graph_contrast": {
+        "transfer_complete5": 0,
+        "complete5": 10,
+        "all5": 0.2,
+        "recall5": 0.477,
+        "upper_complete5": 10,
+        "upper_recall5": 0.477,
+        "vs_transfer_same": {
+          "wins": 10,
+          "losses": 0
+        },
+        "vs_transfer_gdn2": {
+          "wins": 10,
+          "losses": 0
+        },
+        "vs_us": {
+          "wins": 10,
+          "losses": 0
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "transfer_complete5": 1,
+        "complete5": 10,
+        "all5": 0.2,
+        "recall5": 0.4953333,
+        "upper_complete5": 10,
+        "upper_recall5": 0.4953333,
+        "vs_transfer_same": {
+          "wins": 9,
+          "losses": 0
+        },
+        "vs_transfer_gdn2": {
+          "wins": 10,
+          "losses": 0
+        },
+        "vs_us": {
+          "wins": 10,
+          "losses": 0
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 2,
+          "losses": 2
+        }
+      },
+      "graph_mlp": {
+        "transfer_complete5": 3,
+        "complete5": 9,
+        "all5": 0.18,
+        "recall5": 0.4803333,
+        "upper_complete5": 9,
+        "upper_recall5": 0.4803333,
+        "vs_transfer_same": {
+          "wins": 7,
+          "losses": 1
+        },
+        "vs_transfer_gdn2": {
+          "wins": 9,
+          "losses": 0
+        },
+        "vs_us": {
+          "wins": 9,
+          "losses": 0
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 3,
+          "losses": 2
+        }
+      },
+      "zero": {
+        "transfer_complete5": 1,
+        "complete5": 10,
+        "all5": 0.2,
+        "recall5": 0.487,
+        "upper_complete5": 10,
+        "upper_recall5": 0.487,
+        "vs_transfer_same": {
+          "wins": 9,
+          "losses": 0
+        },
+        "vs_transfer_gdn2": {
+          "wins": 10,
+          "losses": 0
+        },
+        "vs_us": {
+          "wins": 10,
+          "losses": 0
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 0
+        }
+      }
+    },
+    "us_complete5": 0,
+    "zero_changed_set": 9,
+    "zero_changed_recall": 1
+  },
+  "unambiguous": {
+    "n": 469,
+    "methods": {
+      "graph_contrast": {
+        "transfer_complete5": 355,
+        "complete5": 357,
+        "all5": 0.761194,
+        "recall5": 0.840263,
+        "upper_complete5": 357,
+        "upper_recall5": 0.840263,
+        "vs_transfer_same": {
+          "wins": 10,
+          "losses": 8
+        },
+        "vs_transfer_gdn2": {
+          "wins": 10,
+          "losses": 8
+        },
+        "vs_us": {
+          "wins": 17,
+          "losses": 5
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "transfer_complete5": 355,
+        "complete5": 358,
+        "all5": 0.7633262,
+        "recall5": 0.8432836,
+        "upper_complete5": 358,
+        "upper_recall5": 0.8432836,
+        "vs_transfer_same": {
+          "wins": 10,
+          "losses": 7
+        },
+        "vs_transfer_gdn2": {
+          "wins": 10,
+          "losses": 7
+        },
+        "vs_us": {
+          "wins": 17,
+          "losses": 4
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 2,
+          "losses": 3
+        }
+      },
+      "graph_mlp": {
+        "transfer_complete5": 356,
+        "complete5": 358,
+        "all5": 0.7633262,
+        "recall5": 0.8438166,
+        "upper_complete5": 358,
+        "upper_recall5": 0.8438166,
+        "vs_transfer_same": {
+          "wins": 7,
+          "losses": 5
+        },
+        "vs_transfer_gdn2": {
+          "wins": 9,
+          "losses": 6
+        },
+        "vs_us": {
+          "wins": 17,
+          "losses": 4
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 3,
+          "losses": 4
+        }
+      },
+      "zero": {
+        "transfer_complete5": 355,
+        "complete5": 357,
+        "all5": 0.761194,
+        "recall5": 0.8413291,
+        "upper_complete5": 357,
+        "upper_recall5": 0.8413291,
+        "vs_transfer_same": {
+          "wins": 9,
+          "losses": 7
+        },
+        "vs_transfer_gdn2": {
+          "wins": 10,
+          "losses": 8
+        },
+        "vs_us": {
+          "wins": 17,
+          "losses": 5
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 0
+        }
+      }
+    },
+    "us_complete5": 345,
+    "zero_changed_set": 82,
+    "zero_changed_recall": 1
+  },
+  "unseen_history": {
+    "n": 77,
+    "methods": {
+      "graph_contrast": {
+        "transfer_complete5": 70,
+        "complete5": 70,
+        "all5": 0.9090909,
+        "recall5": 0.9415584,
+        "upper_complete5": 70,
+        "upper_recall5": 0.9415584,
+        "vs_transfer_same": {
+          "wins": 1,
+          "losses": 1
+        },
+        "vs_transfer_gdn2": {
+          "wins": 1,
+          "losses": 1
+        },
+        "vs_us": {
+          "wins": 2,
+          "losses": 0
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "transfer_complete5": 70,
+        "complete5": 71,
+        "all5": 0.9220779,
+        "recall5": 0.9480519,
+        "upper_complete5": 71,
+        "upper_recall5": 0.9480519,
+        "vs_transfer_same": {
+          "wins": 2,
+          "losses": 1
+        },
+        "vs_transfer_gdn2": {
+          "wins": 2,
+          "losses": 1
+        },
+        "vs_us": {
+          "wins": 3,
+          "losses": 0
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 1
+        }
+      },
+      "graph_mlp": {
+        "transfer_complete5": 70,
+        "complete5": 71,
+        "all5": 0.9220779,
+        "recall5": 0.9480519,
+        "upper_complete5": 71,
+        "upper_recall5": 0.9480519,
+        "vs_transfer_same": {
+          "wins": 2,
+          "losses": 1
+        },
+        "vs_transfer_gdn2": {
+          "wins": 2,
+          "losses": 1
+        },
+        "vs_us": {
+          "wins": 3,
+          "losses": 0
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 1
+        }
+      },
+      "zero": {
+        "transfer_complete5": 70,
+        "complete5": 70,
+        "all5": 0.9090909,
+        "recall5": 0.9415584,
+        "upper_complete5": 70,
+        "upper_recall5": 0.9415584,
+        "vs_transfer_same": {
+          "wins": 1,
+          "losses": 1
+        },
+        "vs_transfer_gdn2": {
+          "wins": 1,
+          "losses": 1
+        },
+        "vs_us": {
+          "wins": 2,
+          "losses": 0
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 0
+        }
+      }
+    },
+    "us_complete5": 68,
+    "zero_changed_set": 12,
+    "zero_changed_recall": 0
+  },
+  "unseen_both_history": {
+    "n": 74,
+    "methods": {
+      "graph_contrast": {
+        "transfer_complete5": 68,
+        "complete5": 68,
+        "all5": 0.9189189,
+        "recall5": 0.9527027,
+        "upper_complete5": 68,
+        "upper_recall5": 0.9527027,
+        "vs_transfer_same": {
+          "wins": 1,
+          "losses": 1
+        },
+        "vs_transfer_gdn2": {
+          "wins": 1,
+          "losses": 1
+        },
+        "vs_us": {
+          "wins": 2,
+          "losses": 0
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "transfer_complete5": 68,
+        "complete5": 69,
+        "all5": 0.9324324,
+        "recall5": 0.9594595,
+        "upper_complete5": 69,
+        "upper_recall5": 0.9594595,
+        "vs_transfer_same": {
+          "wins": 2,
+          "losses": 1
+        },
+        "vs_transfer_gdn2": {
+          "wins": 2,
+          "losses": 1
+        },
+        "vs_us": {
+          "wins": 3,
+          "losses": 0
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 1
+        }
+      },
+      "graph_mlp": {
+        "transfer_complete5": 68,
+        "complete5": 69,
+        "all5": 0.9324324,
+        "recall5": 0.9594595,
+        "upper_complete5": 69,
+        "upper_recall5": 0.9594595,
+        "vs_transfer_same": {
+          "wins": 2,
+          "losses": 1
+        },
+        "vs_transfer_gdn2": {
+          "wins": 2,
+          "losses": 1
+        },
+        "vs_us": {
+          "wins": 3,
+          "losses": 0
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 1
+        }
+      },
+      "zero": {
+        "transfer_complete5": 68,
+        "complete5": 68,
+        "all5": 0.9189189,
+        "recall5": 0.9527027,
+        "upper_complete5": 68,
+        "upper_recall5": 0.9527027,
+        "vs_transfer_same": {
+          "wins": 1,
+          "losses": 1
+        },
+        "vs_transfer_gdn2": {
+          "wins": 1,
+          "losses": 1
+        },
+        "vs_us": {
+          "wins": 2,
+          "losses": 0
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 0
+        }
+      }
+    },
+    "us_complete5": 66,
+    "zero_changed_set": 11,
+    "zero_changed_recall": 0
+  },
+  "unseen_candidates": {
+    "n": 340,
+    "methods": {
+      "graph_contrast": {
+        "transfer_complete5": 268,
+        "complete5": 271,
+        "all5": 0.7970588,
+        "recall5": 0.8541667,
+        "upper_complete5": 271,
+        "upper_recall5": 0.8541667,
+        "vs_transfer_same": {
+          "wins": 10,
+          "losses": 7
+        },
+        "vs_transfer_gdn2": {
+          "wins": 10,
+          "losses": 7
+        },
+        "vs_us": {
+          "wins": 15,
+          "losses": 4
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "transfer_complete5": 268,
+        "complete5": 272,
+        "all5": 0.8,
+        "recall5": 0.8568627,
+        "upper_complete5": 272,
+        "upper_recall5": 0.8568627,
+        "vs_transfer_same": {
+          "wins": 10,
+          "losses": 6
+        },
+        "vs_transfer_gdn2": {
+          "wins": 10,
+          "losses": 6
+        },
+        "vs_us": {
+          "wins": 15,
+          "losses": 3
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 2,
+          "losses": 3
+        }
+      },
+      "graph_mlp": {
+        "transfer_complete5": 268,
+        "complete5": 271,
+        "all5": 0.7970588,
+        "recall5": 0.8561275,
+        "upper_complete5": 271,
+        "upper_recall5": 0.8561275,
+        "vs_transfer_same": {
+          "wins": 7,
+          "losses": 4
+        },
+        "vs_transfer_gdn2": {
+          "wins": 8,
+          "losses": 5
+        },
+        "vs_us": {
+          "wins": 14,
+          "losses": 3
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 3,
+          "losses": 3
+        }
+      },
+      "zero": {
+        "transfer_complete5": 268,
+        "complete5": 271,
+        "all5": 0.7970588,
+        "recall5": 0.8541667,
+        "upper_complete5": 271,
+        "upper_recall5": 0.8541667,
+        "vs_transfer_same": {
+          "wins": 9,
+          "losses": 6
+        },
+        "vs_transfer_gdn2": {
+          "wins": 10,
+          "losses": 7
+        },
+        "vs_us": {
+          "wins": 15,
+          "losses": 4
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 0
+        }
+      }
+    },
+    "us_complete5": 260,
+    "zero_changed_set": 58,
+    "zero_changed_recall": 0
+  },
+  "unseen_both_candidates": {
+    "n": 275,
+    "methods": {
+      "graph_contrast": {
+        "transfer_complete5": 225,
+        "complete5": 225,
+        "all5": 0.8181818,
+        "recall5": 0.8709697,
+        "upper_complete5": 225,
+        "upper_recall5": 0.8709697,
+        "vs_transfer_same": {
+          "wins": 6,
+          "losses": 6
+        },
+        "vs_transfer_gdn2": {
+          "wins": 6,
+          "losses": 6
+        },
+        "vs_us": {
+          "wins": 11,
+          "losses": 3
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "graph_attention": {
+        "transfer_complete5": 225,
+        "complete5": 227,
+        "all5": 0.8254545,
+        "recall5": 0.8764242,
+        "upper_complete5": 227,
+        "upper_recall5": 0.8764242,
+        "vs_transfer_same": {
+          "wins": 7,
+          "losses": 5
+        },
+        "vs_transfer_gdn2": {
+          "wins": 7,
+          "losses": 5
+        },
+        "vs_us": {
+          "wins": 12,
+          "losses": 2
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 1,
+          "losses": 3
+        }
+      },
+      "graph_mlp": {
+        "transfer_complete5": 225,
+        "complete5": 227,
+        "all5": 0.8254545,
+        "recall5": 0.8782424,
+        "upper_complete5": 227,
+        "upper_recall5": 0.8782424,
+        "vs_transfer_same": {
+          "wins": 6,
+          "losses": 4
+        },
+        "vs_transfer_gdn2": {
+          "wins": 6,
+          "losses": 4
+        },
+        "vs_us": {
+          "wins": 12,
+          "losses": 2
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 1,
+          "losses": 3
+        }
+      },
+      "zero": {
+        "transfer_complete5": 225,
+        "complete5": 225,
+        "all5": 0.8181818,
+        "recall5": 0.8709697,
+        "upper_complete5": 225,
+        "upper_recall5": 0.8709697,
+        "vs_transfer_same": {
+          "wins": 5,
+          "losses": 5
+        },
+        "vs_transfer_gdn2": {
+          "wins": 6,
+          "losses": 6
+        },
+        "vs_us": {
+          "wins": 11,
+          "losses": 3
+        },
+        "adapted_gdn2_vs_method": {
+          "wins": 0,
+          "losses": 0
+        }
+      }
+    },
+    "us_complete5": 217,
+    "zero_changed_set": 52,
+    "zero_changed_recall": 0
+  }
+}

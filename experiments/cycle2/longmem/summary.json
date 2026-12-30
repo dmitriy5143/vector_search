@@ -1,0 +1,847 @@
+{
+  "s": {
+    "n": 470,
+    "sessions": [
+      38,
+      47.0,
+      62
+    ],
+    "duplicate_histories": 12,
+    "more_than_five": 3,
+    "methods": {
+      "U": {
+        "complete5": 400,
+        "all5": 0.8510638,
+        "recall5": 0.9170922,
+        "complete10": 425,
+        "all10": 0.9042553,
+        "recall10": 0.9467376
+      },
+      "S": {
+        "complete5": 403,
+        "all5": 0.8574468,
+        "recall5": 0.9266312,
+        "complete10": 430,
+        "all10": 0.9148936,
+        "recall10": 0.9569858
+      },
+      "E": {
+        "complete5": 399,
+        "all5": 0.8489362,
+        "recall5": 0.916383,
+        "complete10": 428,
+        "all10": 0.9106383,
+        "recall10": 0.9566312
+      },
+      "US": {
+        "complete5": 413,
+        "all5": 0.8787234,
+        "recall5": 0.9325532,
+        "complete10": 436,
+        "all10": 0.9276596,
+        "recall10": 0.9642553
+      },
+      "U_turn": {
+        "complete5": 388,
+        "all5": 0.8255319,
+        "recall5": 0.8947518,
+        "complete10": 420,
+        "all10": 0.893617,
+        "recall10": 0.9403901
+      },
+      "USE": {
+        "complete5": 412,
+        "all5": 0.8765957,
+        "recall5": 0.9362057,
+        "complete10": 439,
+        "all10": 0.9340426,
+        "recall10": 0.9657447
+      }
+    }
+  },
+  "inference": {
+    "clusters": 452,
+    "largest": 2,
+    "comparisons": {
+      "U": {
+        "wins": 19,
+        "losses": 7,
+        "difference": 0.0255319,
+        "ci95": [
+          0.0063291,
+          0.0465141
+        ],
+        "p": 0.0289592743,
+        "p_holm": 0.0868778229
+      },
+      "S": {
+        "wins": 12,
+        "losses": 3,
+        "difference": 0.0191489,
+        "ci95": [
+          0.0042194,
+          0.0354925
+        ],
+        "p": 0.03515625,
+        "p_holm": 0.0868778229
+      },
+      "E": {
+        "wins": 16,
+        "losses": 3,
+        "difference": 0.0276596,
+        "ci95": [
+          0.0105927,
+          0.0463158
+        ],
+        "p": 0.0044250488,
+        "p_holm": 0.0177001953
+      },
+      "US": {
+        "wins": 8,
+        "losses": 9,
+        "difference": -0.0021277,
+        "ci95": [
+          -0.0193143,
+          0.0149254
+        ],
+        "p": 1.0,
+        "p_holm": 1.0
+      },
+      "U_turn": {
+        "wins": 32,
+        "losses": 8,
+        "difference": 0.0510638,
+        "ci95": [
+          0.0255319,
+          0.0782241
+        ],
+        "p": 0.0002481647,
+        "p_holm": 0.0012408233
+      }
+    },
+    "superior": false
+  },
+  "s_user": {
+    "n": 419,
+    "sessions": [
+      38,
+      47.0,
+      61
+    ],
+    "duplicate_histories": 11,
+    "more_than_five": 3,
+    "methods": {
+      "U": {
+        "complete5": 362,
+        "all5": 0.8639618,
+        "recall5": 0.9195704,
+        "complete10": 385,
+        "all10": 0.9188544,
+        "recall10": 0.9515115
+      },
+      "S": {
+        "complete5": 361,
+        "all5": 0.8615752,
+        "recall5": 0.9236675,
+        "complete10": 388,
+        "all10": 0.9260143,
+        "recall10": 0.956961
+      },
+      "E": {
+        "complete5": 355,
+        "all5": 0.8472554,
+        "recall5": 0.9071599,
+        "complete10": 386,
+        "all10": 0.9212411,
+        "recall10": 0.9570804
+      },
+      "US": {
+        "complete5": 372,
+        "all5": 0.8878282,
+        "recall5": 0.9331742,
+        "complete10": 393,
+        "all10": 0.9379475,
+        "recall10": 0.9641209
+      },
+      "U_turn": {
+        "complete5": 349,
+        "all5": 0.8329356,
+        "recall5": 0.8953461,
+        "complete10": 377,
+        "all10": 0.8997613,
+        "recall10": 0.9428003
+      },
+      "USE": {
+        "complete5": 370,
+        "all5": 0.8830549,
+        "recall5": 0.9319014,
+        "complete10": 396,
+        "all10": 0.9451074,
+        "recall10": 0.9669849
+      }
+    }
+  },
+  "s_user_changed_qrels": 32,
+  "s_single": {
+    "n": 170,
+    "sessions": [
+      41,
+      48.0,
+      62
+    ],
+    "duplicate_histories": 5,
+    "more_than_five": 0,
+    "methods": {
+      "U": {
+        "complete5": 157,
+        "all5": 0.9235294,
+        "recall5": 0.9235294,
+        "complete10": 160,
+        "all10": 0.9411765,
+        "recall10": 0.9411765
+      },
+      "S": {
+        "complete5": 164,
+        "all5": 0.9647059,
+        "recall5": 0.9647059,
+        "complete10": 166,
+        "all10": 0.9764706,
+        "recall10": 0.9764706
+      },
+      "E": {
+        "complete5": 161,
+        "all5": 0.9470588,
+        "recall5": 0.9470588,
+        "complete10": 166,
+        "all10": 0.9764706,
+        "recall10": 0.9764706
+      },
+      "US": {
+        "complete5": 161,
+        "all5": 0.9470588,
+        "recall5": 0.9470588,
+        "complete10": 167,
+        "all10": 0.9823529,
+        "recall10": 0.9823529
+      },
+      "U_turn": {
+        "complete5": 155,
+        "all5": 0.9117647,
+        "recall5": 0.9117647,
+        "complete10": 161,
+        "all10": 0.9470588,
+        "recall10": 0.9470588
+      },
+      "USE": {
+        "complete5": 164,
+        "all5": 0.9647059,
+        "recall5": 0.9647059,
+        "complete10": 167,
+        "all10": 0.9823529,
+        "recall10": 0.9823529
+      }
+    }
+  },
+  "s_multiple": {
+    "n": 300,
+    "sessions": [
+      38,
+      47.0,
+      61
+    ],
+    "duplicate_histories": 7,
+    "more_than_five": 3,
+    "methods": {
+      "U": {
+        "complete5": 243,
+        "all5": 0.81,
+        "recall5": 0.9134444,
+        "complete10": 265,
+        "all10": 0.8833333,
+        "recall10": 0.9498889
+      },
+      "S": {
+        "complete5": 239,
+        "all5": 0.7966667,
+        "recall5": 0.9050556,
+        "complete10": 264,
+        "all10": 0.88,
+        "recall10": 0.9459444
+      },
+      "E": {
+        "complete5": 238,
+        "all5": 0.7933333,
+        "recall5": 0.899,
+        "complete10": 262,
+        "all10": 0.8733333,
+        "recall10": 0.9453889
+      },
+      "US": {
+        "complete5": 252,
+        "all5": 0.84,
+        "recall5": 0.9243333,
+        "complete10": 269,
+        "all10": 0.8966667,
+        "recall10": 0.954
+      },
+      "U_turn": {
+        "complete5": 233,
+        "all5": 0.7766667,
+        "recall5": 0.8851111,
+        "complete10": 259,
+        "all10": 0.8633333,
+        "recall10": 0.9366111
+      },
+      "USE": {
+        "complete5": 248,
+        "all5": 0.8266667,
+        "recall5": 0.9200556,
+        "complete10": 272,
+        "all10": 0.9066667,
+        "recall10": 0.9563333
+      }
+    }
+  },
+  "s_type": {
+    "knowledge-update": {
+      "n": 72,
+      "sessions": [
+        39,
+        48.0,
+        55
+      ],
+      "duplicate_histories": 2,
+      "more_than_five": 0,
+      "methods": {
+        "U": {
+          "complete5": 71,
+          "all5": 0.9861111,
+          "recall5": 0.9930556,
+          "complete10": 71,
+          "all10": 0.9861111,
+          "recall10": 0.9930556
+        },
+        "S": {
+          "complete5": 70,
+          "all5": 0.9722222,
+          "recall5": 0.9861111,
+          "complete10": 71,
+          "all10": 0.9861111,
+          "recall10": 0.9930556
+        },
+        "E": {
+          "complete5": 70,
+          "all5": 0.9722222,
+          "recall5": 0.9861111,
+          "complete10": 71,
+          "all10": 0.9861111,
+          "recall10": 0.9930556
+        },
+        "US": {
+          "complete5": 70,
+          "all5": 0.9722222,
+          "recall5": 0.9861111,
+          "complete10": 71,
+          "all10": 0.9861111,
+          "recall10": 0.9930556
+        },
+        "U_turn": {
+          "complete5": 69,
+          "all5": 0.9583333,
+          "recall5": 0.9791667,
+          "complete10": 71,
+          "all10": 0.9861111,
+          "recall10": 0.9930556
+        },
+        "USE": {
+          "complete5": 70,
+          "all5": 0.9722222,
+          "recall5": 0.9861111,
+          "complete10": 71,
+          "all10": 0.9861111,
+          "recall10": 0.9930556
+        }
+      }
+    },
+    "multi-session": {
+      "n": 121,
+      "sessions": [
+        38,
+        47.0,
+        54
+      ],
+      "duplicate_histories": 3,
+      "more_than_five": 0,
+      "methods": {
+        "U": {
+          "complete5": 90,
+          "all5": 0.7438017,
+          "recall5": 0.8896694,
+          "complete10": 103,
+          "all10": 0.8512397,
+          "recall10": 0.9369146
+        },
+        "S": {
+          "complete5": 87,
+          "all5": 0.7190083,
+          "recall5": 0.8833333,
+          "complete10": 102,
+          "all10": 0.8429752,
+          "recall10": 0.935124
+        },
+        "E": {
+          "complete5": 85,
+          "all5": 0.7024793,
+          "recall5": 0.8680441,
+          "complete10": 99,
+          "all10": 0.8181818,
+          "recall10": 0.9275482
+        },
+        "US": {
+          "complete5": 96,
+          "all5": 0.7933884,
+          "recall5": 0.9081267,
+          "complete10": 104,
+          "all10": 0.8595041,
+          "recall10": 0.9406336
+        },
+        "U_turn": {
+          "complete5": 85,
+          "all5": 0.7024793,
+          "recall5": 0.8484848,
+          "complete10": 97,
+          "all10": 0.8016529,
+          "recall10": 0.9129477
+        },
+        "USE": {
+          "complete5": 93,
+          "all5": 0.768595,
+          "recall5": 0.8991736,
+          "complete10": 105,
+          "all10": 0.8677686,
+          "recall10": 0.9402204
+        }
+      }
+    },
+    "single-session-assistant": {
+      "n": 56,
+      "sessions": [
+        42,
+        48.0,
+        62
+      ],
+      "duplicate_histories": 1,
+      "more_than_five": 0,
+      "methods": {
+        "U": {
+          "complete5": 52,
+          "all5": 0.9285714,
+          "recall5": 0.9285714,
+          "complete10": 53,
+          "all10": 0.9464286,
+          "recall10": 0.9464286
+        },
+        "S": {
+          "complete5": 56,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "complete10": 56,
+          "all10": 1.0,
+          "recall10": 1.0
+        },
+        "E": {
+          "complete5": 56,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "complete10": 56,
+          "all10": 1.0,
+          "recall10": 1.0
+        },
+        "US": {
+          "complete5": 54,
+          "all5": 0.9642857,
+          "recall5": 0.9642857,
+          "complete10": 56,
+          "all10": 1.0,
+          "recall10": 1.0
+        },
+        "U_turn": {
+          "complete5": 52,
+          "all5": 0.9285714,
+          "recall5": 0.9285714,
+          "complete10": 53,
+          "all10": 0.9464286,
+          "recall10": 0.9464286
+        },
+        "USE": {
+          "complete5": 56,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "complete10": 56,
+          "all10": 1.0,
+          "recall10": 1.0
+        }
+      }
+    },
+    "single-session-preference": {
+      "n": 30,
+      "sessions": [
+        42,
+        47.5,
+        55
+      ],
+      "duplicate_histories": 1,
+      "more_than_five": 0,
+      "methods": {
+        "U": {
+          "complete5": 23,
+          "all5": 0.7666667,
+          "recall5": 0.7666667,
+          "complete10": 24,
+          "all10": 0.8,
+          "recall10": 0.8
+        },
+        "S": {
+          "complete5": 26,
+          "all5": 0.8666667,
+          "recall5": 0.8666667,
+          "complete10": 27,
+          "all10": 0.9,
+          "recall10": 0.9
+        },
+        "E": {
+          "complete5": 23,
+          "all5": 0.7666667,
+          "recall5": 0.7666667,
+          "complete10": 27,
+          "all10": 0.9,
+          "recall10": 0.9
+        },
+        "US": {
+          "complete5": 24,
+          "all5": 0.8,
+          "recall5": 0.8,
+          "complete10": 28,
+          "all10": 0.9333333,
+          "recall10": 0.9333333
+        },
+        "U_turn": {
+          "complete5": 21,
+          "all5": 0.7,
+          "recall5": 0.7,
+          "complete10": 25,
+          "all10": 0.8333333,
+          "recall10": 0.8333333
+        },
+        "USE": {
+          "complete5": 25,
+          "all5": 0.8333333,
+          "recall5": 0.8333333,
+          "complete10": 28,
+          "all10": 0.9333333,
+          "recall10": 0.9333333
+        }
+      }
+    },
+    "single-session-user": {
+      "n": 64,
+      "sessions": [
+        41,
+        49.5,
+        57
+      ],
+      "duplicate_histories": 3,
+      "more_than_five": 0,
+      "methods": {
+        "U": {
+          "complete5": 64,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "complete10": 64,
+          "all10": 1.0,
+          "recall10": 1.0
+        },
+        "S": {
+          "complete5": 64,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "complete10": 64,
+          "all10": 1.0,
+          "recall10": 1.0
+        },
+        "E": {
+          "complete5": 64,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "complete10": 64,
+          "all10": 1.0,
+          "recall10": 1.0
+        },
+        "US": {
+          "complete5": 64,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "complete10": 64,
+          "all10": 1.0,
+          "recall10": 1.0
+        },
+        "U_turn": {
+          "complete5": 64,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "complete10": 64,
+          "all10": 1.0,
+          "recall10": 1.0
+        },
+        "USE": {
+          "complete5": 64,
+          "all5": 1.0,
+          "recall5": 1.0,
+          "complete10": 64,
+          "all10": 1.0,
+          "recall10": 1.0
+        }
+      }
+    },
+    "temporal-reasoning": {
+      "n": 127,
+      "sessions": [
+        41,
+        47.0,
+        61
+      ],
+      "duplicate_histories": 2,
+      "more_than_five": 3,
+      "methods": {
+        "U": {
+          "complete5": 100,
+          "all5": 0.7874016,
+          "recall5": 0.8888451,
+          "complete10": 110,
+          "all10": 0.8661417,
+          "recall10": 0.9377953
+        },
+        "S": {
+          "complete5": 100,
+          "all5": 0.7874016,
+          "recall5": 0.8790026,
+          "complete10": 110,
+          "all10": 0.8661417,
+          "recall10": 0.9301837
+        },
+        "E": {
+          "complete5": 101,
+          "all5": 0.7952756,
+          "recall5": 0.8792651,
+          "complete10": 111,
+          "all10": 0.8740157,
+          "recall10": 0.9360892
+        },
+        "US": {
+          "complete5": 105,
+          "all5": 0.8267717,
+          "recall5": 0.9087927,
+          "complete10": 113,
+          "all10": 0.8897638,
+          "recall10": 0.9439633
+        },
+        "U_turn": {
+          "complete5": 97,
+          "all5": 0.7637795,
+          "recall5": 0.8690289,
+          "complete10": 110,
+          "all10": 0.8661417,
+          "recall10": 0.9292651
+        },
+        "USE": {
+          "complete5": 104,
+          "all5": 0.8188976,
+          "recall5": 0.9072178,
+          "complete10": 115,
+          "all10": 0.9055118,
+          "recall10": 0.9498688
+        }
+      }
+    }
+  },
+  "s_matched": {
+    "n": 34,
+    "sessions": [
+      44,
+      47.5,
+      62
+    ],
+    "duplicate_histories": 1,
+    "more_than_five": 0,
+    "methods": {
+      "U": {
+        "complete5": 32,
+        "all5": 0.9411765,
+        "recall5": 0.9411765,
+        "complete10": 32,
+        "all10": 0.9411765,
+        "recall10": 0.9411765
+      },
+      "S": {
+        "complete5": 34,
+        "all5": 1.0,
+        "recall5": 1.0,
+        "complete10": 34,
+        "all10": 1.0,
+        "recall10": 1.0
+      },
+      "E": {
+        "complete5": 34,
+        "all5": 1.0,
+        "recall5": 1.0,
+        "complete10": 34,
+        "all10": 1.0,
+        "recall10": 1.0
+      },
+      "US": {
+        "complete5": 32,
+        "all5": 0.9411765,
+        "recall5": 0.9411765,
+        "complete10": 34,
+        "all10": 1.0,
+        "recall10": 1.0
+      },
+      "U_turn": {
+        "complete5": 31,
+        "all5": 0.9117647,
+        "recall5": 0.9117647,
+        "complete10": 32,
+        "all10": 0.9411765,
+        "recall10": 0.9411765
+      },
+      "USE": {
+        "complete5": 34,
+        "all5": 1.0,
+        "recall5": 1.0,
+        "complete10": 34,
+        "all10": 1.0,
+        "recall10": 1.0
+      }
+    }
+  },
+  "m_prefix": {
+    "n": 34,
+    "sessions": [
+      466,
+      476.5,
+      484
+    ],
+    "duplicate_histories": 32,
+    "more_than_five": 0,
+    "methods": {
+      "U": {
+        "complete5": 29,
+        "all5": 0.8529412,
+        "recall5": 0.8529412,
+        "complete10": 31,
+        "all10": 0.9117647,
+        "recall10": 0.9117647
+      },
+      "S": {
+        "complete5": 34,
+        "all5": 1.0,
+        "recall5": 1.0,
+        "complete10": 34,
+        "all10": 1.0,
+        "recall10": 1.0
+      },
+      "E": {
+        "complete5": 34,
+        "all5": 1.0,
+        "recall5": 1.0,
+        "complete10": 34,
+        "all10": 1.0,
+        "recall10": 1.0
+      },
+      "US": {
+        "complete5": 31,
+        "all5": 0.9117647,
+        "recall5": 0.9117647,
+        "complete10": 34,
+        "all10": 1.0,
+        "recall10": 1.0
+      },
+      "U_turn": {
+        "complete5": 28,
+        "all5": 0.8235294,
+        "recall5": 0.8235294,
+        "complete10": 29,
+        "all10": 0.8529412,
+        "recall10": 0.8529412
+      },
+      "USE": {
+        "complete5": 33,
+        "all5": 0.9705882,
+        "recall5": 0.9705882,
+        "complete10": 34,
+        "all10": 1.0,
+        "recall10": 1.0
+      }
+    }
+  },
+  "m_upper": {
+    "n": 34,
+    "sessions": [
+      466,
+      476.5,
+      484
+    ],
+    "duplicate_histories": 32,
+    "more_than_five": 0,
+    "methods": {
+      "U": {
+        "complete5": 29,
+        "all5": 0.8529412,
+        "recall5": 0.8529412,
+        "complete10": 31,
+        "all10": 0.9117647,
+        "recall10": 0.9117647
+      },
+      "S": {
+        "complete5": 34,
+        "all5": 1.0,
+        "recall5": 1.0,
+        "complete10": 34,
+        "all10": 1.0,
+        "recall10": 1.0
+      },
+      "E": {
+        "complete5": 34,
+        "all5": 1.0,
+        "recall5": 1.0,
+        "complete10": 34,
+        "all10": 1.0,
+        "recall10": 1.0
+      },
+      "US": {
+        "complete5": 31,
+        "all5": 0.9117647,
+        "recall5": 0.9117647,
+        "complete10": 34,
+        "all10": 1.0,
+        "recall10": 1.0
+      },
+      "U_turn": {
+        "complete5": 28,
+        "all5": 0.8235294,
+        "recall5": 0.8235294,
+        "complete10": 29,
+        "all10": 0.8529412,
+        "recall10": 0.8529412
+      },
+      "USE": {
+        "complete5": 33,
+        "all5": 0.9705882,
+        "recall5": 0.9705882,
+        "complete10": 34,
+        "all10": 1.0,
+        "recall10": 1.0
+      }
+    }
+  }
+}

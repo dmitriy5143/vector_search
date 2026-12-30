@@ -1,0 +1,189 @@
+{
+  "clusters": 452,
+  "folds": [
+    {
+      "fold": 0,
+      "train": 375,
+      "held": 95,
+      "shared_distractor_texts": 1335,
+      "held_gold_in_train_distractors": 40,
+      "held_distractors_in_train_gold": 48
+    },
+    {
+      "fold": 1,
+      "train": 377,
+      "held": 93,
+      "shared_distractor_texts": 1292,
+      "held_gold_in_train_distractors": 45,
+      "held_distractors_in_train_gold": 51
+    },
+    {
+      "fold": 2,
+      "train": 377,
+      "held": 93,
+      "shared_distractor_texts": 1301,
+      "held_gold_in_train_distractors": 40,
+      "held_distractors_in_train_gold": 40
+    },
+    {
+      "fold": 3,
+      "train": 375,
+      "held": 95,
+      "shared_distractor_texts": 1339,
+      "held_gold_in_train_distractors": 54,
+      "held_distractors_in_train_gold": 49
+    },
+    {
+      "fold": 4,
+      "train": 376,
+      "held": 94,
+      "shared_distractor_texts": 1312,
+      "held_gold_in_train_distractors": 41,
+      "held_distractors_in_train_gold": 56
+    }
+  ],
+  "all": {
+    "n": 470,
+    "max_complete5": 454,
+    "methods": {
+      "US": {
+        "complete5": 413,
+        "all5": 0.8787234,
+        "recall5": 0.9325532,
+        "gdn2_wins": 6,
+        "gdn2_losses": 7
+      },
+      "USE": {
+        "complete5": 412,
+        "all5": 0.8765957,
+        "recall5": 0.9362057,
+        "gdn2_wins": 4,
+        "gdn2_losses": 4
+      },
+      "graph_contrast": {
+        "complete5": 412,
+        "all5": 0.8765957,
+        "recall5": 0.9347518,
+        "gdn2_wins": 0,
+        "gdn2_losses": 0
+      },
+      "graph_attention": {
+        "complete5": 414,
+        "all5": 0.8808511,
+        "recall5": 0.9362766,
+        "gdn2_wins": 0,
+        "gdn2_losses": 2
+      },
+      "graph_mlp": {
+        "complete5": 416,
+        "all5": 0.8851064,
+        "recall5": 0.9378723,
+        "gdn2_wins": 0,
+        "gdn2_losses": 4
+      },
+      "zero": {
+        "complete5": 412,
+        "all5": 0.8765957,
+        "recall5": 0.9352837,
+        "gdn2_wins": 0,
+        "gdn2_losses": 0
+      }
+    }
+  },
+  "single": {
+    "n": 170,
+    "max_complete5": 170,
+    "methods": {
+      "US": {
+        "complete5": 161,
+        "all5": 0.9470588,
+        "recall5": 0.9470588,
+        "gdn2_wins": 3,
+        "gdn2_losses": 1
+      },
+      "USE": {
+        "complete5": 164,
+        "all5": 0.9647059,
+        "recall5": 0.9647059,
+        "gdn2_wins": 0,
+        "gdn2_losses": 1
+      },
+      "graph_contrast": {
+        "complete5": 163,
+        "all5": 0.9588235,
+        "recall5": 0.9588235,
+        "gdn2_wins": 0,
+        "gdn2_losses": 0
+      },
+      "graph_attention": {
+        "complete5": 163,
+        "all5": 0.9588235,
+        "recall5": 0.9588235,
+        "gdn2_wins": 0,
+        "gdn2_losses": 0
+      },
+      "graph_mlp": {
+        "complete5": 163,
+        "all5": 0.9588235,
+        "recall5": 0.9588235,
+        "gdn2_wins": 0,
+        "gdn2_losses": 0
+      },
+      "zero": {
+        "complete5": 163,
+        "all5": 0.9588235,
+        "recall5": 0.9588235,
+        "gdn2_wins": 0,
+        "gdn2_losses": 0
+      }
+    }
+  },
+  "multiple": {
+    "n": 300,
+    "max_complete5": 284,
+    "methods": {
+      "US": {
+        "complete5": 252,
+        "all5": 0.84,
+        "recall5": 0.9243333,
+        "gdn2_wins": 3,
+        "gdn2_losses": 6
+      },
+      "USE": {
+        "complete5": 248,
+        "all5": 0.8266667,
+        "recall5": 0.9200556,
+        "gdn2_wins": 4,
+        "gdn2_losses": 3
+      },
+      "graph_contrast": {
+        "complete5": 249,
+        "all5": 0.83,
+        "recall5": 0.9211111,
+        "gdn2_wins": 0,
+        "gdn2_losses": 0
+      },
+      "graph_attention": {
+        "complete5": 251,
+        "all5": 0.8366667,
+        "recall5": 0.9235,
+        "gdn2_wins": 0,
+        "gdn2_losses": 2
+      },
+      "graph_mlp": {
+        "complete5": 253,
+        "all5": 0.8433333,
+        "recall5": 0.926,
+        "gdn2_wins": 0,
+        "gdn2_losses": 4
+      },
+      "zero": {
+        "complete5": 249,
+        "all5": 0.83,
+        "recall5": 0.9219444,
+        "gdn2_wins": 0,
+        "gdn2_losses": 0
+      }
+    }
+  }
+}
