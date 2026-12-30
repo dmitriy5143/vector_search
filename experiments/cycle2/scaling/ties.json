@@ -1,0 +1,68 @@
+{
+  "atol": 2e-06,
+  "rows": [
+    {
+      "length": 16,
+      "queries": 2048,
+      "exact_ties": 0,
+      "within_atol": 0,
+      "minimum": 2048,
+      "argmax": 2048,
+      "maximum": 2048
+    },
+    {
+      "length": 32,
+      "queries": 2048,
+      "exact_ties": 1612,
+      "within_atol": 1897,
+      "minimum": 132,
+      "argmax": 1092,
+      "maximum": 2029
+    },
+    {
+      "length": 64,
+      "queries": 2048,
+      "exact_ties": 999,
+      "within_atol": 1369,
+      "minimum": 325,
+      "argmax": 704,
+      "maximum": 1679
+    },
+    {
+      "length": 128,
+      "queries": 2048,
+      "exact_ties": 660,
+      "within_atol": 916,
+      "minimum": 348,
+      "argmax": 529,
+      "maximum": 931
+    },
+    {
+      "length": 256,
+      "queries": 2048,
+      "exact_ties": 575,
+      "within_atol": 832,
+      "minimum": 255,
+      "argmax": 405,
+      "maximum": 660
+    },
+    {
+      "length": 512,
+      "queries": 2048,
+      "exact_ties": 536,
+      "within_atol": 758,
+      "minimum": 227,
+      "argmax": 323,
+      "maximum": 464
+    },
+    {
+      "length": 1024,
+      "queries": 2048,
+      "exact_ties": 389,
+      "within_atol": 575,
+      "minimum": 219,
+      "argmax": 284,
+      "maximum": 376
+    }
+  ]
+}

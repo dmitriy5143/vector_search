@@ -152,8 +152,9 @@ def main():
                 raise ValueError("Missing or unexpected predictions")
             for key, arr in archive.items():
                 np.testing.assert_array_equal(frozen[key], arr, err_msg=key)
-        if summary != json.loads(expected.read_text()):
-            raise ValueError("Sensitivity summary changed.")
+        from .portable import check_means
+
+        check_means(summary, json.loads(expected.read_text()))
         print("All sensitivity metrics match.")
     else:
         save_json(expected, summary)

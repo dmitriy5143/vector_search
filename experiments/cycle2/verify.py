@@ -23,8 +23,8 @@ COMMANDS = (
     "longmem.diagnostics",
     "longmem.full",
     "longmem.adapt",
-    "scaling.run --verify",
-    "scaling.run --verify --device cuda",
+    "scaling.portable",
+    "scaling.portable --device cuda",
     "scaling.diagnostics --verify",
     "scaling.temperature --verify",
     "banks.run",
@@ -95,6 +95,9 @@ def run(commands):
         if result.returncode:
             print(result.stdout)
             raise RuntimeError(f"Check failed for {step}")
+        for line in result.stdout.splitlines():
+            if "near ties" in line or "archived accuracy" in line:
+                print(line)
         print("OK", step, flush=True)
 
 

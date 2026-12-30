@@ -102,8 +102,9 @@ def main():
                 raise ValueError("Missing or unexpected diagnostic rows")
             for key, arr in guesses.items():
                 np.testing.assert_array_equal(archived[key], arr, err_msg=key)
-        if summary != json.loads(path.read_text()):
-            raise ValueError("Diagnostic results changed.")
+        from .portable import check_means
+
+        check_means(summary, json.loads(path.read_text()))
         print("All diagnostic rows match.")
     else:
         save_json(path, summary)
