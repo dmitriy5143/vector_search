@@ -1,0 +1,50 @@
+{
+  "platform": "Apple M5 Pro, Metal, 48 GiB unified memory",
+  "pre_evaluation_sha256": {
+    "giga.npz": "0774bcb7b9685d927cb704b857d15d116627c80b1c668fd97ae9e388885d52cf",
+    "candidates.npz": "0fff185a439c7d90dd479c28c0c55101ff0f94dda5989b0a44f3c6cf1fc0ee2b",
+    "qwen.npz": "37e79cc2935e6128a8e10c93e8910e0b7f0c360ae4eca7fb77f0ac931d5c4fc6"
+  },
+  "search": {
+    "nonoverlapping_windows": 24118,
+    "channels_seconds_with_full_E5_cache": 25.44,
+    "bge_incremental_pairs": 8924,
+    "bge_incremental_command_seconds": 117.84,
+    "reused_bge_pairs": 7830
+  },
+  "qwen": {
+    "model": "Qwen3.6-27B-Q4_K_M.gguf",
+    "sha256": "65b753ea835627f7b511143c6ceb976525c7f21f5df8c664bc0a9c23d1c49921",
+    "llama_cpp": "b10809 (5266f24da)",
+    "ctx_size": 49152,
+    "slots": 3,
+    "requests": 300,
+    "nontruncated": 300,
+    "truncated": 0,
+    "listwise_seconds": 1326.4,
+    "usage": {
+      "old_pairs": 7830,
+      "new_pairs_total": 16754,
+      "prompts": 300,
+      "tokens": 467072,
+      "max_length": 1824,
+      "top_letter": 300,
+      "observed": 4401,
+      "labels": 4800,
+      "missing_above_clip": 0,
+      "missing_above_clip_mask5": 0
+    },
+    "previous_runtime": "../cycle2/transfer/runtime.json"
+  },
+  "giga": {
+    "revision": "b71168088212f0a13688514e4fc288a86106c4e4",
+    "dtype": "bfloat16",
+    "device": "mps",
+    "query_tokens": 13283,
+    "passage_tokens": 2007352,
+    "budget": 5120,
+    "cache_reused": 0,
+    "wall_seconds": 593.987,
+    "search_seconds": 0.0687
+  }
+}

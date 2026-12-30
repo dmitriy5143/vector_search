@@ -50,5 +50,7 @@ jobs:
         run: |
           python -m experiments.cycle2.verify --full
           python -m pytest -q -rs experiments/cycle2
+      - name: Replay expanded rus-SciFact rankings and validate the error browser
+        run: python -m pytest -q -rs experiments/cycle3
       - name: Check for unintended changes to tracked files
         run: git diff --exit-code
